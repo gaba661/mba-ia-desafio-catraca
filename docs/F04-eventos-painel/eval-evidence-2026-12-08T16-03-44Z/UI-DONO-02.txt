@@ -1,0 +1,78 @@
+salva DO "$(fx_event --organizer org.a@catraca.test --capacity 4 --price-cents 12345 --status published --name "DONO $S" --venue "Rua Sigilosa $S")"; echo "DO=$DO"
+export DO=$_sv
+DO=evt_6567s2rrlkwq
+marca
+export T_REF=$_sv
+buy "$DO" dono@example.com 4000000000000001
+202 {"ticketId":"tkt_73q4zhsq6qtf","code":"FY2CVCVK","status":"pending"}
+salva TD "$(jget ticketId < "$TMPD/r.json")"; salva CD "$(jget code < "$TMPD/r.json")"; echo "TD=$TD CD=$CD"
+export TD=$_sv
+export CD=$_sv
+TD=tkt_73q4zhsq6qtf CD=FY2CVCVK
+wait_status "$TD" confirmed 10
+tkt_73q4zhsq6qtf status=confirmed t=3s
+gest orga UI-DONO-02-a "$DO"
+200
+has UI-DONO-02-a "DONO $S"
+3
+painel UI-DONO-02-a
+Confirmados=1|Pendentes=0|Check-ins=0|Vagas disponíveis=3|Receita=R$ 123,45|Estornados=0
+gest orgb UI-DONO-02-b "$DO"
+404
+gest orgb UI-DONO-02-b0 evt_aaaaaaaaaaaa
+404
+gest orgb UI-DONO-02-b1 nao-existe
+404
+gest par UI-DONO-02-p "$DO"
+403
+vreq UI-DONO-02-v "$WEB/organizador/eventos/$DO"
+302
+mesma UI-DONO-02-b "$DO" UI-DONO-02-b0 evt_aaaaaaaaaaaa
+iguais status=404
+mesma UI-DONO-02-b "$DO" UI-DONO-02-b1 nao-existe
+iguais status=404
+for b in UI-DONO-02-b UI-DONO-02-p UI-DONO-02-v; do echo "== $b"; semdados $b "DONO $S" "Rua Sigilosa $S" "123,45" "$CD" Confirmados Pendentes Check-ins "Vagas disponíveis" Receita Estornados; echo "capacity=$(tem $b "$(attr name capacity)")"; done
+== UI-DONO-02-b
+DONO 1796745835 => 0
+Rua Sigilosa 1796745835 => 0
+123,45 => 0
+FY2CVCVK => 0
+Confirmados => 0
+Pendentes => 0
+Check-ins => 0
+Vagas disponíveis => 0
+Receita => 0
+Estornados => 0
+capacity=0
+== UI-DONO-02-p
+DONO 1796745835 => 0
+Rua Sigilosa 1796745835 => 0
+123,45 => 0
+FY2CVCVK => 0
+Confirmados => 0
+Pendentes => 0
+Check-ins => 0
+Vagas disponíveis => 0
+Receita => 0
+Estornados => 0
+capacity=0
+== UI-DONO-02-v
+DONO 1796745835 => 0
+Rua Sigilosa 1796745835 => 0
+123,45 => 0
+FY2CVCVK => 0
+Confirmados => 0
+Pendentes => 0
+Check-ins => 0
+Vagas disponíveis => 0
+Receita => 0
+Estornados => 0
+capacity=0
+st UI-DONO-02-p; has UI-DONO-02-p 'Acesso restrito a organizadores'
+403
+2
+st UI-DONO-02-v; locpath UI-DONO-02-v
+302
+/entrar
+fim_item UI-DONO-02
+sem-limite UI-DONO-02

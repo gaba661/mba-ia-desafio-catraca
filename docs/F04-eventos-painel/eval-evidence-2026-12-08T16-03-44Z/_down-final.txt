@@ -1,0 +1,18 @@
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-app-1 Stopping 
+ Container catraca-app-1 Stopped 
+ Container catraca-app-1 Removing 
+ Container catraca-app-1 Removed 
+ Container catraca-db-1 Stopping 
+ Container catraca-db-1 Stopped 
+ Container catraca-db-1 Removing 
+ Container catraca-db-1 Removed 
+ Volume catraca_pgdata Removing 
+ Network catraca_default Removing 
+ Volume catraca_pgdata Removed 
+ Network catraca_default Removed 
+down ok: nenhum container de catraca nem catraca-gates; porta 27000 sem resposta
+[1]-  Done                    "$@"

@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+cache-control: no-store
+content-length: 3110
+Date: Tue, 08 Dec 2026 16:05:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+

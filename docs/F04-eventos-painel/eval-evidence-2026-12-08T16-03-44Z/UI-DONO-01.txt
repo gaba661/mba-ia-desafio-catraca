@@ -1,0 +1,29 @@
+criar orga UI-DONO-01-ca "DONOa $S" "$D30" "Casa A $S" 2 '100,00'
+303
+criar orgb UI-DONO-01-cb "DONOb $S" "$D30" "Casa B $S" 2 '100,00'
+303
+salva DA "$(evid "DONOa $S")"; salva DB "$(evid "DONOb $S")"; echo "DA=$DA DB=$DB"
+export DA=$_sv
+export DB=$_sv
+DA=evt_x4m2feys7o67 DB=evt_3c2cspr266v4
+req orgb UI-DONO-01-b "$WEB/organizador"
+200
+req orga UI-DONO-01-a "$WEB/organizador"
+200
+has UI-DONO-01-b "DONOb $S"
+1
+semdados UI-DONO-01-b "DONOa $S" "Casa A $S" "$DA"
+DONOa 1796745835 => 0
+Casa A 1796745835 => 0
+evt_x4m2feys7o67 => 0
+has UI-DONO-01-a "DONOa $S"
+1
+semdados UI-DONO-01-a "DONOb $S" "Casa B $S" "$DB"
+DONOb 1796745835 => 0
+Casa B 1796745835 => 0
+evt_3c2cspr266v4 => 0
+psql_q "select u.email from events e join users u on u.id = e.organizer_id where e.id in ('$DA','$DB') order by e.name"
+org.a@catraca.test
+org.b@catraca.test
+fim_item UI-DONO-01
+sem-limite UI-DONO-01

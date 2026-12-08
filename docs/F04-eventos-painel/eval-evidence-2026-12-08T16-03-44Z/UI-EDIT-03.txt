@@ -1,0 +1,54 @@
+salva E3D "$(fx_event --organizer org.a@catraca.test --capacity 2 --price-cents 1000 --status published --name "ED3 $S")"; echo "E3D=$E3D"
+export E3D=$_sv
+E3D=evt_knl6svxcptee
+marca
+export T_REF=$_sv
+buy "$E3D" e31@example.com 4000000000000001; salva T31 "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_e44dgekwova6","code":"8DXBPHGX","status":"pending"}
+export T31=$_sv
+buy "$E3D" e32@example.com 4000000000000001; salva T32 "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_p6mzoand5ygk","code":"H2DEU329","status":"pending"}
+export T32=$_sv
+wait_status "$T31" confirmed 10
+tkt_e44dgekwova6 status=confirmed t=3s
+wait_status "$T32" confirmed 10
+tkt_p6mzoand5ygk status=confirmed t=3s
+buy "$E3D" e3x@example.com 4000000000000001
+409 {"error":"sold_out"}
+gest orga UI-EDIT-03-0 "$E3D"
+200
+fpost orga UI-EDIT-03-a UI-EDIT-03-0 "/organizador/eventos/$E3D/editar" capacity=4
+303
+seguir orga UI-EDIT-03-a UI-EDIT-03-a2
+200
+psql_q "select capacity, occupied from events where id = '$E3D'"
+4|2
+seats "$E3D"
+2
+buy "$E3D" e3y@example.com 4000000000000001
+202 {"ticketId":"tkt_vcokrntrr2gy","code":"ZEMS2TCN","status":"pending"}
+gest orga UI-EDIT-03-b0 "$E3D"
+200
+fpost orga UI-EDIT-03-b UI-EDIT-03-b0 "/organizador/eventos/$E3D/editar" capacity=3
+303
+seguir orga UI-EDIT-03-b UI-EDIT-03-b2
+200
+psql_q "select capacity, occupied from events where id = '$E3D'"
+3|3
+seats "$E3D"
+0
+buy "$E3D" e3z@example.com 4000000000000001
+409 {"error":"sold_out"}
+salva E3R "$(fx_event --organizer org.a@catraca.test --capacity 5 --price-cents 1000 --status draft --name "ED3r $S")"; echo "E3R=$E3R"
+export E3R=$_sv
+E3R=evt_zsep5fhri4dy
+gest orga UI-EDIT-03-c0 "$E3R"
+200
+fpost orga UI-EDIT-03-c UI-EDIT-03-c0 "/organizador/eventos/$E3R/editar" capacity=1
+303
+seguir orga UI-EDIT-03-c UI-EDIT-03-c2
+200
+psql_q "select capacity from events where id = '$E3R'"
+1
+fim_item UI-EDIT-03
+sem-limite UI-EDIT-03

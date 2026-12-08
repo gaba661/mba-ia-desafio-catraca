@@ -1,0 +1,38 @@
+criar orga UI-PUB-01-c "PUB1 $S" "$D30" "Palco $S" 3 '100.00'
+303
+salva P1 "$(evid "PUB1 $S")"; echo "P1=$P1"
+export P1=$_sv
+P1=evt_wymhoyvpjqnu
+gest orga UI-PUB-01-0 "$P1"
+200
+seats "$P1"
+ausente
+fpost orga UI-PUB-01-a UI-PUB-01-0 "/organizador/eventos/$P1/publicar"
+303
+cat "$EV/UI-PUB-01-a.corpo"; echo
+
+seguir orga UI-PUB-01-a UI-PUB-01-a2
+200
+psql_q "select status, published_at is not null from events where id = '$P1'"
+published|t
+item "$P1"
+{"id":"evt_wymhoyvpjqnu","name":"PUB1 1796745835","startsAt":"2027-01-07T21:00:00-03:00","priceCents":10000,"availableSeats":3}
+echo "esperado: {\"id\":\"$P1\",\"name\":\"PUB1 $S\",\"startsAt\":\"$D30:00-03:00\",\"priceCents\":10000,\"availableSeats\":3}"
+esperado: {"id":"evt_wymhoyvpjqnu","name":"PUB1 1796745835","startsAt":"2027-01-07T21:00:00-03:00","priceCents":10000,"availableSeats":3}
+gest orga UI-PUB-01-b "$P1"
+200
+echo "cancelar=$(tem UI-PUB-01-b "$(attr action /organizador/eventos/$P1/cancelar)") publicar=$(tem UI-PUB-01-b "$(attr action /organizador/eventos/$P1/publicar)") editar=$(tem UI-PUB-01-b "$(attr action /organizador/eventos/$P1/editar)")"
+cancelar=1 publicar=0 editar=1
+snapr "$P1" > "$TMPD/p1.snapr"; tsnap "$P1" > "$TMPD/p1.tsnap"; cat "$TMPD/p1.snapr" "$TMPD/p1.tsnap"
+PUB1 1796745835|Palco 1796745835|2027-01-07T21:00|3|10000|published|0|2026-12-08 16:04:46.986079+00|-
+-
+req orga UI-PUB-01-c2 -X POST "$WEB/organizador/eventos/$P1/publicar"
+303
+snapr "$P1" | cmp -s - "$TMPD/p1.snapr" && echo snapr-igual
+snapr-igual
+tsnap "$P1" | cmp -s - "$TMPD/p1.tsnap" && echo tsnap-igual
+tsnap-igual
+buy "$P1" pub@example.com 4000000000000001
+202 {"ticketId":"tkt_24wxu2ijnayo","code":"SSJKEV73","status":"pending"}
+fim_item UI-PUB-01
+sem-limite UI-PUB-01

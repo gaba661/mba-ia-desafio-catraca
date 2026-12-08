@@ -1,0 +1,80 @@
+criar orga E2E-CANC-01-c "E3 $S" "$D30" "Teatro E3 $S" 5 '50,00'
+303
+salva E3 "$(evid "E3 $S")"; echo "E3=$E3"
+export E3=$_sv
+E3=evt_oaxjleaykaqq
+gest orga E2E-CANC-01-g "$E3"
+200
+fpost orga E2E-CANC-01-p E2E-CANC-01-g "/organizador/eventos/$E3/publicar"
+303
+psql_q "select status from events where id = '$E3'"
+published
+gest orga E2E-CANC-01-aberta "$E3"
+200
+tem E2E-CANC-01-aberta "$(attr action /organizador/eventos/$E3/cancelar)"
+1
+salva T_T5 "$(date +%s)"
+export T_T5=$_sv
+buy "$E3" t5@example.com 4000000000000003; salva T5 "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_mqg3yv5u4cib","code":"3ZFGKU6D","status":"pending"}
+export T5=$_sv
+buy "$E3" t6@example.com 4000000000000001; salva T6 "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_xwvh7iqckick","code":"HGNY2TY9","status":"pending"}
+export T6=$_sv
+salva T_REF "$T_T5"; wait_status "$T6" confirmed 20; echo "el=$(el)"
+export T_REF=$_sv
+tkt_xwvh7iqckick status=confirmed t=3s
+el=3
+salva T_CANC "$(date +%s)"; fpost orga E2E-CANC-01-x E2E-CANC-01-aberta "/organizador/eventos/$E3/cancelar"
+export T_CANC=$_sv
+303
+cat "$EV/E2E-CANC-01-x.corpo"; echo
+
+seguir orga E2E-CANC-01-x E2E-CANC-01-x2
+200
+salva T_REF "$T_CANC"
+export T_REF=$_sv
+wait_status "$T6" refunded 10
+tkt_xwvh7iqckick status=refunded t=0s
+wait_status "$T5" cancelled 10
+tkt_mqg3yv5u4cib status=cancelled t=0s
+seats "$E3"
+ausente
+buy "$E3" t7@example.com 4000000000000001
+404 {"error":"event_not_available"}
+psql_q "select status, occupied from events where id = '$E3'"
+cancelled|0
+gest orga E2E-CANC-01-d "$E3"
+200
+echo "editar=$(tem E2E-CANC-01-d "$(attr action /organizador/eventos/$E3/editar)") publicar=$(tem E2E-CANC-01-d "$(attr action /organizador/eventos/$E3/publicar)") capacity=$(tem E2E-CANC-01-d "$(attr name capacity)")"
+editar=0 publicar=0 capacity=0
+painel E2E-CANC-01-d
+Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 0,00|Estornados=1
+snap "$E3" > "$TMPD/e3.snap"; tsnap "$E3" > "$TMPD/e3.tsnap"; cat "$TMPD/e3.snap" "$TMPD/e3.tsnap"
+E3 1796745835|Teatro E3 1796745835|2027-01-07T21:00|5|5000|cancelled|0|2026-12-08 16:09:14.906159+00|2026-12-08 16:09:18.216862+00|2026-12-08 16:09:18.216862+00
+tkt_mqg3yv5u4cib:cancelled,tkt_xwvh7iqckick:refunded
+editar orga E2E-CANC-01-e "$E3" "E3 volta $S" "$D30" "Teatro E3 $S" 10 '50,00'
+409
+req orga E2E-CANC-01-r -X POST "$WEB/organizador/eventos/$E3/publicar"
+409
+snap "$E3" | cmp -s - "$TMPD/e3.snap" && echo snap-igual
+snap-igual
+tsnap "$E3" | cmp -s - "$TMPD/e3.tsnap" && echo tsnap-igual
+tsnap-igual
+salva T_REF "$T_T5"; ate 45; echo "el=$(el)"
+export T_REF=$_sv
+el=45
+tkt_status "$T5"
+cancelled
+tkt_status "$T6"
+refunded
+psql_q "select applied from gateway_requests where ticket_id = '$T5'"
+f
+gest orga E2E-CANC-01-f "$E3"
+200
+painel E2E-CANC-01-f
+Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 0,00|Estornados=1
+seats "$E3"
+ausente
+fim_item E2E-CANC-01
+sem-limite E2E-CANC-01

@@ -1,0 +1,168 @@
+salva XD "$(fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 5000 --status draft --name "XA-d $S")"
+export XD=$_sv
+salva XP "$(fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 5000 --status published --name "XA-p $S" --venue "Sala XA $S")"
+export XP=$_sv
+echo "XD=$XD XP=$XP"
+XD=evt_k67vsdwokq5k XP=evt_syhmnp6qwsms
+marca
+export T_REF=$_sv
+buy "$XP" xa@example.com 4000000000000001
+202 {"ticketId":"tkt_7awdg7zzjfei","code":"TXKRGAJB","status":"pending"}
+salva TX "$(jget ticketId < "$TMPD/r.json")"; salva CX "$(jget code < "$TMPD/r.json")"; echo "TX=$TX CX=$CX"
+export TX=$_sv
+export CX=$_sv
+TX=tkt_7awdg7zzjfei CX=TXKRGAJB
+wait_status "$TX" confirmed 10
+tkt_7awdg7zzjfei status=confirmed t=4s
+snap "$XD" > "$TMPD/xd.snap"; snap "$XP" > "$TMPD/xp.snap"; tsnap "$XP" > "$TMPD/xp.tsnap"; item "$XP" > "$TMPD/xp.item"; cat "$TMPD/xd.snap" "$TMPD/xp.snap" "$TMPD/xp.tsnap" "$TMPD/xp.item"
+XA-d 1796745835|Local de teste|2026-12-15T13:00|3|5000|draft|0|-|-|2026-12-08 16:06:27.23187+00
+XA-p 1796745835|Sala XA 1796745835|2026-12-15T13:00|3|5000|published|1|2026-12-08 16:06:27.886028+00|-|2026-12-08 16:06:27.939102+00
+tkt_7awdg7zzjfei:confirmed
+{"id":"evt_syhmnp6qwsms","name":"XA-p 1796745835","startsAt":"2026-12-15T13:00:00-03:00","priceCents":5000,"availableSeats":2}
+Z=evt_aaaaaaaaaaaa
+# passo 1
+editar orgb E2E-DONO-01-e "$XP" "HACK $S" "$D30" "HACK $S" 1 '1,00'
+404
+editar orgb E2E-DONO-01-e0 "$Z" "HACK $S" "$D30" "HACK $S" 1 '1,00'
+404
+editar orgb E2E-DONO-01-i "$XP" "HACK $S" "$D30" "HACK $S" 0 '0'
+404
+editar orgb E2E-DONO-01-i0 "$Z" "HACK $S" "$D30" "HACK $S" 0 '0'
+404
+req orgb E2E-DONO-01-p -X POST "$WEB/organizador/eventos/$XD/publicar"
+404
+req orgb E2E-DONO-01-p0 -X POST "$WEB/organizador/eventos/$Z/publicar"
+404
+req orgb E2E-DONO-01-c -X POST "$WEB/organizador/eventos/$XP/cancelar"
+404
+req orgb E2E-DONO-01-c0 -X POST "$WEB/organizador/eventos/$Z/cancelar"
+404
+mesma E2E-DONO-01-e "$XP" E2E-DONO-01-e0 $Z
+iguais status=404
+mesma E2E-DONO-01-i "$XP" E2E-DONO-01-i0 $Z
+iguais status=404
+mesma E2E-DONO-01-p "$XD" E2E-DONO-01-p0 $Z
+iguais status=404
+mesma E2E-DONO-01-c "$XP" E2E-DONO-01-c0 $Z
+iguais status=404
+for k in e i p c; do echo "== $k"; semdados E2E-DONO-01-$k "XA-d $S" "XA-p $S" "Sala XA $S" "$CX" Confirmados Receita; done
+== e
+XA-d 1796745835 => 0
+XA-p 1796745835 => 0
+Sala XA 1796745835 => 0
+TXKRGAJB => 0
+Confirmados => 0
+Receita => 0
+== i
+XA-d 1796745835 => 0
+XA-p 1796745835 => 0
+Sala XA 1796745835 => 0
+TXKRGAJB => 0
+Confirmados => 0
+Receita => 0
+== p
+XA-d 1796745835 => 0
+XA-p 1796745835 => 0
+Sala XA 1796745835 => 0
+TXKRGAJB => 0
+Confirmados => 0
+Receita => 0
+== c
+XA-d 1796745835 => 0
+XA-p 1796745835 => 0
+Sala XA 1796745835 => 0
+TXKRGAJB => 0
+Confirmados => 0
+Receita => 0
+# passo 2
+editar par E2E-DONO-01-par-e "$XP" "HACK $S" "$D30" "HACK $S" 1 '1,00'
+403
+req par E2E-DONO-01-par-p -X POST "$WEB/organizador/eventos/$XD/publicar"
+403
+req par E2E-DONO-01-par-c -X POST "$WEB/organizador/eventos/$XP/cancelar"
+403
+req par E2E-DONO-01-par-n0 "$WEB/organizador/eventos/novo"
+403
+criar par E2E-DONO-01-par-n "XPAR $S" "$D30" "Local XPAR $S" 2 '10,00'
+403
+rm -f "$TMPD/vis.jar"; editar vis E2E-DONO-01-vis-e "$XP" "HACK $S" "$D30" "HACK $S" 1 '1,00'
+302
+vreq E2E-DONO-01-vis-p -X POST "$WEB/organizador/eventos/$XD/publicar"
+302
+vreq E2E-DONO-01-vis-c -X POST "$WEB/organizador/eventos/$XP/cancelar"
+302
+vreq E2E-DONO-01-vis-n0 "$WEB/organizador/eventos/novo"
+302
+rm -f "$TMPD/vis.jar"; criar vis E2E-DONO-01-vis-n "XVIS $S" "$D30" "Local XVIS $S" 2 '10,00'
+302
+for k in e p c n0 n; do echo "par-$k st=$(st E2E-DONO-01-par-$k) msg=$(has E2E-DONO-01-par-$k 'Acesso restrito a organizadores')"; done
+par-e st=403 msg=2
+par-p st=403 msg=2
+par-c st=403 msg=2
+par-n0 st=403 msg=2
+par-n st=403 msg=2
+for k in e p c n0 n; do echo "vis-$k st=$(st E2E-DONO-01-vis-$k) loc=$(locpath E2E-DONO-01-vis-$k)"; done
+vis-e st=302 loc=/entrar
+vis-p st=302 loc=/entrar
+vis-c st=302 loc=/entrar
+vis-n0 st=302 loc=/entrar
+vis-n st=302 loc=/entrar
+psql_q "select count(*) from events where name in ('XPAR $S','XVIS $S') or venue in ('Local XPAR $S','Local XVIS $S')"
+0
+snap "$XD" | cmp -s - "$TMPD/xd.snap" && echo xd-igual
+xd-igual
+snap "$XP" | cmp -s - "$TMPD/xp.snap" && echo xp-igual
+xp-igual
+tsnap "$XP" | cmp -s - "$TMPD/xp.tsnap" && echo xp-tsnap-igual
+xp-tsnap-igual
+item "$XP" | cmp -s - "$TMPD/xp.item" && echo xp-item-igual
+xp-item-igual
+seats "$XD"
+ausente
+# passo 3
+criar orgb E2E-DONO-01-b1 "E2 $S" "$D30" "Bar B $S" 1 '20,00'
+303
+salva XB "$(evid "E2 $S")"; echo "XB=$XB"
+export XB=$_sv
+XB=evt_a4mmk25zvk3z
+gest orgb E2E-DONO-01-b2 "$XB"
+200
+fpost orgb E2E-DONO-01-b3 E2E-DONO-01-b2 "/organizador/eventos/$XB/publicar"
+303
+salva XBL "$(idnome "E2 $S")"; echo "XBL=$XBL"
+export XBL=$_sv
+XBL=evt_a4mmk25zvk3z
+marca
+export T_REF=$_sv
+buy "$XBL" c3@example.com 4000000000000001
+202 {"ticketId":"tkt_ruuklcdetqic","code":"HU2E78GW","status":"pending"}
+salva TC3 "$(jget ticketId < "$TMPD/r.json")"
+export TC3=$_sv
+wait_status "$TC3" confirmed 10
+tkt_ruuklcdetqic status=confirmed t=4s
+[ "$XBL" = "$XB" ] && echo XBL=XB
+XBL=XB
+psql_q "select u.email||'|'||e.status||'|'||e.capacity||'|'||e.price_cents from events e join users u on u.id = e.organizer_id where e.id = '$XB'"
+org.b@catraca.test|published|1|2000
+gest orgb E2E-DONO-01-b4 "$XB"
+200
+painel E2E-DONO-01-b4
+Confirmados=1|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 20,00|Estornados=0
+# passo 4
+gest orga E2E-DONO-01-a1 "$XB"
+404
+gest orga E2E-DONO-01-a0 $Z
+404
+req orga E2E-DONO-01-a2 "$WEB/organizador"
+200
+mesma E2E-DONO-01-a1 "$XB" E2E-DONO-01-a0 $Z
+iguais status=404
+semdados E2E-DONO-01-a1 "E2 $S" "Bar B $S" "20,00"
+E2 1796745835 => 0
+Bar B 1796745835 => 0
+20,00 => 0
+semdados E2E-DONO-01-a2 "E2 $S" "$XB"
+E2 1796745835 => 0
+evt_a4mmk25zvk3z => 0
+fim_item E2E-DONO-01
+sem-limite E2E-DONO-01

@@ -1,0 +1,28 @@
+$ git diff --quiet HEAD -- src tests && echo sem-alteracoes
+sem-alteracoes
+$ git status --porcelain -- src tests
+(fim porcelain)
+tail -1 "$EV/_gates.txt"
+exit=0 fim=1796746226
+grep -F -e '<== gate unit: ok' -e '<== gate integration: ok' -e '<== gate concurrency: ok' "$EV/_gates.txt"
+<== gate unit: ok
+<== gate integration: ok
+<== gate concurrency: ok
+grep -E 'Tests .*failed' "$EV/_gates.txt"; echo "(fim failed)"
+(fim failed)
+grep -E '\|unit\| tests/unit/event-rules\.test\.ts \([1-9][0-9]* tests?\)' "$EV/_gates.txt"
+ ✓ |unit| tests/unit/event-rules.test.ts (31 tests) 14ms
+grep -E '\|integration\| tests/integration/organizer-events\.test\.ts \([1-9][0-9]* tests?\)' "$EV/_gates.txt"
+ ✓ |integration| tests/integration/organizer-events.test.ts (19 tests) 252ms
+grep -E '\|integration\| tests/integration/dashboard\.test\.ts \([1-9][0-9]* tests?\)' "$EV/_gates.txt"
+ ✓ |integration| tests/integration/dashboard.test.ts (5 tests) 60ms
+grep -E '\|concurrency\| tests/concurrency/capacity-edit\.test\.ts \([1-9][0-9]* tests?\)' "$EV/_gates.txt"
+ ✓ |concurrency| tests/concurrency/capacity-edit.test.ts (1 test) 405ms
+lim 30 docker ps -a --filter label=com.docker.compose.project=$PROJECT-gates -q; echo "(fim docker ps)"
+(fim docker ps)
+grep -E '^\s*Tests ' "$EV/_gates.txt"
+      Tests  162 passed (162)
+      Tests  142 passed (142)
+      Tests  28 passed (28)
+fim_item GATE-F04-01
+sem-limite GATE-F04-01

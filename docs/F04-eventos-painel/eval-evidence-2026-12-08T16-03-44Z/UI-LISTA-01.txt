@@ -1,0 +1,30 @@
+salva LAD "$(fx_event --organizer org.a@catraca.test --capacity 2 --price-cents 1000 --status draft --name "LA-d $S")"
+export LAD=$_sv
+salva LAP "$(fx_event --organizer org.a@catraca.test --capacity 2 --price-cents 1000 --status published --name "LA-p $S")"
+export LAP=$_sv
+salva LAC "$(fx_event --organizer org.a@catraca.test --capacity 2 --price-cents 1000 --status cancelled --name "LA-c $S")"
+export LAC=$_sv
+salva LB "$(fx_event --organizer org.b@catraca.test --capacity 2 --price-cents 1000 --status published --name "LB $S")"
+export LB=$_sv
+echo "LAD=$LAD LAP=$LAP LAC=$LAC LB=$LB"
+LAD=evt_k25qalbxjs4h LAP=evt_x2qegaywunbp LAC=evt_hbd3u6vbpxf5 LB=evt_hpxglvsbfgzl
+req orga UI-LISTA-01-a "$WEB/organizador"
+200
+for n in "LA-d $S" "LA-p $S" "LA-c $S"; do echo "$n: $(has UI-LISTA-01-a "$n")"; done
+LA-d 1796745835: 1
+LA-p 1796745835: 1
+LA-c 1796745835: 1
+for i in "$LAD" "$LAP" "$LAC" novo; do echo "href $i: $(tem UI-LISTA-01-a "$(attr href /organizador/eventos/$i)")"; done
+href evt_k25qalbxjs4h: 1
+href evt_x2qegaywunbp: 1
+href evt_hbd3u6vbpxf5: 1
+href novo: 1
+semdados UI-LISTA-01-a "LB $S" "$LB"
+LB 1796745835 => 0
+evt_hpxglvsbfgzl => 0
+grep -oE '/organizador/eventos/evt_[a-z2-7]{12}' "$EV/UI-LISTA-01-a.html" | sed 's#.*/##' | sort -u > "$TMPD/lista.ids"; cp "$TMPD/lista.ids" "$EV/UI-LISTA-01-lista.ids"; wc -l < "$TMPD/lista.ids"
+21
+psql_q "select count(*) from events e join users u on u.id = e.organizer_id where u.email <> 'org.a@catraca.test' and e.id = any(string_to_array('$(tr '\n' ',' < "$TMPD/lista.ids")', ','))"
+0
+fim_item UI-LISTA-01
+sem-limite UI-LISTA-01

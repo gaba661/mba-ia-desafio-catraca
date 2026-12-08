@@ -1,0 +1,24 @@
+LR1=evt_tafxc2wwza6c LR2=evt_z34zj7ejn7cg LR3=evt_x6njpskpa2zr
+== rodada 1 (evt_tafxc2wwza6c)
+200
+edicao status=409
+exit=0 dur=0s
+5 202
+5 409
+5|5
+== rodada 2 (evt_z34zj7ejn7cg)
+200
+edicao status=409
+exit=0 dur=0s
+5 202
+5 409
+5|5
+== rodada 3 (evt_x6njpskpa2zr)
+200
+edicao status=409
+exit=0 dur=0s
+5 202
+5 409
+5|5
+0
+sem-limite E2E-LOT-02

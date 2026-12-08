@@ -1,0 +1,74 @@
+criar orga E2E-LOT-01-c "LOT1 $S" "$D30" "Auditório $S" 4 '30,00'
+303
+salva L1 "$(evid "LOT1 $S")"; echo "L1=$L1"
+export L1=$_sv
+L1=evt_l7wfcgw2le7i
+gest orga E2E-LOT-01-g "$L1"
+200
+fpost orga E2E-LOT-01-p E2E-LOT-01-g "/organizador/eventos/$L1/publicar"
+303
+psql_q "select status from events where id = '$L1'"
+published
+marca; salva T_L1 "$T_REF"
+export T_REF=$_sv
+export T_L1=$_sv
+buy "$L1" l1a@example.com 4000000000000003; salva LA "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_dtamm7xavi5w","code":"HBC29KZV","status":"pending"}
+export LA=$_sv
+buy "$L1" l1b@example.com 4000000000000004; salva LB "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_6m4yxosgdtqs","code":"JB4JEZ2G","status":"pending"}
+export LB=$_sv
+buy "$L1" l1c@example.com 4000000000000001; salva LC "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_fkft6rqjdk66","code":"38JBEGKX","status":"pending"}
+export LC=$_sv
+wait_status "$LC" confirmed 10
+tkt_fkft6rqjdk66 status=confirmed t=4s
+seats "$L1"
+1
+gest orga E2E-LOT-01-0 "$L1"
+200
+snap "$L1" > "$TMPD/l1.snap"; cat "$TMPD/l1.snap"
+LOT1 1796745835|Auditório 1796745835|2027-01-07T21:00|4|3000|published|3|2026-12-08 16:08:10.914836+00|-|2026-12-08 16:08:11.100678+00
+echo "el=$(el)"
+el=4
+fpost orga E2E-LOT-01-a E2E-LOT-01-0 "/organizador/eventos/$L1/editar" capacity=2
+409
+novas E2E-LOT-01-a E2E-LOT-01-0
+Lotação não pode ficar menor que as vagas ocupadas
+volta E2E-LOT-01-a capacity 2
+volta-ok capacity
+snap "$L1" | cmp -s - "$TMPD/l1.snap" && echo igual
+igual
+seats "$L1"
+1
+echo "el=$(el) LA=$(tkt_status "$LA") LB=$(tkt_status "$LB")"
+el=4 LA=pending LB=pending
+fpost orga E2E-LOT-01-b E2E-LOT-01-0 "/organizador/eventos/$L1/editar" capacity=3
+303
+seguir orga E2E-LOT-01-b E2E-LOT-01-b2
+200
+seats "$L1"
+0
+buy "$L1" l1x@example.com 4000000000000001
+409 {"error":"sold_out"}
+salva T_REF "$T_L1"; ate 45; echo "el=$(el)"
+export T_REF=$_sv
+el=45
+echo "LA=$(tkt_status "$LA") LB=$(tkt_status "$LB")"
+LA=confirmed LB=declined
+seats "$L1"
+1
+gest orga E2E-LOT-01-d "$L1"
+200
+painel E2E-LOT-01-d
+Confirmados=2|Pendentes=0|Check-ins=0|Vagas disponíveis=1|Receita=R$ 60,00|Estornados=0
+fpost orga E2E-LOT-01-e E2E-LOT-01-d "/organizador/eventos/$L1/editar" capacity=1
+409
+novas E2E-LOT-01-e E2E-LOT-01-d
+Lotação não pode ficar menor que as vagas ocupadas
+volta E2E-LOT-01-e capacity 1
+volta-ok capacity
+psql_q "select capacity, occupied from events where id = '$L1'"
+3|2
+fim_item E2E-LOT-01
+sem-limite E2E-LOT-01

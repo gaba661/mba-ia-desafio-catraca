@@ -1,0 +1,58 @@
+criar orga E2E-PAINEL-01-c "PN1 $S" "$D30" "Arena $S" 5 '25,50'
+303
+salva N1 "$(evid "PN1 $S")"; echo "N1=$N1"
+export N1=$_sv
+N1=evt_uu2syzqrgzxv
+gest orga E2E-PAINEL-01-g "$N1"
+200
+fpost orga E2E-PAINEL-01-p E2E-PAINEL-01-g "/organizador/eventos/$N1/publicar"
+303
+psql_q "select status from events where id = '$N1'"
+published
+marca; salva T_N1 "$T_REF"
+export T_REF=$_sv
+export T_N1=$_sv
+buy "$N1" n1a@example.com 4000000000000003; salva NA "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_mbuoe4yxr7pi","code":"CSYBYE59","status":"pending"}
+export NA=$_sv
+buy "$N1" n1b@example.com 4000000000000001; salva NB "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_wglgbzwogrkv","code":"VCM72R5P","status":"pending"}
+export NB=$_sv
+buy "$N1" n1c@example.com 4000000000000001; salva NC "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_5eh6tploqbmv","code":"28HE845R","status":"pending"}
+export NC=$_sv
+buy "$N1" n1d@example.com 4000000000000002; salva ND "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_p4tbmbaahouo","code":"45SKH62B","status":"pending"}
+export ND=$_sv
+wait_status "$NB" confirmed 10
+tkt_wglgbzwogrkv status=confirmed t=5s
+wait_status "$NC" confirmed 10
+tkt_5eh6tploqbmv status=confirmed t=5s
+wait_status "$ND" declined 10
+tkt_p4tbmbaahouo status=declined t=5s
+echo "el=$(el)"; gest orga E2E-PAINEL-01-a "$N1"
+el=5
+200
+painel E2E-PAINEL-01-a
+Confirmados=2|Pendentes=1|Check-ins=0|Vagas disponíveis=2|Receita=R$ 51,00|Estornados=0
+psql_q "select count(*) filter (where status='confirmed')||'|'||count(*) filter (where status='pending')||'|'||count(*) filter (where status='declined') from tickets where event_id = '$N1'"
+2|1|1
+seats "$N1"
+2
+psql_q "update tickets set checked_in_at = now() where id = '$NB'"
+UPDATE 1
+gest orga E2E-PAINEL-01-b "$N1"
+200
+painel E2E-PAINEL-01-b
+Confirmados=2|Pendentes=1|Check-ins=1|Vagas disponíveis=2|Receita=R$ 51,00|Estornados=0
+salva T_REF "$T_N1"; ate 45; echo "el=$(el)"
+export T_REF=$_sv
+el=45
+tkt_status "$NA"
+confirmed
+gest orga E2E-PAINEL-01-c2 "$N1"
+200
+painel E2E-PAINEL-01-c2
+Confirmados=3|Pendentes=0|Check-ins=1|Vagas disponíveis=2|Receita=R$ 76,50|Estornados=0
+fim_item E2E-PAINEL-01
+sem-limite E2E-PAINEL-01

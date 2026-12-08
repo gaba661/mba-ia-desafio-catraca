@@ -1,0 +1,79 @@
+200
+== a (capacity='0')
+status=422
+novas:
+Lotação deve ser um número inteiro maior ou igual a 1
+volta-ok capacity
+== b (capacity='-1')
+status=422
+novas:
+Lotação deve ser um número inteiro maior ou igual a 1
+volta-ok capacity
+== c (capacity='1.5')
+status=422
+novas:
+Lotação deve ser um número inteiro maior ou igual a 1
+volta-ok capacity
+== d (capacity='abc')
+status=422
+novas:
+Lotação deve ser um número inteiro maior ou igual a 1
+volta-ok capacity
+== e (capacity='')
+status=422
+novas:
+Lotação deve ser um número inteiro maior ou igual a 1
+volta-ok capacity
+== f (price='0')
+status=422
+novas:
+Preço deve ser um valor em reais maior que zero
+volta-ok price
+== g (price='0,00')
+status=422
+novas:
+Preço deve ser um valor em reais maior que zero
+volta-ok price
+== h (price='-10')
+status=422
+novas:
+Preço deve ser um valor em reais maior que zero
+volta-ok price
+== i (price='abc')
+status=422
+novas:
+Preço deve ser um valor em reais maior que zero
+volta-ok price
+== j (price='')
+status=422
+novas:
+Preço deve ser um valor em reais maior que zero
+volta-ok price
+== k (price='10,999')
+status=422
+novas:
+Preço deve ser um valor em reais maior que zero
+volta-ok price
+== l (name='   ')
+status=422
+novas:
+Informe o nome do evento
+volta-ok name
+== m (venue='')
+status=422
+novas:
+Informe o local
+volta-ok venue
+== n (startsAt='')
+status=422
+novas:
+Informe data e hora válidas
+volta-ok startsAt
+== o (startsAt='amanhã')
+status=422
+novas:
+Informe data e hora válidas
+volta-ok startsAt
+== contagem
+0
+sem-limite UI-EVT-03
