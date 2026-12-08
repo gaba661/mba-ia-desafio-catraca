@@ -1,0 +1,71 @@
+início UI-MEUS-01
+M1=evt_nm52cfnxsqxh M2=evt_ffqumzaxiyte
+200
+200
+303
+/meus-ingressos
+ms=53
+303
+/meus-ingressos
+ms=50
+CM1=562FJJM4 CM2=SQNANEBX
+202 {"ticketId":"tkt_admsnnccrxms","code":"5933X9SV","status":"pending"}
+CMA=5933X9SV
+## quando
+562FJJM4 rótulo=confirmado t=3s
+## then
+200
+text/html; charset=utf-8
+no-store
+MEUS1 1796749464 15/12/2026 14:00 confirmado 562FJJM4 R$ 45,50
+1
+confirmado
+MEUS2 1796749464 15/12/2026 14:00 pendente SQNANEBX R$ 10,00
+1
+pendente
+el=3
+0
+tkt_oqvj4kmlizbu|562FJJM4|confirmed|4550|web
+[1]-  Done                    "$@"
+tkt_hkiqx3dcu2gr|SQNANEBX|pending|1000|web
+[2]   Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+[3]-  Done                    "$@"
+[4]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+4QWHKEFN
+562FJJM4
+JDGG4NTJ
+P2U84K24
+SQNANEBX
+T2ETMZBP
+V3D3ECDJ
+0
+[1]-  Done                    "$@"
+7
+[2]   Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+[3]-  Done                    "$@"
+7
+[4]   Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+[5]-  Done                    "$@"
+## visitante
+[6]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+302
+/entrar
+562FJJM4 => 0
+## organizador
+403
+
+562FJJM4 => 0
+SQNANEBX => 0
+MEUS1 1796749464 => 0
+MEUS2 1796749464 => 0
+sem-limite UI-MEUS-01

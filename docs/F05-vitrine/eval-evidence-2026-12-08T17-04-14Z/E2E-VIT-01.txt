@@ -1,0 +1,127 @@
+início E2E-VIT-01
+## 1
+303
+Location=/organizador/eventos/evt_f432du2i4rdm
+200
+X9=evt_f432du2i4rdm
+draft|10000
+[1]-  Done                    "$@"
+## 2
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+200
+404
+404
+404
+k1 Location=
+CX9 1796749464 => 0
+Teatro CX9 1796749464 => 0
+evt_f432du2i4rdm => 0
+iguais status=404
+CX9 1796749464 => 0
+Teatro CX9 1796749464 => 0
+0
+0|0
+## 3
+200
+303
+Location=/organizador/eventos/evt_f432du2i4rdm
+200
+published
+[1]-  Done                    "$@"
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+200
+200
+CX9 1796749464 Data 07/01/2027 21:00 Local Teatro CX9 1796749464 Preço R$ 100,00 Vagas disponíveis 5
+1
+1
+1
+1
+1
+200
+1
+1
+## 4
+200
+303
+/meus-ingressos
+ms=51
+KAYCBHKX rótulo=confirmado t=5s
+## 5
+200
+303
+Location=/organizador/eventos/evt_f432du2i4rdm
+200
+200
+200
+15000
+[1]-  Done                    "$@"
+CX9 1796749464 Data 07/01/2027 21:00 Local Teatro CX9 1796749464 Preço R$ 150,00 Vagas disponíveis 4
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+1
+0
+1
+0
+## 6
+200
+303
+/meus-ingressos
+ms=53
+47MYDBBE rótulo=confirmado t=3s
+tkt_rwx2iiseifh2|KAYCBHKX|confirmed|10000|web
+tkt_4keiwqp4ubos|47MYDBBE|confirmed|15000|web
+[1]-  Done                    "$@"
+10000
+15000
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+## 7
+303
+/meus-ingressos
+ms=41
+painel ok t=0s
+Confirmados=2|Pendentes=1|Check-ins=0|Vagas disponíveis=2|Receita=R$ 250,00|Estornados=0
+## 8
+el=0
+200
+303
+Location=/organizador/eventos/evt_f432du2i4rdm
+200
+cancelled
+[1]-  Done                    "$@"
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+KAYCBHKX rótulo=estornado t=0s
+47MYDBBE rótulo=estornado t=0s
+FA2DWUT5 rótulo=cancelado t=0s
+## 9
+200
+404
+404
+404
+k2 Location=
+200
+CX9 1796749464 => 0
+evt_f432du2i4rdm => 0
+iguais status=404
+CX9 1796749464 => 0
+Teatro CX9 1796749464 => 0
+0
+3|0
+Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 0,00|Estornados=2
+## 10
+el=45
+200
+cancelado
+estornado
+estornado
+cancelled
+
+sem-limite E2E-VIT-01

@@ -1,0 +1,26 @@
+início UI-BUY-03
+B3=evt_nlxa3wcmlaqm
+pagina: 200 action: 1 name: 1
+--- quando
+fcomprar: 303
+seats: 0
+vreq e: 200
+el=0
+locpath a: /meus-ingressos ms: 63 esgotados e: 1
+C3=9USU6HAW
+9USU6HAW rótulo=recusado t=3s
+seats: 1
+vreq p: 200 action: 1 name: 1 esgotados: 0
+vreq l: 200
+trecho: BUY3 1796749889 Data 15/12/2026 14:00 Local Local de teste Preço R$ 20,00 Vagas disponíveis 1
+casa rvagas1: 1 esgotados: 0
+tweb: tkt_x76prdflix7v|9USU6HAW|declined|2000|web
+tc: 1|0
+--- outro final
+comprar b: 303 locpath=/meus-ingressos ms=43
+C3B=J38EENKD
+J38EENKD rótulo=recusado t=3s
+seats: 1 tc: 2|0
+tweb: tkt_x76prdflix7v|9USU6HAW|declined|2000|web
+tkt_3f63k65rvh4h|J38EENKD|declined|2000|web
+sem-limite UI-BUY-03

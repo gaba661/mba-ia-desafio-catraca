@@ -1,0 +1,21 @@
+início GATE-F05-01
+sem-alteracoes
+porcelain: []
+HEAD: 896e79e
+espera gates: exit=0 dur=28s
+<== gate artifacts: ok
+<== gate lint: ok
+<== gate typecheck: ok
+<== gate unit: ok
+<== gate integration: ok
+<== gate concurrency: ok
+failed: []
+ ✓ |unit| tests/unit/storefront-html.test.ts (9 tests) 7ms
+ ✓ |integration| tests/integration/storefront.test.ts (11 tests) 189ms
+ ✓ |integration| tests/integration/my-tickets.test.ts (6 tests) 197ms
+ ✓ |concurrency| tests/concurrency/storefront-burst.test.ts (20 tests) 930ms
+      Tests  178 passed (178)
+      Tests  172 passed (172)
+      Tests  50 passed (50)
+docker ps gates: []
+sem-limite GATE-F05-01

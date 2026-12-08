@@ -1,0 +1,71 @@
+início E2E-MEUS-01
+K7=evt_hduxb6mt625h
+## 1
+302
+302
+cx7a-1796749464@example.com|participant
+cx7b-1796749464@example.com|participant
+[1]-  Done                    "$@"
+## 2
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+200
+303
+/meus-ingressos
+ms=63
+303
+/meus-ingressos
+ms=59
+## 3
+200
+303
+/meus-ingressos
+ms=64
+## 4
+202 {"ticketId":"tkt_f5qndfwlzxje","code":"8BX49QWY","status":"pending"}
+## 5
+tkt_l6idc4zj34yj|D838GSXV|pending|2000|web
+tkt_fz6dzqstcovt|Q5X6EMNX|pending|2000|web
+[1]-  Done                    "$@"
+tkt_g3p7vf5abc3z|YEGUX29N|pending|2000|web
+[2]   Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+[3]-  Done                    "$@"
+[4]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+CA1=D838GSXV CA2=Q5X6EMNX CB1=YEGUX29N CKA=8BX49QWY
+tkt_fz6dzqstcovt|Q5X6EMNX|pending|2000|web
+## 6
+D838GSXV rótulo=confirmado t=3s
+Q5X6EMNX rótulo=recusado t=4s
+YEGUX29N rótulo=confirmado t=4s
+## Ana
+Meus ingressos — Catraca Catraca Ana CX7 1796749464 Meus ingressos Sair Meus ingressos Evento Data Status Código Valor pago CX7 1796749464 15/12/2026 14:00 recusado Q5X6EMNX R$ 20,00 CX7 1796749464 15/12/2026 14:00 confirmado D838GSXV R$ 20,00
+YEGUX29N => 0
+8BX49QWY => 0
+Bia CX7 1796749464 => 0
+D838GSXV
+Q5X6EMNX
+D838GSXV Q5X6EMNX
+[1]-  Done                    "$@"
+D838GSXV Q5X6EMNX [2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+
+## Bia
+Meus ingressos — Catraca Catraca Bia CX7 1796749464 Meus ingressos Sair Meus ingressos Evento Data Status Código Valor pago CX7 1796749464 15/12/2026 14:00 confirmado YEGUX29N R$ 20,00
+D838GSXV => 0
+Q5X6EMNX => 0
+8BX49QWY => 0
+Ana CX7 1796749464 => 0
+YEGUX29N
+[1]-  Done                    "$@"
+1
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+4|3
+sem-limite E2E-MEUS-01

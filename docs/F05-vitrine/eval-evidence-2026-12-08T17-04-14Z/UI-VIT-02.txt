@@ -1,0 +1,41 @@
+início UI-VIT-02
+PP=evt_feih3sxzd65s PD=evt_tinbecqlb52k PC=evt_qozx27gdffsk
+## vreq PP
+200
+text/html; charset=utf-8
+no-store
+## has nome/local
+2
+1
+## texto
+PAG-P 1796749464 — Catraca Catraca Entrar Criar conta PAG-P 1796749464 Data 07/01/2027 21:00 Local Sala PP 1796749464 Preço R$ 99,90 Vagas disponíveis 2 Número do cartão Comprar
+## data/preco/vagas
+1
+1
+1
+## form action/cardNumber
+1
+1
+## esgotados
+0
+## par PP
+200
+1
+1
+## d c x
+404
+404
+404
+iguais status=404
+iguais status=404
+PAG-D 1796749464 => 0
+Sala PD 1796749464 => 0
+PAG-C 1796749464 => 0
+Sala PC 1796749464 => 0
+0
+0
+## par pd px
+404
+404
+iguais status=404
+sem-limite UI-VIT-02

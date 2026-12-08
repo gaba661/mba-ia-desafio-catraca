@@ -1,0 +1,15 @@
+início UI-BUY-00
+BV=evt_optoybp6qskx
+pagina vis: 200
+form action: 1 name: 1 link-entrar: 1
+comprar vis: 302 locpath=/entrar
+seguir: 200 email: 1 password: 1
+comprar vis 123: 302 locpath=/entrar
+vreq p2: 200
+fpost vis: 302 locpath=/entrar
+corpo: cardNumber=4000000000000001
+tc: 0|0 seats: 2
+comprar orga: 403 locpath=
+tc: 0|0
+meus vis: 302 locpath=/entrar
+sem-limite UI-BUY-00

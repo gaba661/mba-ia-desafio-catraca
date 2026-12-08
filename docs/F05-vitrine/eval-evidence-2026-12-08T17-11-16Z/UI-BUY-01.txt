@@ -1,0 +1,21 @@
+início UI-BUY-01
+B1=evt_nkia74ccuqkt P5=p5-1796749889@example.com
+cadastrar: 302
+role: participant
+meus m0: 200 codigos: 0
+pagina: 200 action: 1 name: 1
+--- quando
+fcomprar: 303
+seguir: 200
+el=0
+codigos: SYAB7JYK
+rotulo: pendente
+locpath a: /meus-ingressos ms: 51 status: 303
+linhas codigos: 1
+tweb: tkt_slltkbvj3i3c|SYAB7JYK|pending|10000|web
+SYAB7JYK rótulo=confirmado t=4s
+linha c: BUY1 1796749889 07/01/2027 21:00 confirmado SYAB7JYK R$ 100,00 -> 1
+tcampos: ticketId=tkt_slltkbvj3i3c|code=SYAB7JYK|eventId=evt_nkia74ccuqkt|status=confirmed|checkedIn=false
+esperado: ticketId=tkt_slltkbvj3i3c|code=SYAB7JYK|eventId=evt_nkia74ccuqkt|status=confirmed|checkedIn=false
+seats: 1 tc: 1|1
+sem-limite UI-BUY-01

@@ -1,0 +1,26 @@
+início UI-BUY-02
+B2=evt_2uk77bozwvge
+pagina: 200 action: 1 name: 1 has: 2 nao-vazia
+== a cardNumber=[123]: 422 ms=51 corpo=cardNumber=123 has=2
+novas:
+Cartão inválido
+== b cardNumber=[400000000000001]: 422 ms=53 corpo=cardNumber=400000000000001 has=2
+novas:
+Cartão inválido
+== c cardNumber=[40000000000000011]: 422 ms=50 corpo=cardNumber=40000000000000011 has=2
+novas:
+Cartão inválido
+== d cardNumber=[400000000000000a]: 422 ms=57 corpo=cardNumber=400000000000000a has=2
+novas:
+Cartão inválido
+== e cardNumber=[]: 422 ms=50 corpo=cardNumber= has=2
+novas:
+Cartão inválido
+== g sem campo: 422 has=2
+novas:
+Cartão inválido
+tc: 0|0 gw: 0 seats: 2
+controle: 303 locpath=/meus-ingressos ms=61
+tweb: tkt_vfzboyuxw2my|GXNW4WG2|pending|1000|web
+tc: 1|1
+sem-limite UI-BUY-02

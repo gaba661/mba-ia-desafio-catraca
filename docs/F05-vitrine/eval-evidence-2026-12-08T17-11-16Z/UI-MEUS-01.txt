@@ -1,0 +1,34 @@
+início UI-MEUS-01
+M1=evt_ukvw5nq5ugnh M2=evt_fog537m6t7qg
+pag0: 200 pag1: 200
+fcomprar a: 303 locpath=/meus-ingressos ms=54
+fcomprar b: 303 locpath=/meus-ingressos ms=53
+CM1=R4FH4Y8U CM2=SHBEPSJ9
+buy: 202 {"ticketId":"tkt_34zh53dnegod","code":"RRWXUS58","status":"pending"}
+CMA=RRWXUS58
+--- quando
+R4FH4Y8U rótulo=confirmado t=5s
+st: 200 CT: text/html; charset=utf-8 CC: no-store
+linha CM1: MEUS1 1796749889 15/12/2026 14:00 confirmado R4FH4Y8U R$ 45,50 -> 1 rotulo: confirmado
+linha CM2: MEUS2 1796749889 15/12/2026 14:00 pendente SHBEPSJ9 R$ 10,00 -> 1 rotulo: pendente
+has CMA: 0
+tweb M1: tkt_rc6wddhyv7qx|R4FH4Y8U|confirmed|4550|web
+tweb M2: tkt_n6pud2anobjn|SHBEPSJ9|pending|1000|web
+m1.cod:
+5R446EWP
+9USU6HAW
+AEDGQC7Y
+GXNW4WG2
+J38EENKD
+R4FH4Y8U
+SHBEPSJ9
+alheios: 0
+na pagina: 7 da conta: 7
+vis: 302 locpath=/entrar
+R4FH4Y8U => 0
+orga: 403 locpath=
+R4FH4Y8U => 0
+SHBEPSJ9 => 0
+MEUS1 1796749889 => 0
+MEUS2 1796749889 => 0
+sem-limite UI-MEUS-01
