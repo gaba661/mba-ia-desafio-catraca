@@ -1,0 +1,6 @@
+{
+  "attribution": { "commit": "", "pr": "" },
+  "permissions": {
+    "deny": ["Edit(./docs/**/eval-report-*.md)"]
+  }
+}

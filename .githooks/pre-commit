@@ -1,0 +1,15 @@
+#!/bin/sh
+# Relatório de avaliação é imutável: recusa commit que modifica, renomeia ou apaga
+# docs/**/eval-report-*.md ou qualquer arquivo de docs/**/eval-evidence-*/ já existente.
+# POSIX sh; roda igual em Linux e macOS. Garantia real: check-artifacts nos gates.
+bad=$(git diff --cached --name-status --diff-filter=MDR \
+  | awk -F '\t' '{ for (i = 2; i <= NF; i++) print $i }' \
+  | grep -E '^docs/(.*/)?(eval-report-[^/]*\.md$|eval-evidence-[^/]*/)' \
+  | sort -u)
+if [ -n "$bad" ]; then
+  echo "pre-commit: relatório de avaliação ou evidência já commitada não pode ser alterada, movida nem apagada:" >&2
+  echo "$bad" | sed 's/^/  - /' >&2
+  echo "Nova avaliação = arquivo novo (npm run evaluate -- Fxx)." >&2
+  exit 1
+fi
+exit 0
