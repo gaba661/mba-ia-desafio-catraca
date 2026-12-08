@@ -1,0 +1,15 @@
+EVT=evt_aufvpjdisjmm
+EVZ=evt_bbsf7s6c22nn
+--- cabeçalhos
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+array=true
+--- EVT
+{"id":"evt_aufvpjdisjmm","name":"Jazz no Porão","startsAt":"2027-03-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+--- EVZ
+{"id":"evt_bbsf7s6c22nn","name":"Fuso","startsAt":"2027-03-05T21:30:00-03:00","priceCents":2550,"availableSeats":3}
+--- pub.txt
+evt_aufvpjdisjmm 2
+evt_bbsf7s6c22nn 3
+conjunto ok
+formato ok

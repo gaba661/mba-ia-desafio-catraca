@@ -1,0 +1,13 @@
+E3=evt_yqrk6tuvv4jb
+b5: 202 {"ticketId":"tkt_dtyyaxf6bpnx","code":"8VMM7YWD","status":"pending"}
+b6: 202 {"ticketId":"tkt_3g65oo3ynz7u","code":"TA6T5WJH","status":"pending"}
+b7: 202 {"ticketId":"tkt_3drwaz5lzlsv","code":"SRW9Z9E4","status":"pending"}
+tkt_3g65oo3ynz7u status=confirmed t=3s
+el=3
+fixture: {"id":"evt_yqrk6tuvv4jb","status":"cancelled","changed":true}
+tkt_3g65oo3ynz7u status=refunded t=1s
+tkt_dtyyaxf6bpnx status=cancelled t=1s
+tkt_3drwaz5lzlsv status=cancelled t=1s
+seats=ausente
+b8: 404 {"error":"event_not_available"}
+cancelled|0

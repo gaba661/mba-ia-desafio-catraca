@@ -1,0 +1,8 @@
+consulta tardia: E4 +19s, E5 +17s depois do início da rajada
+evt_iyv34tsd7sb4 seats=0 status=confirmed:5 
+evt_64wndmhggfql seats=0 status=confirmed:5 
+5|5
+5|5
+5|5
+5|5
+5|5

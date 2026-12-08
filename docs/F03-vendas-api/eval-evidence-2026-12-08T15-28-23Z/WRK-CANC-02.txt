@@ -1,0 +1,9 @@
+T5=tkt_dtyyaxf6bpnx T6=tkt_3g65oo3ynz7u T7=tkt_3drwaz5lzlsv E3=evt_yqrk6tuvv4jb
+[15:32:14] el=45 T5=cancelled T7=cancelled T6=refunded
+tkt_3drwaz5lzlsv|delivered|f
+tkt_3g65oo3ynz7u|delivered|t
+tkt_dtyyaxf6bpnx|delivered|f
+0
+seats=ausente
+b9: 404 {"error":"event_not_available"}
+fixture: {"id":"evt_yqrk6tuvv4jb","status":"cancelled","changed":false}

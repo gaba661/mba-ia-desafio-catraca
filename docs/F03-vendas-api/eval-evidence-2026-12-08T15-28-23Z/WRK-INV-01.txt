@@ -1,0 +1,5 @@
+I1: 0
+I2: 0
+cancelado sem ativo: 0
+partner sem gateway: 0
+worker em dia: 0

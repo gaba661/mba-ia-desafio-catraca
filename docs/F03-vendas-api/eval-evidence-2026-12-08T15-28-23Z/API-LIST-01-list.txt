@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-length: 372
+Date: Tue, 08 Dec 2026 15:29:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+[{"id":"evt_rhugcdikkvr3","name":"Fixture 5r6vkr46","startsAt":"2026-12-15T12:00:00-03:00","priceCents":1000,"availableSeats":4},{"id":"evt_aufvpjdisjmm","name":"Jazz no Porão","startsAt":"2027-03-05T21:00:00-03:00","priceCents":10000,"availableSeats":2},{"id":"evt_bbsf7s6c22nn","name":"Fuso","startsAt":"2027-03-05T21:30:00-03:00","priceCents":2550,"availableSeats":3}]

@@ -1,0 +1,17 @@
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-f03-clone-app-1 Stopping 
+ Container catraca-f03-clone-app-1 Stopped 
+ Container catraca-f03-clone-app-1 Removing 
+ Container catraca-f03-clone-app-1 Removed 
+ Container catraca-f03-clone-db-1 Stopping 
+ Container catraca-f03-clone-db-1 Stopped 
+ Container catraca-f03-clone-db-1 Removing 
+ Container catraca-f03-clone-db-1 Removed 
+ Volume catraca-f03-clone_pgdata Removing 
+ Network catraca-f03-clone_default Removing 
+ Volume catraca-f03-clone_pgdata Removed 
+ Network catraca-f03-clone_default Removed 
+down ok: nenhum container de catraca-f03-clone nem catraca-f03-clone-gates; porta 32775 sem resposta

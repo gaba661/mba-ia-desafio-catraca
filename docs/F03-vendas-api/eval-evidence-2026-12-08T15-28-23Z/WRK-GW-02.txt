@@ -1,0 +1,12 @@
+EVT=evt_cuvbpfnzq2wz
+b1: 202 {"ticketId":"tkt_sja5sewm5dtr","code":"J3KYQGJZ","status":"pending"}
+seats=0
+b2: 409 {"error":"sold_out"}
+tkt_sja5sewm5dtr status=declined t=3s
+seats=1
+b3: 202 {"ticketId":"tkt_pweznc7pr7wa","code":"D6V6AHRK","status":"pending"}
+seats=0
+tkt_pweznc7pr7wa status=confirmed t=3s
+1
+confirmed|1
+declined|1

@@ -1,0 +1,25 @@
+E4 evento=evt_iyv34tsd7sb4 dur=2s
+E5 evento=evt_64wndmhggfql dur=2s
+R3 evento=evt_t672loiepzjb dur=2s
+R4 evento=evt_uoj22zl63tvk dur=2s
+R5 evento=evt_s4ttg33qhpo5 dur=2s
+== E4
+exit=0
+5 202
+25 409
+== E5
+exit=0
+5 202
+25 409
+== R3
+exit=0
+5 202
+25 409
+== R4
+exit=0
+5 202
+25 409
+== R5
+exit=0
+5 202
+25 409

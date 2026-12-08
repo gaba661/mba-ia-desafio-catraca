@@ -1,0 +1,8 @@
+EVT=evt_dsrt73ph734u seats=3
+buy1: 202 {"ticketId":"tkt_h4myrlguz33d","code":"CU5PYPM3","status":"pending"}
+seats=2
+buy2: 202 {"ticketId":"tkt_qohavnegn4ur","code":"H468BCYP","status":"pending"}
+seats=1
+tkt_status T1=pending T2=pending
+2|2
+dur=0s

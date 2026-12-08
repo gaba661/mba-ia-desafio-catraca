@@ -1,0 +1,97 @@
+
+> catraca@0.0.0 up
+> node scripts/up.mjs
+
+up: subindo o projeto catraca-f03-clone (a primeira subida constrói a imagem e demora mais)
+#1 [internal] load local bake definitions
+#1 reading from stdin 537B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 682B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-slim
+#5 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 222B done
+#6 DONE 0.0s
+
+#7 [deps 1/4] FROM docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#7 resolve docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 447.90kB done
+#8 DONE 0.0s
+
+#9 [dev 1/1] COPY . .
+#9 CACHED
+
+#10 [deps 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [deps 3/4] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [deps 4/4] RUN npm ci --no-audit --no-fund
+#12 CACHED
+
+#13 [runtime 5/6] COPY --from=build /app/dist ./dist
+#13 CACHED
+
+#14 [build 1/1] RUN npm run build
+#14 CACHED
+
+#15 [runtime 4/6] RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+#15 CACHED
+
+#16 [runtime 6/6] COPY src/db/migrations ./src/db/migrations
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:ea33b7e858393cc5caa965f66fdabf9a52ac2a05b1726ea16cb711032b2cf57a done
+#17 exporting config sha256:982647ae3a3100697cc3021ec4314263f1631140cf4c70054f6304214587554a done
+#17 exporting attestation manifest sha256:cdae0cb586481bd3e029d2f3dee913bae5819941adb23bb1183546e9bd44fb57 done
+#17 exporting manifest list sha256:d8a175c043239e20324148af1489bf20c87d89afa1f534db6daeb151d61745a6 done
+#17 naming to docker.io/library/catraca-f03-clone-app:latest done
+#17 unpacking to docker.io/library/catraca-f03-clone-app:latest done
+#17 DONE 0.1s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image catraca-f03-clone-app Building 
+ Image catraca-f03-clone-app Built 
+ Network catraca-f03-clone_default Creating 
+ Volume catraca-f03-clone_pgdata Creating 
+ Volume catraca-f03-clone_pgdata Created 
+ Network catraca-f03-clone_default Created 
+ Container catraca-f03-clone-db-1 Creating 
+ Container catraca-f03-clone-db-1 Created 
+ Container catraca-f03-clone-app-1 Creating 
+ Container catraca-f03-clone-app-1 Created 
+ Container catraca-f03-clone-db-1 Starting 
+ Container catraca-f03-clone-db-1 Started 
+ Container catraca-f03-clone-db-1 Waiting 
+ Container catraca-f03-clone-db-1 Healthy 
+ Container catraca-f03-clone-app-1 Starting 
+ Container catraca-f03-clone-app-1 Started 
+Catraca de pé (projeto catraca-f03-clone)
+WEB=http://localhost:32775
+API=http://localhost:32775
+PROJECT=catraca-f03-clone
+KEY=pk_catraca_demo_7f3a9c2e51d84b06
+Contas da seed (README, Credenciais):
+  Organizador A  org.a@catraca.test / organizador-a-123
+  Organizador B  org.b@catraca.test / organizador-b-123
+  Participante   participante@catraca.test / participante-123
+exit=0

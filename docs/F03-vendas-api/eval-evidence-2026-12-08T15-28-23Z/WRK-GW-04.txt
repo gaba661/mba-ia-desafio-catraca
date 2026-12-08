@@ -1,0 +1,20 @@
+EVT=evt_bgbflrdrux3a
+b1: 202 {"ticketId":"tkt_kjsqaxcw4fmw","code":"BD3QA9WV","status":"pending"}
+b2: 202 {"ticketId":"tkt_dac43jklhmet","code":"TU7M22KJ","status":"pending"}
+b3: 202 {"ticketId":"tkt_axkclkz5uifv","code":"BAAF8T9K","status":"pending"}
+ Container catraca-f03-app-1 Stopping 
+ Container catraca-f03-app-1 Stopped 
+stop exit=0 dur=0s el=0
+curl=7
+el=45
+2
+tkt_axkclkz5uifv|pending
+tkt_dac43jklhmet|pending
+tkt_kjsqaxcw4fmw|pending
+up exit=0 dur=4s
+WEB=http://localhost:27020
+tkt_kjsqaxcw4fmw status=confirmed t=0s
+tkt_dac43jklhmet status=declined t=0s
+tkt_axkclkz5uifv status=confirmed t=0s
+seats=1
+2|2

@@ -1,0 +1,8 @@
+EVT=evt_766s4wkqkihv
+202 time=0.005618
+corpo: {"ticketId":"tkt_cj4b2n5zgqlz","code":"J7AE62XV","status":"pending"}
+ticketId,code,status pending true true
+T=tkt_cj4b2n5zgqlz C=J7AE62XV
+pending|partner|t|ana@example.com|10000|J7AE62XV
+scheduled|approved|t
+0
