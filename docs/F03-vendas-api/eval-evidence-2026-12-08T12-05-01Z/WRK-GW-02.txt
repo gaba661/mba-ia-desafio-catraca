@@ -1,0 +1,12 @@
+EVT=evt_cdpfrcsbbcbm
+202 {"ticketId":"tkt_dxsbm4hyton3","code":"GXR9HDKG","status":"pending"}
+seats: 0
+409 {"error":"sold_out"}
+tkt_dxsbm4hyton3 status=declined t=5s
+seats: 1
+202 {"ticketId":"tkt_knn52lrpur3u","code":"V94WPXSM","status":"pending"}
+seats: 0
+tkt_knn52lrpur3u status=confirmed t=3s
+1
+confirmed|1
+declined|1

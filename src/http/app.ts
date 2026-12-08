@@ -7,6 +7,7 @@ import type { Db } from '../db/client.js';
 import { authRoutes } from './routes/auth.js';
 import { healthRoutes } from './routes/health.js';
 import { organizerRoutes } from './routes/organizer.js';
+import { partnerApiRoutes } from './routes/partner-api.js';
 import { storefrontRoutes } from './routes/storefront.js';
 import { registerSession } from './session.js';
 
@@ -21,5 +22,6 @@ export async function buildApp({ db, env, logger = false }: AppDeps): Promise<Fa
   await app.register(storefrontRoutes);
   await app.register(authRoutes, { db, env });
   await app.register(organizerRoutes, { db });
+  await app.register(partnerApiRoutes, { prefix: '/api/partner', db, env });
   return app;
 }

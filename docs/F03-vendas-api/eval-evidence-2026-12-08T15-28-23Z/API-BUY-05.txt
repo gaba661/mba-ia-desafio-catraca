@@ -1,0 +1,8 @@
+EVT=evt_mrzcvs772wih
+dado: 202 {"ticketId":"tkt_mxiwrzuy3loa","code":"PGPP4AE2","status":"pending"}
+quando: 409 {"error":"sold_out"} el=0s
+seats=0
+1|1|1
+422 vence 409: 422 {"error":"invalid_request"}
+fixture: {"id":"evt_mrzcvs772wih","status":"cancelled","changed":true}
+404 vence 409: 404 {"error":"event_not_available"} el=1s

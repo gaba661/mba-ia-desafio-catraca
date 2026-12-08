@@ -1,0 +1,12 @@
+EVT=evt_sfyp7uwbtuor
+202 {"ticketId":"tkt_ew3nwpgwdtm6","code":"SN6933CK","status":"pending"}
+202 {"ticketId":"tkt_4hydx5lpynz7","code":"EZSJS7UZ","status":"pending"}
+seats: 0
+== el=29s (12:07:54)
+T1=pending T2=pending seats=0
+409 {"error":"sold_out"}
+el=29s
+== el=45s (12:08:10)
+T1=confirmed T2=declined seats=1
+approved|t
+declined|t

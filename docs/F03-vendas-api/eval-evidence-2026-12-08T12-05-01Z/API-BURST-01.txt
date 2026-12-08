@@ -1,0 +1,30 @@
+E4=evt_2k3tyncfidzw
+E5=evt_rkkmeuigsfvj
+R3=evt_vjlzmqzkjwv3
+R4=evt_wt3m2yor7mji
+R5=evt_xeln6hvs2ucb
+E4 dur=2s
+E5 dur=2s
+R3 dur=2s
+R4 dur=2s
+R5 dur=2s
+== E4
+5 202
+25 409
+exit=0
+== E5
+5 202
+25 409
+exit=0
+== R3
+5 202
+25 409
+exit=0
+== R4
+5 202
+25 409
+exit=0
+== R5
+5 202
+25 409
+exit=0

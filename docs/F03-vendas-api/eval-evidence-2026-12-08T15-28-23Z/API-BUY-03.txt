@@ -1,0 +1,19 @@
+EVT=evt_6evx6peolp2m EVI=evt_qgqv5keaz3kn
+1. 422 {"error":"invalid_request"}
+2. 422 {"error":"invalid_request"}
+3. 422 {"error":"invalid_request"}
+4. 422 {"error":"invalid_request"}
+5. 422 {"error":"invalid_request"}
+6. 422 {"error":"invalid_request"}
+7. 422 {"error":"invalid_request"}
+8. 422 {"error":"invalid_request"}
+9. 422 {"error":"invalid_request"}
+10. 422 {"error":"invalid_request"}
+11. 422 {"error":"invalid_request"}
+--- banco
+0|0
+--- controle: 202 {"ticketId":"tkt_gupyozmwe4a5","code":"SUBRUFA9","status":"pending"}
+--- informativos
+I1. 422 {"error":"invalid_request"}
+I2. 422 {"error":"invalid_request"}
+I3. 422 {"error":"invalid_request"}

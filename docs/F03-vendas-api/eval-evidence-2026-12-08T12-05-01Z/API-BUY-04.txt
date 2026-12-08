@@ -1,0 +1,11 @@
+DRAFT=evt_s7hcbxdoa6qj CANC=evt_s4eb3tafpb2r PUBC=evt_htrpgaxfyww7
+{"id":"evt_htrpgaxfyww7","status":"cancelled","changed":true}
+evt_aaaaaaaaaaaa: 404 {"error":"event_not_available"}
+nao-existe: 404 {"error":"event_not_available"}
+evt_s7hcbxdoa6qj: 404 {"error":"event_not_available"}
+evt_s4eb3tafpb2r: 404 {"error":"event_not_available"}
+evt_htrpgaxfyww7: 404 {"error":"event_not_available"}
+== 422 vence 404
+evt_aaaaaaaaaaaa/123: 422 {"error":"invalid_request"}
+DRAFT/123: 422 {"error":"invalid_request"}
+0

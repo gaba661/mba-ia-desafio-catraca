@@ -1,0 +1,10 @@
+E6=evt_3q7ye5d4ugrn (rodada complementar, comando literal)
+      5 202
+     25 409
+rajada dur=1s
+[15:32:50] t=0s seats=0 status=pending:5 
+[15:32:51] t=1s seats=0 status=pending:5 
+[15:32:52] t=2s seats=0 status=confirmed:2 pending:3 
+[15:32:53] t=3s seats=0 status=confirmed:5 
+ok
+5|5

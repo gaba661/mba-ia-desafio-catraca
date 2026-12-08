@@ -1,0 +1,9 @@
+EVT=evt_kcqakca2vr4f
+b1: 202 {"ticketId":"tkt_geqd7o5zawso","code":"9B7EA8VE","status":"pending"}
+b2: 202 {"ticketId":"tkt_cqk335gsokcn","code":"W99P29WE","status":"pending"}
+seats=0
+[15:31:08] el=29 T1=pending T2=pending seats=0
+s3: 409 {"error":"sold_out"} el=29
+[15:31:24] el=45 T1=confirmed T2=declined seats=1
+approved|t
+declined|t

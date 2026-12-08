@@ -1,0 +1,9 @@
+EVT=evt_buwzyqswfm3k
+202 {"ticketId":"tkt_nq6vzceahxz2","code":"9DZ447XN","status":"pending"}
+UPDATE 1
+202 {"ticketId":"tkt_nigukne6au26","code":"AZJNM86G","status":"pending"}
+T1=tkt_nq6vzceahxz2 T2=tkt_nigukne6au26
+10000
+15000
+== listagem
+{"id":"evt_buwzyqswfm3k","name":"Fixture anwsx73q","startsAt":"2026-12-15T09:00:00-03:00","priceCents":15000,"availableSeats":1}

@@ -1,0 +1,19 @@
+EVT=evt_bd3jns63eggm EVZ=evt_rs7ueuorycy4 dur=1s
+== cabeçalhos
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-length: 372
+Date: Tue, 08 Dec 2026 12:06:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+== EVT
+true {"id":"evt_bd3jns63eggm","name":"Jazz no Porão","startsAt":"2027-03-05T21:00:00-03:00","priceCents":10000,"availableSeats":2}
+== EVZ
+{"id":"evt_rs7ueuorycy4","name":"Fuso","startsAt":"2027-03-05T21:30:00-03:00","priceCents":2550,"availableSeats":3}
+== pub.txt
+evt_bd3jns63eggm 2
+evt_rs7ueuorycy4 3
+== conjunto/formato
+conjunto ok
+formato ok

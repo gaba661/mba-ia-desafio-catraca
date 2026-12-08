@@ -1,0 +1,16 @@
+EVT=evt_vxytafdi5ckc
+202 {"ticketId":"tkt_xz6qbtbtpbxd","code":"RPYZP4C3","status":"pending"}
+202 {"ticketId":"tkt_bjntdwpyg3bf","code":"BERANE5V","status":"pending"}
+202 {"ticketId":"tkt_ng75ktep6tm2","code":"SW8WC5SK","status":"pending"}
+202 {"ticketId":"tkt_qc37cryprlup","code":"N5N9W6DJ","status":"pending"}
+status logo depois (el=0s): pending pending pending pending
+tkt_xz6qbtbtpbxd status=confirmed t=3s
+tkt_bjntdwpyg3bf status=declined t=4s
+tkt_ng75ktep6tm2 status=declined t=4s
+tkt_qc37cryprlup status=declined t=4s
+seats: 4
+1
+approved|delivered|t|t|t
+declined|delivered|t|t|t
+declined|delivered|t|t|t
+declined|delivered|t|t|t

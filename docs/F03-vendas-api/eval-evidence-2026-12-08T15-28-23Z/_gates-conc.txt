@@ -1,0 +1,95 @@
+
+> catraca@0.0.0 gates
+> node scripts/gates.mjs --only concurrency
+
+gates: construindo a imagem de gates (catraca-f03-gates)
+ Image catraca-f03-gates-gates Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 671B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 682B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-slim
+#5 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 222B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 5.02kB done
+#7 DONE 0.0s
+
+#8 [deps 1/4] FROM docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#8 resolve docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f done
+#8 DONE 0.0s
+
+#9 [deps 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [deps 4/4] RUN npm ci --no-audit --no-fund
+#10 CACHED
+
+#11 [deps 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [dev 1/1] COPY . .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:5585344062f309e733a6a3e8fea260d9ef3cabca74097c26b04d6a47810c07c2 done
+#13 exporting config sha256:cf8d4b244d72406aa934695b57d5ad65bd64c9f05f38016ad1defc0bb6f2b486 done
+#13 exporting attestation manifest sha256:9c6a76fca11a5b57f747f25bf595f39c2326e40f586d72390fbf94239ef6e561 done
+#13 exporting manifest list sha256:90ce0f6cef6184a9802a2cf26c4069cdcc8342f9e1ea0333593e89fe7dea27af done
+#13 naming to docker.io/library/catraca-f03-gates-gates:latest done
+#13 unpacking to docker.io/library/catraca-f03-gates-gates:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-f03-gates-gates Built 
+ Network catraca-f03-gates_default Creating 
+ Network catraca-f03-gates_default Created 
+ Container catraca-f03-gates-db-test-1 Creating 
+ Container catraca-f03-gates-db-test-1 Created 
+ Container catraca-f03-gates-db-test-1 Starting 
+ Container catraca-f03-gates-db-test-1 Started 
+ Container catraca-f03-gates-db-test-1 Waiting 
+ Container catraca-f03-gates-db-test-1 Healthy 
+ Container catraca-f03-gates-gates-run-abbd93e6db06 Creating 
+ Container catraca-f03-gates-gates-run-abbd93e6db06 Created 
+==> gate concurrency
+
+ RUN  v5.1.2 /app
+
+ ✓ |concurrency| tests/concurrency/mixed.test.ts (1 test) 493ms
+   ✓ carga mista com worker, edição de lotação e cancelamento (1)
+     ✓ invariantes valem durante e depois 453ms
+ ✓ |concurrency| tests/concurrency/burst.test.ts (20 tests) 859ms
+ ✓ |concurrency| tests/concurrency/schema-occupied.test.ts (6 tests) 68ms
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  15:33:57
+   Duration  3.23s (tests 55%, import 38%, transform 7%)
+
+<== gate concurrency: ok
+ Container catraca-f03-gates-db-test-1 Stopping 
+ Container catraca-f03-gates-db-test-1 Stopped 
+ Container catraca-f03-gates-db-test-1 Removing 
+ Container catraca-f03-gates-db-test-1 Removed 
+ Network catraca-f03-gates_default Removing 
+ Network catraca-f03-gates_default Removed 
+gates: ok (concurrency)
+exit=0

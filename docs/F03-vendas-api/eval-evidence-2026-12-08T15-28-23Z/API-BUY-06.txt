@@ -1,0 +1,8 @@
+EVT=evt_7l6kqr2djpm5
+buy1: 202 {"ticketId":"tkt_7czaah6ap63q","code":"EHA7B33B","status":"pending"}
+UPDATE 1
+buy2: 202 {"ticketId":"tkt_j5uetyzbvaqb","code":"6UBGH9QH","status":"pending"}
+10000
+15000
+listagem:
+{"id":"evt_7l6kqr2djpm5","name":"Fixture 22rvoxf3","startsAt":"2026-12-15T12:00:00-03:00","priceCents":15000,"availableSeats":1}

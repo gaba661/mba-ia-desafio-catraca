@@ -1,0 +1,25 @@
+EVT=evt_rhugcdikkvr3 fixture dur=1s
+buy: 202 {"ticketId":"tkt_fo5tbrceufra","code":"34YKA2R5","status":"pending"}
+TKT=tkt_fo5tbrceufra
+--- laço
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+linhas=9 distintas:
+      9 {"error":"unauthorized"} 401
+--- 401 vence corpo inválido / caminho inexistente / chave+x
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+--- banco
+1|1
+--- controle positivo
+events 200
+ticket 200
+{"error":"not_found"} nada 404

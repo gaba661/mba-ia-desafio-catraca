@@ -1,0 +1,12 @@
+EVT=evt_nbofwp67lj7b
+202 {"ticketId":"tkt_bzojqly7ltml","code":"EEFMWAER","status":"pending"}
+$ buy ana 0001 (el=0s)
+409 {"error":"sold_out"}
+seats: 0
+1|1|1
+== 422 vence 409
+422 {"error":"invalid_request"}
+== 404 vence 409
+{"id":"evt_nbofwp67lj7b","status":"cancelled","changed":true}
+404 {"error":"event_not_available"}
+el=1s

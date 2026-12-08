@@ -1,0 +1,24 @@
+down original exit=0 dur=1s
+clone: 46c75ec branch feat/F03-vendas-api
+copiado .env
+copiado docker-compose.override.yml
+copiado compose.gates.override.yaml
+export COMPOSE_PROJECT_NAME=catraca-f03-clone CATRACA_PORT=0
+sem-env
+up dur=13s
+passo 1: exit=0; sem-env; KEY=pk_catraca_demo_7f3a9c2e51d84b06; README count=1; API=http://localhost:32775
+app GATEWAY env: GATEWAY_DELAY_SCALE=1
+passo 2: EVT=evt_jqsxkb5tvieb
+passo 3: seats=2
+buy: 202 {"ticketId":"tkt_7nddxjlnarqs","code":"EU3B6D45","status":"pending"}
+seats=1
+passo 4:
+tkt_7nddxjlnarqs status=confirmed t=4s
+tkt: {"ticketId":"tkt_7nddxjlnarqs","code":"EU3B6D45","eventId":"evt_jqsxkb5tvieb","status":"confirmed","checkedIn":false} (code da compra=EU3B6D45)
+passo 5:
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+passo 6:
+down exit=0 dur=1s
+down ok: nenhum container de catraca-f03-clone nem catraca-f03-clone-gates; porta 32775 sem resposta

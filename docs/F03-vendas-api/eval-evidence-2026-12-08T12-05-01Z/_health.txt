@@ -1,0 +1,4 @@
+{"status":"ok"} 200
+GATEWAY_DELAY_SCALE=1
+---
+docker-compose.yml:32:      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}

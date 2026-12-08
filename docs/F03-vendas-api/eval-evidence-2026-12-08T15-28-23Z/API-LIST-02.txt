@@ -1,0 +1,5 @@
+PUB=evt_7twqjii2s3yn DRAFT=evt_cqd7ipncwbef CANC=evt_k52rjmxqtki5 PUB2=evt_32jgwkt2eyur
+seats PUB2 antes: 2
+fixture: {"id":"evt_32jgwkt2eyur","status":"cancelled","changed":true}
+dur=1s
+seats PUB=2 DRAFT=ausente CANC=ausente PUB2=ausente

@@ -1,0 +1,16 @@
+EVT=evt_z3pcgsvplm4i
+b1: 202 {"ticketId":"tkt_5qn77n2iubet","code":"4S58YMB9","status":"pending"}
+b2: 202 {"ticketId":"tkt_6u27iskqm5yq","code":"MEKUH4TM","status":"pending"}
+b3: 202 {"ticketId":"tkt_mzhzx3ltxxvx","code":"NPCNCKP5","status":"pending"}
+b4: 202 {"ticketId":"tkt_2genu26p67ry","code":"JUG4EBRF","status":"pending"}
+tkt_status: pending pending pending pending el=0s
+tkt_5qn77n2iubet status=confirmed t=4s
+tkt_6u27iskqm5yq status=declined t=4s
+tkt_mzhzx3ltxxvx status=declined t=4s
+tkt_2genu26p67ry status=declined t=4s
+seats=4
+1
+approved|delivered|t|t|t
+declined|delivered|t|t|t
+declined|delivered|t|t|t
+declined|delivered|t|t|t

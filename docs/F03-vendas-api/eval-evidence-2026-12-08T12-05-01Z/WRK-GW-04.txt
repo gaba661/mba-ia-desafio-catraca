@@ -1,0 +1,22 @@
+EVT=evt_wdgux4zducjf
+202 {"ticketId":"tkt_i3dt3vwwft5e","code":"JXGDQ7W6","status":"pending"}
+202 {"ticketId":"tkt_xncxf3wo6j3v","code":"C767HZ4F","status":"pending"}
+202 {"ticketId":"tkt_myimrfk7smop","code":"TGWU4UR5","status":"pending"}
+$ docker compose stop app (el=0s)
+ Container catraca-f03-app-1 Stopping 
+ Container catraca-f03-app-1 Stopped 
+exit=0 dur=0s
+curl=7
+== el=45s (12:10:20)
+2
+tkt_i3dt3vwwft5e|scheduled|approved|t
+tkt_xncxf3wo6j3v|scheduled|declined|t
+tkt_myimrfk7smop|scheduled|approved|t
+T_UP=1796731820
+up exit=0 dur=4s (início em T_UP=1796731820, atraso 4s)
+WEB=http://localhost:27020
+tkt_i3dt3vwwft5e status=confirmed t=0s
+tkt_xncxf3wo6j3v status=declined t=0s
+tkt_myimrfk7smop status=confirmed t=0s
+seats: 1
+2|2

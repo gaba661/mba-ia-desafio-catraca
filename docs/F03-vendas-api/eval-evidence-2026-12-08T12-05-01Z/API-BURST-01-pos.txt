@@ -1,0 +1,10 @@
+12:09:23 el=0s evt_2k3tyncfidzw seats=0 tickets=confirmed:5 
+12:09:23 el=0s evt_rkkmeuigsfvj seats=0 tickets=confirmed:5 
+evt_vjlzmqzkjwv3|5|5
+evt_wt3m2yor7mji|5|5
+evt_2k3tyncfidzw|5|5
+evt_rkkmeuigsfvj|5|5
+evt_xeln6hvs2ucb|5|5
+== nota: a consulta acima começou depois da rodada R5 (>10 s depois da rajada E4/E5); tempo de confirmação conferido pelo relógio do banco:
+evt_2k3tyncfidzw|5|3.52|3.52
+evt_rkkmeuigsfvj|5|3.05|3.05

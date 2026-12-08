@@ -1,0 +1,9 @@
+PUB=evt_hdxsvdxqro5w DRAFT=evt_esckqr362gws CANC=evt_cohbqlmtqau7 PUB2=evt_nlzzcj3ozj2o
+seats PUB2 antes: 2
+$ cancel-event PUB2
+{"id":"evt_nlzzcj3ozj2o","status":"cancelled","changed":true}
+dur=1s
+seats PUB: 2
+seats DRAFT: ausente
+seats CANC: ausente
+seats PUB2: ausente
