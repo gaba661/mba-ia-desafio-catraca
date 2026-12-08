@@ -1,0 +1,61 @@
+## 1 down
+exit=0 dur=1s
+ret=0
+## 2 up2
+exit=0 dur=6s
+ret=0
+export WEB=http://localhost:27010
+export API=http://localhost:27010
+export PROJECT=catraca-f02
+export KEY=pk_catraca_demo_7f3a9c2e51d84b06
+## 3 seed1/seed2
+exit=0 dur=1s
+ret=0
+exit=0 dur=1s
+ret=0
+## 4 estragar
+$ psql_q update users set password_hash = 'x' where email = 'participante@catraca.test'
+UPDATE 1
+$ psql_q update users set role = 'participant', name = 'x' where email = 'org.b@catraca.test'
+UPDATE 1
+exit=0 dur=1s
+ret=0
+$ psql_q select count(*), count(distinct email) from users
+3|3
+## 5 logins
+$ req e2a E2E-SEED-01-e2a --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 http://localhost:27010/entrar
+302
+$ loc E2E-SEED-01-e2a
+/organizador
+$ ckset E2E-SEED-01-e2a
+1
+$ req e2a E2E-SEED-01-e2a-p http://localhost:27010/organizador
+200
+navx: <nav><span class="usuario">Organizador A</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+$ has E2E-SEED-01-e2a-p Acesso restrito a organizadores
+0
+$ req e2b E2E-SEED-01-e2b --data-urlencode email=org.b@catraca.test --data-urlencode password=organizador-b-123 http://localhost:27010/entrar
+302
+$ loc E2E-SEED-01-e2b
+/organizador
+$ ckset E2E-SEED-01-e2b
+1
+$ req e2b E2E-SEED-01-e2b-p http://localhost:27010/organizador
+200
+navx: <nav><span class="usuario">Organizador B</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+$ has E2E-SEED-01-e2b-p Acesso restrito a organizadores
+0
+$ req e2p E2E-SEED-01-e2p --data-urlencode email=participante@catraca.test --data-urlencode password=participante-123 http://localhost:27010/entrar
+302
+$ loc E2E-SEED-01-e2p
+/
+$ ckset E2E-SEED-01-e2p
+1
+$ req e2p E2E-SEED-01-e2p-p http://localhost:27010/organizador
+403
+navx: <nav><span class="usuario">Participante</span><a href="/meus-ingressos">Meus ingressos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+$ has E2E-SEED-01-e2p-p Acesso restrito a organizadores
+2
+Organizador B no nav e2b-p: 1
+$ psql_q select count(*) from users where role = 'organizer'
+2

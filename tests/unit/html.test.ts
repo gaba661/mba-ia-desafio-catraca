@@ -32,7 +32,8 @@ describe('html', () => {
     expect(page).toContain('<meta charset="utf-8">');
     expect(page).toContain('<title>Vitrine &lt;1&gt; — Catraca</title>');
     expect(page).toContain('<a class="brand" href="/">Catraca</a>');
-    expect(page).toContain('<nav></nav>');
+    // F02: sem user, o layout mostra a navegação de visitante.
+    expect(page).toContain('<nav><a href="/entrar">Entrar</a><a href="/cadastro">Criar conta</a></nav>');
     expect(page).not.toContain('text-transform');
   });
 });

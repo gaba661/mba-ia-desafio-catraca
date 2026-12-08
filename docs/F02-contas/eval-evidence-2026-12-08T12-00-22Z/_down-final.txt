@@ -1,0 +1,17 @@
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-f02-app-1 Stopping 
+ Container catraca-f02-app-1 Stopped 
+ Container catraca-f02-app-1 Removing 
+ Container catraca-f02-app-1 Removed 
+ Container catraca-f02-db-1 Stopping 
+ Container catraca-f02-db-1 Stopped 
+ Container catraca-f02-db-1 Removing 
+ Container catraca-f02-db-1 Removed 
+ Volume catraca-f02_pgdata Removing 
+ Network catraca-f02_default Removing 
+ Volume catraca-f02_pgdata Removed 
+ Network catraca-f02_default Removed 
+down ok: nenhum container de catraca-f02 nem catraca-f02-gates; porta 27010 sem resposta

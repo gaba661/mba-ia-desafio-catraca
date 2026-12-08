@@ -1,0 +1,64 @@
+$ req par UI-NAV-01-par-login --data-urlencode email=participante@catraca.test --data-urlencode password=participante-123 http://localhost:27010/entrar
+302
+$ ckset UI-NAV-01-par-login
+1
+$ loc UI-NAV-01-par-login
+/
+$ req orga UI-NAV-01-orga-login --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 http://localhost:27010/entrar
+302
+$ ckset UI-NAV-01-orga-login
+1
+$ loc UI-NAV-01-orga-login
+/organizador
+--- vis
+$ req vis UI-NAV-01-vis http://localhost:27010/
+200
+Cache-Control: no-store
+navx: <nav><a href="/entrar">Entrar</a><a href="/cadastro">Criar conta</a></nav>
+navtem href /entrar: 1
+navtem href /cadastro: 1
+navtem action /sair: 0
+navtem href /organizador: 0
+navtem href /meus-ingressos: 0
+--- par
+$ req par UI-NAV-01-par http://localhost:27010/
+200
+Cache-Control: no-store
+navx: <nav><span class="usuario">Participante</span><a href="/meus-ingressos">Meus ingressos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+navtem href /entrar: 0
+navtem href /cadastro: 0
+navtem action /sair: 1
+navtem href /organizador: 0
+navtem href /meus-ingressos: 1
+--- orga
+$ req orga UI-NAV-01-orga http://localhost:27010/
+200
+Cache-Control: no-store
+navx: <nav><span class="usuario">Organizador A</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+navtem href /entrar: 0
+navtem href /cadastro: 0
+navtem action /sair: 1
+navtem href /organizador: 1
+navtem href /meus-ingressos: 0
+nome Participante no nav par: 1
+nome Organizador A no nav orga: 1
+--- cad
+$ req vis UI-NAV-01-cad http://localhost:27010/cadastro
+200
+Cache-Control: no-store
+Content-Type: text/html; charset=utf-8
+tem name=name: 1
+tem name=email: 1
+tem name=password: 1
+--- ent
+$ req vis UI-NAV-01-ent http://localhost:27010/entrar
+200
+Cache-Control: no-store
+Content-Type: text/html; charset=utf-8
+tem name=name: 0
+tem name=email: 1
+tem name=password: 1
+--- org
+$ req orga UI-NAV-01-org http://localhost:27010/organizador
+200
+Cache-Control: no-store

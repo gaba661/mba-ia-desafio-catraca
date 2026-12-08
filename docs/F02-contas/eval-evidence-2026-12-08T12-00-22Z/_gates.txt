@@ -1,0 +1,184 @@
+
+> catraca@0.0.0 gates
+> node scripts/gates.mjs
+
+==> gate artifacts
+ok docs/state.json legível
+ok PRD existe (docs/prd.md)
+ok PRD lista todas as features do state.json (tabela e seção)
+ok PRD cita as regras R01 a R13
+ok PRD tem ao menos um CX por aresta do grafo
+ok coluna Contrato de cada CX aponta feature existente
+ok F01: status válido
+ok F01: pasta docs/F01-fundacao
+ok F01: spec, plano e contrato
+ok F01: IDs de item únicos no contrato
+ok F01: contrato tem "Mapa de cobertura"
+ok F01: mapa de cobertura com todos os critérios do PRD
+ok F01: IDs citados no mapa existem no contrato
+ok F01: todo item aparece no mapa
+ok F01: regras dos critérios cobertas por itens
+ok F01: eval-report-2026-12-08T11-23-41Z.md com bloco de proveniência
+ok F01: eval-report-2026-12-08T11-23-41Z.md em um único commit
+ok F01: eval-report-2026-12-08T11-23-41Z.md: commit avaliado é ancestral do relatório
+ok F01: eval-report-2026-12-08T11-23-41Z.md: um veredito por item do contrato
+ok F01: eval-report-2026-12-08T11-23-41Z.md: evidências citadas existem
+ok F01: done com latest_report existente
+ok F01: done com verdict aprovado
+ok F01: relatório de done é APROVADO
+ok F01: evaluated_commit igual ao do relatório
+ok F02: status válido
+ok F02: pasta docs/F02-contas
+ok F02: spec, plano e contrato
+ok F02: IDs de item únicos no contrato
+ok F02: contrato tem "Mapa de cobertura"
+ok F02: mapa de cobertura com todos os critérios do PRD
+ok F02: IDs citados no mapa existem no contrato
+ok F02: todo item aparece no mapa
+ok F02: regras dos critérios cobertas por itens
+ok F03: status válido
+ok F03: pasta docs/F03-vendas-api
+ok F03: spec, plano e contrato
+ok F03: IDs de item únicos no contrato
+ok F03: contrato tem "Mapa de cobertura"
+ok F03: mapa de cobertura com todos os critérios do PRD
+ok F03: IDs citados no mapa existem no contrato
+ok F03: todo item aparece no mapa
+ok F03: regras dos critérios cobertas por itens
+ok F04: status válido
+ok F05: status válido
+ok F06: status válido
+ok commits sem atribuição (Co-Authored-By, Claude-Session, Generated with)
+check-artifacts: 46 ok, 0 falha(s)
+<== gate artifacts: ok
+gates: construindo a imagem de gates (catraca-f02-gates)
+ Image catraca-f02-gates-gates Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 671B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 682B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.2s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-slim
+#5 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 222B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 4.01kB done
+#7 DONE 0.0s
+
+#8 [deps 1/4] FROM docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#8 resolve docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#8 DONE 0.0s
+
+#9 [deps 4/4] RUN npm ci --no-audit --no-fund
+#9 CACHED
+
+#10 [deps 2/4] WORKDIR /app
+#10 CACHED
+
+#11 [deps 3/4] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [dev 1/1] COPY . .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:4861628c593a760b79b48789b05569b79d4c219f5e9db75dc97cb756dcb33b72 done
+#13 exporting config sha256:8c94aa0dde13b8a65a8957cec0eedf3de8c30574e35284fa41627a6191518b72 done
+#13 exporting attestation manifest sha256:6f468e3da4b54420a9813cdfdc3dc10ced7f0e6e65245fd4ad68dae075a47a6e done
+#13 exporting manifest list sha256:76390a5db7280d72bf8377e2cdf3fc6a9501921fa47a6353df4bb768e9d59ecc done
+#13 naming to docker.io/library/catraca-f02-gates-gates:latest done
+#13 unpacking to docker.io/library/catraca-f02-gates-gates:latest done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-f02-gates-gates Built 
+ Network catraca-f02-gates_default Creating 
+ Network catraca-f02-gates_default Created 
+ Container catraca-f02-gates-db-test-1 Creating 
+ Container catraca-f02-gates-db-test-1 Created 
+ Container catraca-f02-gates-db-test-1 Starting 
+ Container catraca-f02-gates-db-test-1 Started 
+ Container catraca-f02-gates-db-test-1 Waiting 
+ Container catraca-f02-gates-db-test-1 Healthy 
+ Container catraca-f02-gates-gates-run-3eb072076e38 Creating 
+ Container catraca-f02-gates-gates-run-3eb072076e38 Created 
+==> gate lint
+<== gate lint: ok
+==> gate typecheck
+<== gate typecheck: ok
+==> gate unit
+
+ RUN  v5.1.2 /app
+
+ ✓ |unit| tests/unit/messages.test.ts (6 tests) 4ms
+ ✓ |unit| tests/unit/money.test.ts (18 tests) 5ms
+ ✓ |unit| tests/unit/html.test.ts (5 tests) 4ms
+ ✓ |unit| tests/unit/ids.test.ts (6 tests) 21ms
+ ✓ |unit| tests/unit/hash.test.ts (1 test) 2ms
+ ✓ |unit| tests/unit/dates.test.ts (11 tests) 4ms
+ ✓ |unit| tests/unit/layout-nav.test.ts (6 tests) 7ms
+ ✓ |unit| tests/unit/password.test.ts (4 tests) 22ms
+ ✓ |unit| tests/unit/account.test.ts (40 tests) 8ms
+ ✓ |unit| tests/unit/ticket-code.test.ts (2 tests) 32ms
+
+ Test Files  10 passed (10)
+      Tests  99 passed (99)
+   Start at  12:00:48
+   Duration  200ms (transform 48%, import 29%, tests 17%, worker 6%)
+
+<== gate unit: ok
+==> gate integration
+
+ RUN  v5.1.2 /app
+
+ ✓ |integration| tests/integration/auth.test.ts (22 tests) 444ms
+ ✓ |integration| tests/integration/guards.test.ts (9 tests) 110ms
+ ✓ |integration| tests/integration/fixture.test.ts (19 tests) 65ms
+ ✓ |integration| tests/integration/session.test.ts (8 tests) 137ms
+ ✓ |integration| tests/integration/schema.test.ts (4 tests) 115ms
+ ✓ |integration| tests/integration/migrate-seed.test.ts (3 tests) 67ms
+ ✓ |integration| tests/integration/cancel.test.ts (2 tests) 43ms
+ ✓ |integration| tests/integration/http.test.ts (4 tests) 89ms
+
+ Test Files  8 passed (8)
+      Tests  71 passed (71)
+   Start at  12:00:49
+   Duration  4.73s (import 67%, tests 29%, transform 3%, worker 1%)
+
+<== gate integration: ok
+==> gate concurrency
+
+ RUN  v5.1.2 /app
+
+ ✓ |concurrency| tests/concurrency/schema-occupied.test.ts (6 tests) 90ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  12:00:54
+   Duration  827ms (import 72%, tests 22%, transform 6%, worker 1%)
+
+<== gate concurrency: ok
+ Container catraca-f02-gates-db-test-1 Stopping 
+ Container catraca-f02-gates-db-test-1 Stopped 
+ Container catraca-f02-gates-db-test-1 Removing 
+ Container catraca-f02-gates-db-test-1 Removed 
+ Network catraca-f02-gates_default Removing 
+ Network catraca-f02-gates_default Removed 
+gates: ok (artifacts, lint, typecheck, unit, integration, concurrency)
+exit=0 fim=1796731255

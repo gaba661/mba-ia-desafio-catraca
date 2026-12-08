@@ -1,0 +1,11 @@
+
+Contas criadas pela seed:
+
+| Conta | E-mail | Senha |
+|---|---|---|
+| Organizador A | `org.a@catraca.test` | `organizador-a-123` |
+| Organizador B | `org.b@catraca.test` | `organizador-b-123` |
+| Participante | `participante@catraca.test` | `participante-123` |
+
+Chave de parceiro (`X-Api-Key`): `pk_catraca_demo_7f3a9c2e51d84b06`
+

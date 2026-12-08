@@ -1,0 +1,6 @@
+
+> catraca@0.0.0 seed
+> node scripts/seed.mjs
+
+seed ok: 3 contas, 1 chave de parceiro
+exit=0 fim=1796731339

@@ -1,0 +1,54 @@
+$ req orga UI-LOGOUT-01-0 --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 http://localhost:27010/entrar
+302
+$ loc UI-LOGOUT-01-0
+/organizador
+$ ckset UI-LOGOUT-01-0
+1
+TA len=43
+$ req orga UI-LOGOUT-01-1 http://localhost:27010/organizador
+200
+--- a
+$ req orga UI-LOGOUT-01-a -X POST http://localhost:27010/sair
+302
+$ loc UI-LOGOUT-01-a
+/
+tok orga=[]
+$ hdr UI-LOGOUT-01-a Set-Cookie
+catraca_session=; Max-Age=0; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Lax
+$ psql_q select count(*) from sessions where id = '5c660d6e413f01e7a5828e66fce3794759bcf38c8a6fb53ee4b92fa456b8f95c'
+0
+--- b
+$ req crua UI-LOGOUT-01-b -H Cookie: catraca_session=62ZQYhYq85Cdypj8mUETNOdVmv-4-akyB79g5yyHIuw http://localhost:27010/organizador
+302
+$ locpath UI-LOGOUT-01-b
+/entrar
+$ nextof UI-LOGOUT-01-b
+/organizador
+--- c
+$ req orga UI-LOGOUT-01-c http://localhost:27010/
+200
+navx: <nav><a href="/entrar">Entrar</a><a href="/cadastro">Criar conta</a></nav>
+$ navtem UI-LOGOUT-01-c href=["']/entrar["']
+1
+$ navtem UI-LOGOUT-01-c action=["']/sair["']
+0
+--- d
+$ req vis UI-LOGOUT-01-d -X POST http://localhost:27010/sair
+302
+--- e
+$ req par UI-LOGOUT-01-e --data-urlencode email=participante@catraca.test --data-urlencode password=participante-123 http://localhost:27010/entrar
+302
+$ ckset UI-LOGOUT-01-e
+1
+$ req par UI-LOGOUT-01-f http://localhost:27010/organizador
+403
+$ req par UI-LOGOUT-01-g -X POST http://localhost:27010/sair
+302
+$ req crua2 UI-LOGOUT-01-h -H Cookie: catraca_session=ZGVsvw-iqJeGBhzqb3jY-BcqVGEe6y_jXhKbtY6hSlA http://localhost:27010/organizador
+302
+$ locpath UI-LOGOUT-01-h
+/entrar
+$ nextof UI-LOGOUT-01-h
+/organizador
+$ psql_q select count(*) from sessions where id = 'c7485527b6d5fcc3c0ef9080b2874fca2043be15aa64341190bcb8f0ec49bd2b'
+0

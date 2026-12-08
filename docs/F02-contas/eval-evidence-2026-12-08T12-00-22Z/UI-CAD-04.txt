@@ -1,0 +1,19 @@
+O0=2
+$ req forja1 UI-CAD-04-a --data-urlencode name=Forja 1796731230 --data-urlencode email=forja1.1796731230@exemplo.test --data-urlencode password=senha1234 --data-urlencode role=organizer --data-urlencode papel=organizador --data-urlencode isOrganizer=true http://localhost:27010/cadastro
+302
+$ loc UI-CAD-04-a
+/
+$ ckset UI-CAD-04-a
+1
+$ psql_q select role from users where email = 'forja1.1796731230@exemplo.test'
+participant
+$ req forja1 UI-CAD-04-b http://localhost:27010/organizador
+403
+$ has UI-CAD-04-b Acesso restrito a organizadores
+2
+$ req forja2 UI-CAD-04-c -H Content-Type: application/json --data {"name":"Forja Json","email":"forja2.1796731230@exemplo.test","password":"senha1234","role":"organizer"} http://localhost:27010/cadastro
+302
+$ psql_q select count(*) from users where email = 'forja2.1796731230@exemplo.test' and role <> 'participant'
+0
+$ psql_q select count(*) from users where role = 'organizer'
+2
