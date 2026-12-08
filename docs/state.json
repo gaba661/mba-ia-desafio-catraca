@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "prd": "docs/prd.md",
-  "updated_at": "2026-12-08T11:06:06Z",
+  "updated_at": "2026-12-08T11:28:45Z",
   "features": {
     "F01": {
       "name": "Fundação e harness",
       "wave": 1,
       "depends_on": [],
-      "status": "specified",
+      "status": "done",
       "folder": "docs/F01-fundacao",
       "branch": "feat/F01-fundacao",
-      "pr": null,
-      "cycles": 0,
-      "latest_report": null,
-      "evaluated_commit": null,
-      "verdict": null,
-      "updated_at": "2026-12-08T11:06:06Z"
+      "pr": "https://github.com/gaba661/mba-ia-desafio-catraca/pull/1",
+      "cycles": 1,
+      "latest_report": "docs/F01-fundacao/eval-report-2026-12-08T11-23-41Z.md",
+      "evaluated_commit": "4eede98",
+      "verdict": "aprovado",
+      "updated_at": "2026-12-08T11:28:45Z"
     },
     "F02": {
       "name": "Contas e sessão",
