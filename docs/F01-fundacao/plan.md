@@ -7,12 +7,14 @@
 - Arquivos: `scripts/check-artifacts.mjs` (reaproveita `scripts/lib/common.mjs`: `contractIds`,
   `parseReport`, `readState`), script `check-artifacts` no `package.json`.
 - Conferências da spec, seção 5 (PRD, pastas, mapa de cobertura, relatórios, `state.json`, atribuição;
-  `--final`). Tolerante: só confere o que existe; `--final` exige tudo.
+  `--final`). Tolerante: só confere o que existe; `--final` exige tudo. Ignora arquivos não rastreados
+  `docs/*/eval-draft-*` e `docs/*/eval-evidence-*`.
 - Testes: execução manual registrada no commit — `node scripts/check-artifacts.mjs` (código 0 com esta pasta
   `docs/F01-fundacao/`); num clone temporário em `.runs/`, apagar a linha `AC-F01-07` do mapa → código 1
   citando `AC-F01-07`; commit vazio com `Co-Authored-By` → código 1; `--final` → código 1 citando as features
   pendentes.
-- Pronto quando: os quatro resultados acima batem.
+- Pronto quando: os quatro resultados acima batem, e um `eval-draft-x.md` e uma pasta `eval-evidence-x/` não
+  rastreados em `docs/F01-fundacao/` não mudam o resultado.
 - Commit: `feat(F01): check-artifacts tolerante e modo --final`
 
 ## Etapa 2 — Toolchain, schema e gates em container
@@ -59,7 +61,7 @@
   segundo `npm run up` é inofensivo; `npm run seed` duas vezes com código 0; `npm run -s fixture -- event
   --capacity 2 --price-cents 10000 --status published` imprime o JSON; `npm run down` termina com `down ok` e
   sem container dos dois projetos. Testar também com `CATRACA_PORT` e `COMPOSE_PROJECT_NAME` pelo shell, sem
-  `.env`.
+  `.env`, e com `CATRACA_PORT=0` (o `up` imprime a porta efêmera real e o `down` confere essa porta).
 - Commit: `feat(F01): scripts up, down, seed e fixture`
 
 ## Etapa 6 — Documentação
@@ -75,7 +77,8 @@
 
 ## Etapa 7 — Autochecagem do contrato
 - `npm run down`; `npm run up`; exercitar cada item de `docs/F01-fundacao/contract.md` como o avaliador faria,
-  inclusive o clone limpo de `ENV-UP-01` e `ENV-NOKEY-01` (procedimento da skill evaluator, com a cópia
-  opcional do ajuste local) e o clone sem Docker de `ENV-ART-02`; anotar resultado em
+  inclusive os clones de `ENV-UP-01`, `ENV-NOKEY-01` e `ENV-GATES-02` (procedimento da skill evaluator:
+  original derrubado, cópia opcional do ajuste local, `CATRACA_PORT=0`) e os clones sem Docker de
+  `ENV-ART-01` e `ENV-ART-02`, com o `env.sh` e os comandos longos em segundo plano como o avaliador faz; anotar resultado em
   `.runs/F01/impl-report.md`; `npm run down` no fim (original e clones).
 - Commit: só se algo mudou (`fix(F01): ...`, com teste de regressão quando couber).

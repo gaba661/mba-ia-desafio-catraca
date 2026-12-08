@@ -30,12 +30,43 @@ julga só o que o produto faz, contra o que o contrato promete. Um item só é a
 - Não commite, não faça push, não corrija código, não altere `docs/state.json`, contratos ou o PRD.
 - Arquivos temporários (cookie jar, clone limpo) ficam fora do repositório: `mktemp -d`.
 
+## Regras de execução no shell
+
+- **Cada chamada de Bash começa em shell novo:** variáveis e diretório atual se perdem entre chamadas.
+  Guarde tudo num `env.sh` fora do repositório e comece **toda** chamada com
+  `. <caminho literal>/env.sh && cd "$RAIZ"` (ou `cd` para o clone do item). Valor descoberto no meio do
+  caminho (`WEB`, `API`, `PROJECT`, `KEY`, ids de evento, `T0_*`) é acrescentado com
+  `echo "export NOME=valor" >> "$W/env.sh"`. Variáveis que só valem para um clone (`COMPOSE_PROJECT_NAME`,
+  `CATRACA_PORT`) vão num arquivo próprio (`"$W/env-<item>.sh"`), nunca no `env.sh` geral, para não apontar
+  os comandos do original para o projeto do clone.
+- **Limite de tempo em todo comando**, medido por relógio de forma portável: `t0=$(date +%s)` antes e
+  `echo "dur=$(( $(date +%s) - t0 ))s"` depois, na evidência. Use o limite do item; na falta, o padrão do
+  contrato. Passou do limite = `REPROVADO`. `curl` sempre com `--max-time`.
+- **Teto de 10 min por chamada em primeiro plano:** comandos que podem passar disso (`npm run up` com build,
+  `npm run gates`) rodam em segundo plano, com saída em arquivo e o código no fim:
+  ```sh
+  nohup sh -c 'npm run gates > "$0" 2>&1; echo "exit=$?" >> "$0"' "$EV/_gates.txt" >/dev/null 2>&1 &
+  echo "export T0_GATES=$(date +%s)" >> "$W/env.sh"
+  ```
+  Depois, consulte em chamadas seguintes (a cada 10 s, no máximo ~8 min por chamada) até aparecer a linha
+  `exit=` ou o limite estourar, contado a partir de `T0_<NOME>`:
+  ```sh
+  . "$W/env.sh"; lim=$((T0_GATES + 900)); fim=$(( $(date +%s) + 480 ))
+  while ! grep -q '^exit=' "$EV/_gates.txt" && [ "$(date +%s)" -lt "$lim" ] && [ "$(date +%s)" -lt "$fim" ]; do sleep 10; done
+  tail -3 "$EV/_gates.txt"
+  ```
+- **"Árvore limpa" no contrato significa arquivos rastreados sem alteração** (`git diff --quiet HEAD`): a
+  pasta de evidências e o rascunho, não rastreados, não contam.
+
 ## Passos
 
 ### 1. Preparação
 ```sh
-EV=docs/Fxx-<slug>/eval-evidence-<TS>   # a pasta informada no prompt
-mkdir -p "$EV"; TMPD=$(mktemp -d)
+W=$(mktemp -d)                            # fora do repositório; anote o caminho literal
+EV=docs/Fxx-<slug>/eval-evidence-<TS>     # a pasta informada no prompt
+mkdir -p "$EV"
+printf 'export RAIZ=%s EV=%s TMPD=%s W=%s\n' "$(pwd)" "$(pwd)/$EV" "$W" "$W" > "$W/env.sh"
+echo 'psql_q() { docker compose exec -T db psql -U catraca -d catraca -tA -c "$1"; }' >> "$W/env.sh"
 ```
 Leia o contrato inteiro e anote, na ordem: pré-requisitos, gates, mapa de cobertura e itens (IDs dos
 cabeçalhos `` #### `ID` ``).
@@ -43,16 +74,19 @@ cabeçalhos `` #### `ID` ``).
 ### 2. Ambiente do zero
 ```sh
 npm run down > "$EV/_down-inicial.txt" 2>&1; npm run up > "$EV/_up.txt" 2>&1
+grep -E '^(WEB|API|PROJECT|KEY)=' "$EV/_up.txt" | sed 's/^/export /' >> "$W/env.sh"
 ```
-Use o endereço que o `up` imprimiu como `$WEB`/`$API` (nunca suponha porta). Chave e contas: README,
+Use o endereço que o `up` imprimiu como `$WEB`/`$API` (nunca suponha porta). Se a imagem ainda não existe
+(primeira build), rode o `up` em segundo plano como nas regras acima. Chave e contas: README,
 seção Credenciais. Se a subida falhar, todos os itens ficam `BLOQUEADO` com o motivo; escreva o
 relatório e vá para o passo 6.
 
 ### 3. Pré-requisitos e gates
 - Confira cada pré-requisito do contrato (crie o estado pedido com o comando exato que ele indica).
   Não invente contorno: pré-requisito impossível vira `BLOQUEADO` nos itens que dependem dele.
-- Rode cada gate da seção "Gates" com a saída em arquivo
-  (`npm run gates > "$EV/_gates.txt" 2>&1; echo "exit=$?" >> "$EV/_gates.txt"`). Registre `✓` ou `✗`.
+- Rode cada gate da seção "Gates" com a saída em arquivo, em segundo plano
+  (`nohup sh -c 'npm run gates > "$0" 2>&1; echo "exit=$?" >> "$0"' "$EV/_gates.txt" …`, ver regras acima).
+  Registre `✓` ou `✗`.
 
 ### 4. Itens, um por um, na ordem do contrato
 1. Monte o `dado` (fixture, conta, compra prévia) e registre os comandos em `$EV/<ID>.txt`.
@@ -75,15 +109,20 @@ relatório e vá para o passo 6.
 
 ### 5. Clone limpo (só quando um item exigir, ex.: `ENV-UP-01`, `E2E-LIMPO-01`)
 ```sh
-npm run down > "$EV/_down-antes-clone.txt" 2>&1        # libera porta e rede do original
-CL="$TMPD/clone"; git clone --quiet --branch "$(git branch --show-current)" "$(pwd)" "$CL"
+. "$W/env.sh" && cd "$RAIZ"
+npm run down > "$EV/_down-antes-clone.txt" 2>&1        # obrigatório: libera porta e sub-rede do original
+CL="$W/clone"; git clone --quiet --branch "$(git branch --show-current)" "$RAIZ" "$CL"
+echo "export CL=$CL" >> "$W/env.sh"
 ```
-**Ajuste local opcional:** se existirem na raiz do repositório de origem os arquivos fora do git `.env`,
-`docker-compose.override.yml` e `compose.gates.override.yaml`, copie-os para o clone antes de subir e,
-no `.env` do clone, troque `COMPOSE_PROJECT_NAME` para `<valor original>-clone` e `CATRACA_PORT` para a
-porta original + 70 (slot 7). Sem esses arquivos, suba o clone com os padrões do repositório. Rode os
-comandos do item dentro de `$CL`, grave a evidência no `$EV` do repositório original, `npm run down` no
-clone e, se ainda houver itens, `npm run up` de novo no original.
+**Ajuste local opcional:** copie para o clone, antes de subir, **todos os que existirem** na raiz do
+repositório de origem dentre os arquivos fora do git `.env`, `docker-compose.override.yml` e
+`compose.gates.override.yaml`. Se o `.env` foi copiado, no `.env` do clone troque `COMPOSE_PROJECT_NAME`
+para `<valor original>-clone` e `CATRACA_PORT` para `0` (porta efêmera escolhida pelo Docker; o `up`
+imprime a porta real). O override copiado pode usar a mesma sub-rede do original: por isso o original
+**tem de estar derrubado** antes de subir o clone, e um clone é derrubado antes de subir outro. Sem
+nenhum desses arquivos, suba o clone com os padrões do repositório. Rode os comandos do item dentro de
+`$CL`, grave a evidência no `$EV` do repositório original, `npm run down` no clone e, se ainda houver
+itens, `npm run up` de novo no original (atualizando `WEB`, `API`, `PROJECT` e `KEY` no `env.sh`).
 
 ### 6. Relatório e encerramento
 1. Escreva o rascunho seguindo `references/report-template.md`: título, a linha `<!-- PROVENIENCIA -->`

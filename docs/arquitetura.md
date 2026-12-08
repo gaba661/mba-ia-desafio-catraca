@@ -255,7 +255,9 @@ Exibição `dd/MM/aaaa HH:mm` com `Intl.DateTimeFormat` e `timeZone` explícito.
   **um único commit**, commit avaliado ancestral; `state.json` coerente; nenhuma atribuição em commit.
   `--final`: tudo `done`, último relatório aprovado, README com as cinco seções e os links dos PRs.
 - Seed por `INSERT … ON CONFLICT (email) DO UPDATE SET name, role, password_hash` (chave: `ON CONFLICT
-  (key_hash) DO NOTHING`). Roda a cada subida e por `npm run seed`. Credenciais no README.
+  (key_hash) DO NOTHING`). Roda a cada subida e por `npm run seed`. Credenciais no README. Rodar de novo
+  não duplica e **restaura credenciais (senha), nome e papel** das três contas da seed (o `DO UPDATE`
+  sobrescreve o que tiver sido alterado); a chave de parceiro é recriada se tiver sido apagada.
 
 ## 6. Portas, endereços e slots
 

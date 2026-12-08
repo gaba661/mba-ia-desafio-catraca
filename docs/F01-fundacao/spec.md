@@ -203,16 +203,21 @@ por `npm ci` no build da imagem.
     Organizador B  org.b@catraca.test / organizador-b-123
     Participante   participante@catraca.test / participante-123
   ```
-  Rodar com o ambiente já de pé é inofensivo (mesma saída, código 0).
+  Rodar com o ambiente já de pé é inofensivo (mesma saída, código 0). **Requisito:** funciona com
+  `CATRACA_PORT=0` (porta efêmera escolhida pelo Docker; usada nos clones da avaliação): a porta impressa é
+  sempre a real, lida de `docker compose port app 3000`, nunca de `CATRACA_PORT`.
 - `npm run down` (`scripts/down.mjs`) — `docker compose down -v --remove-orphans` no produto e
   `docker compose <gatesArgs> down -v --remove-orphans` nos gates; confere `docker ps -a --filter
   label=com.docker.compose.project=<nome>` e `<nome>-gates` vazios e que a porta publicada não aceita conexão
-  (TCP, 2 s). Sucesso: `down ok: nenhum container de <nome> nem <nome>-gates; porta <porta> sem resposta`,
+  (TCP, 2 s). A porta conferida é a real, lida com `docker compose port app 3000` **antes** de derrubar (com
+  `CATRACA_PORT=0` a configuração não diz a porta); sem `app` de pé, usa a porta da configuração se for
+  diferente de 0, senão pula essa conferência. Sucesso: `down ok: nenhum container de <nome> nem <nome>-gates; porta <porta> sem resposta`,
   código 0; sobrou algo: lista o que sobrou, código 1. Sem nada de pé: código 0.
 - `npm run gates [-- --only <g>[,<g>…]]` (`scripts/gates.mjs`) — gates válidos, nesta ordem: `artifacts`,
   `lint`, `typecheck`, `unit`, `integration`, `concurrency`. `artifacts` roda no host
   (`node scripts/check-artifacts.mjs`); os demais em `docker compose <gatesArgs> build gates` +
-  `run --rm gates npm run gates:inner -- --only <lista>`; o projeto de gates é derrubado sempre (`finally`,
+  `run --rm -T gates npm run gates:inner -- --only <lista>` (sem TTY: a saída sai igual em primeiro e em
+  segundo plano); o projeto de gates é derrubado sempre (`finally`,
   `down -v --remove-orphans`). Para no primeiro erro. Cada passo imprime `==> gate <nome>` e, ao passar,
   `<== gate <nome>: ok`; no fim, `gates: ok (<lista>)` e código 0, ou `gates: falhou em <nome>` e código ≠ 0.
   Gate desconhecido: código 2 com a lista dos válidos. Se a lista não pede nenhum gate de container, nenhum
@@ -239,7 +244,9 @@ por `npm ci` no build da imagem.
     stderr, código ≠ 0, nada gravado.
 - `node scripts/check-artifacts.mjs [--final]` — imprime uma linha por verificação (`ok …` ou
   `FALHA …: <detalhe com o ID ou arquivo>`) e o total; código 0 sem falhas, 1 com falhas. Confere só o que
-  existe:
+  existe. **Requisito:** ignora arquivos não rastreados pelo git em `docs/*/eval-draft-*` e
+  `docs/*/eval-evidence-*` (o avaliador os cria dentro de `docs/` durante a avaliação, e os gates rodam nesse
+  meio-tempo); relatórios e evidências só contam depois de commitados. Conferências:
   - PRD: tabela de features com todas as features de `state.json`; `R01`…`R13` citadas; para cada aresta de
     `depends_on` no `state.json`, ao menos uma linha CX com `Fa→Fb`; coluna "Contrato" de cada CX aponta
     feature existente.
