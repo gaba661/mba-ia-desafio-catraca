@@ -1,0 +1,13 @@
+sem-alteracoes
+porcelain=[]
+espera: exit=0 dur=22s
+exit=0 fim=1796749362
+<== gate unit: ok
+<== gate integration: ok
+<== gate concurrency: ok
+failed=[]
+ ✓ |unit| tests/unit/checkin.test.ts (7 tests) 6ms
+ ✓ |integration| tests/integration/checkin.test.ts (13 tests) 298ms
+ ✓ |concurrency| tests/concurrency/checkin-race.test.ts (2 tests) 394ms
+docker=[]
+sem-limite GATE-F06-01
