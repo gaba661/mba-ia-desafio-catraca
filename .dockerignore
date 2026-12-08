@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.git
+.runs
+docs
+.claude
+.env
+.env.*
+docker-compose.override.yml
+compose.gates.override.yaml
+playwright-report
+test-results
+.playwright-cli
+*.tsbuildinfo
