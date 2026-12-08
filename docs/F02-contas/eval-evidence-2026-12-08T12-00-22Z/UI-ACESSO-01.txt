@@ -1,0 +1,26 @@
+$ req vis UI-ACESSO-01-a http://localhost:27010/organizador
+302
+$ locpath UI-ACESSO-01-a
+/entrar
+$ nextof UI-ACESSO-01-a
+/organizador
+$ has UI-ACESSO-01-a Organizador
+0
+$ req vis UI-ACESSO-01-b http://localhost:27010/organizador?x=1
+302
+$ nextof UI-ACESSO-01-b
+/organizador?x=1
+$ seguir vis UI-ACESSO-01-a UI-ACESSO-01-c
+200
+$ campo UI-ACESSO-01-c next
+/organizador
+$ req acc UI-ACESSO-01-d --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 --data-urlencode next=/organizador http://localhost:27010/entrar
+302
+$ ckset UI-ACESSO-01-d
+1
+$ loc UI-ACESSO-01-d
+/organizador
+$ seguir acc UI-ACESSO-01-d UI-ACESSO-01-e
+200
+$ has UI-ACESSO-01-e Acesso restrito a organizadores
+0

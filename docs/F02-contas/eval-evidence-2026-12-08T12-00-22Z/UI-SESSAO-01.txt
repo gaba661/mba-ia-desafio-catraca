@@ -1,0 +1,43 @@
+$ req ses UI-SESSAO-01-a --data-urlencode email=org.b@catraca.test --data-urlencode password=organizador-b-123 http://localhost:27010/entrar
+302
+$ loc UI-SESSAO-01-a
+/organizador
+$ ckset UI-SESSAO-01-a
+1
+Set-Cookie: catraca_session=asy_w5pTTTfMg4vLuhzGiTS3cqOsaUcUiWGvo_4pDy4; Max-Age=604800; Path=/; HttpOnly; SameSite=Lax
+contém HttpOnly: 1
+contém SameSite=Lax: 1
+contém Path=/: 1
+contém Secure: 0
+Date: Tue, 08 Dec 2026 12:01:39 GMT
+validade ok
+comprimento TS: 43
+$ psql_q select count(*) from sessions where id = 'a952b270481654398e55b71275628820983299f56b310c3055272562a197ad54'
+1
+$ psql_q select count(*) from sessions where id = 'asy_w5pTTTfMg4vLuhzGiTS3cqOsaUcUiWGvo_4pDy4'
+0
+$ psql_q select extract(epoch from (expires_at - now()))::int between 604200 and 605400 from sessions where id = 'a952b270481654398e55b71275628820983299f56b310c3055272562a197ad54'
+t
+--- b
+$ req h UI-SESSAO-01-b -H Cookie: catraca_session=a952b270481654398e55b71275628820983299f56b310c3055272562a197ad54 http://localhost:27010/organizador
+302
+$ locpath UI-SESSAO-01-b
+/entrar
+$ nextof UI-SESSAO-01-b
+/organizador
+--- c
+$ req h2 UI-SESSAO-01-c -H Cookie: catraca_session=nao-existe http://localhost:27010/organizador
+302
+$ locpath UI-SESSAO-01-c
+/entrar
+$ nextof UI-SESSAO-01-c
+/organizador
+--- d
+$ psql_q update sessions set expires_at = now() - interval '1 minute' where id = 'a952b270481654398e55b71275628820983299f56b310c3055272562a197ad54'
+UPDATE 1
+$ req ses UI-SESSAO-01-d http://localhost:27010/organizador
+302
+$ locpath UI-SESSAO-01-d
+/entrar
+$ nextof UI-SESSAO-01-d
+/organizador

@@ -1,0 +1,71 @@
+--- a
+$ req vis UI-LOGIN-03-a http://localhost:27010/entrar?next=%2Forganizador
+200
+$ campo UI-LOGIN-03-a next
+/organizador
+--- b
+$ req nb UI-LOGIN-03-b --data-urlencode email=org.b@catraca.test --data-urlencode password=organizador-b-123 --data-urlencode next=/?x=1 http://localhost:27010/entrar
+302
+$ ckset UI-LOGIN-03-b
+1
+$ loc UI-LOGIN-03-b
+/?x=1
+--- c
+$ req par UI-LOGIN-03-c --data-urlencode email=participante@catraca.test --data-urlencode password=participante-123 --data-urlencode next=/?y=2 http://localhost:27010/entrar
+302
+$ ckset UI-LOGIN-03-c
+1
+$ loc UI-LOGIN-03-c
+/?y=2
+--- d1 next=https://exemplo.com/
+$ req nd UI-LOGIN-03-d1 --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 --data-urlencode next=https://exemplo.com/ http://localhost:27010/entrar
+302
+$ ckset UI-LOGIN-03-d1
+1
+loc=[/organizador]
+loc começa com /: ok
+contém exemplo.com|javascript: 0
+$ seguir nd UI-LOGIN-03-d1 UI-LOGIN-03-d1-d
+200
+--- d2 next=//exemplo.com/
+$ req nd UI-LOGIN-03-d2 --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 --data-urlencode next=//exemplo.com/ http://localhost:27010/entrar
+302
+$ ckset UI-LOGIN-03-d2
+1
+loc=[/organizador]
+loc começa com /: ok
+contém exemplo.com|javascript: 0
+$ seguir nd UI-LOGIN-03-d2 UI-LOGIN-03-d2-d
+200
+--- d3 next=/\exemplo.com/
+$ req nd UI-LOGIN-03-d3 --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 --data-urlencode next=/\exemplo.com/ http://localhost:27010/entrar
+302
+$ ckset UI-LOGIN-03-d3
+1
+loc=[/organizador]
+loc começa com /: ok
+contém exemplo.com|javascript: 0
+$ seguir nd UI-LOGIN-03-d3 UI-LOGIN-03-d3-d
+200
+--- d4 next=javascript:alert(1)
+$ req nd UI-LOGIN-03-d4 --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 --data-urlencode next=javascript:alert(1) http://localhost:27010/entrar
+302
+$ ckset UI-LOGIN-03-d4
+1
+loc=[/organizador]
+loc começa com /: ok
+contém exemplo.com|javascript: 0
+$ seguir nd UI-LOGIN-03-d4 UI-LOGIN-03-d4-d
+200
+--- e
+$ req nc UI-LOGIN-03-e --data-urlencode name=Next 1796731230 --data-urlencode email=next.1796731230@exemplo.test --data-urlencode password=senha1234 --data-urlencode next=/?veio=cadastro http://localhost:27010/cadastro
+302
+$ ckset UI-LOGIN-03-e
+1
+$ loc UI-LOGIN-03-e
+/?veio=cadastro
+--- f
+$ req vis UI-LOGIN-03-f http://localhost:27010/cadastro?next=%2Forganizador
+200
+$ campo UI-LOGIN-03-f next
+/organizador

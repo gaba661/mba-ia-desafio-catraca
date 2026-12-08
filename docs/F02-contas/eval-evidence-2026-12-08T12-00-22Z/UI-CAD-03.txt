@@ -1,0 +1,51 @@
+$ req vis UI-CAD-03-0 http://localhost:27010/cadastro
+200
+N0=5
+--- a
+$ req inv UI-CAD-03-a --data-urlencode name=Ana --data-urlencode email=ana exemplo@x.test --data-urlencode password=senha123 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-03-a
+0
+novas:
+E-mail inválido
+--- b
+$ req inv UI-CAD-03-b --data-urlencode name=Ana --data-urlencode email=@exemplo.test --data-urlencode password=senha123 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-03-b
+0
+novas:
+E-mail inválido
+--- c
+$ req inv UI-CAD-03-c --data-urlencode name=Ana --data-urlencode email=ana@@x.test --data-urlencode password=senha123 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-03-c
+0
+novas:
+E-mail inválido
+--- d
+$ req inv UI-CAD-03-d --data-urlencode name=Curta --data-urlencode email=curta.1796731230@exemplo.test --data-urlencode password=1234567 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-03-d
+0
+novas:
+A senha precisa ter pelo menos 8 caracteres
+--- e
+$ req inv UI-CAD-03-e --data-urlencode name=Vazia --data-urlencode email=vazia.1796731230@exemplo.test --data-urlencode password= http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-03-e
+0
+novas:
+A senha precisa ter pelo menos 8 caracteres
+--- f
+$ req inv UI-CAD-03-f --data-urlencode name=    --data-urlencode email=semnome.1796731230@exemplo.test --data-urlencode password=senha123 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-03-f
+0
+novas:
+Informe o nome
+$ has UI-CAD-03-d 1234567
+0
+$ psql_q select count(*) from users
+5
+$ psql_q select count(*) from users where email in ('curta.1796731230@exemplo.test','vazia.1796731230@exemplo.test','semnome.1796731230@exemplo.test','@exemplo.test','ana@@x.test','ana exemplo@x.test')
+0

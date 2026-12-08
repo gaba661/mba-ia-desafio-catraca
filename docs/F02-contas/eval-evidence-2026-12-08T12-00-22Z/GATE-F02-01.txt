@@ -1,0 +1,22 @@
+## dado
+sem-alteracoes
+## espera gates 900
+exit=0 dur=13s
+## marcadores
+145:<== gate unit: ok
+164:<== gate integration: ok
+176:<== gate concurrency: ok
+183:gates: ok (artifacts, lint, typecheck, unit, integration, concurrency)
+## grep -E 'Tests .*failed'
+(fim)
+## guard
+ ✓ |integration| tests/integration/guards.test.ts (9 tests) 110ms
+## auth/sess/login
+ ✓ |integration| tests/integration/auth.test.ts (22 tests) 444ms
+ ✓ |integration| tests/integration/session.test.ts (8 tests) 137ms
+## unit conta
+ ✓ |unit| tests/unit/account.test.ts (40 tests) 8ms
+## contagens
+      Tests  99 passed (99)
+      Tests  71 passed (71)
+      Tests  6 passed (6)
