@@ -1,0 +1,284 @@
+==> gate artifacts
+ok docs/state.json legível
+ok PRD existe (docs/prd.md)
+ok PRD lista todas as features do state.json (tabela e seção)
+ok PRD cita as regras R01 a R13
+ok PRD tem ao menos um CX por aresta do grafo
+ok coluna Contrato de cada CX aponta feature existente
+ok F01: status válido
+ok F01: pasta docs/F01-fundacao
+ok F01: spec, plano e contrato
+ok F01: IDs de item únicos no contrato
+ok F01: contrato tem "Mapa de cobertura"
+ok F01: mapa de cobertura com todos os critérios do PRD
+ok F01: IDs citados no mapa existem no contrato
+ok F01: todo item aparece no mapa
+ok F01: regras dos critérios cobertas por itens
+ok F01: eval-report-2026-12-08T11-23-41Z.md com bloco de proveniência
+ok F01: eval-report-2026-12-08T11-23-41Z.md em um único commit
+ok F01: eval-report-2026-12-08T11-23-41Z.md: commit avaliado é ancestral do relatório
+ok F01: eval-report-2026-12-08T11-23-41Z.md: um veredito por item do contrato
+ok F01: eval-report-2026-12-08T11-23-41Z.md: evidências citadas existem
+ok F01: done com latest_report existente
+ok F01: done com verdict aprovado
+ok F01: relatório de done é APROVADO
+ok F01: evaluated_commit igual ao do relatório
+ok F02: status válido
+ok F02: pasta docs/F02-contas
+ok F02: spec, plano e contrato
+ok F02: IDs de item únicos no contrato
+ok F02: contrato tem "Mapa de cobertura"
+ok F02: mapa de cobertura com todos os critérios do PRD
+ok F02: IDs citados no mapa existem no contrato
+ok F02: todo item aparece no mapa
+ok F02: regras dos critérios cobertas por itens
+ok F02: eval-report-2026-12-08T12-00-22Z.md com bloco de proveniência
+ok F02: eval-report-2026-12-08T12-00-22Z.md em um único commit
+ok F02: eval-report-2026-12-08T12-00-22Z.md: commit avaliado é ancestral do relatório
+ok F02: eval-report-2026-12-08T12-00-22Z.md: um veredito por item do contrato
+ok F02: eval-report-2026-12-08T12-00-22Z.md: evidências citadas existem
+ok F02: done com latest_report existente
+ok F02: done com verdict aprovado
+ok F02: relatório de done é APROVADO
+ok F02: evaluated_commit igual ao do relatório
+ok F03: status válido
+ok F03: pasta docs/F03-vendas-api
+ok F03: spec, plano e contrato
+ok F03: IDs de item únicos no contrato
+ok F03: contrato tem "Mapa de cobertura"
+ok F03: mapa de cobertura com todos os critérios do PRD
+ok F03: IDs citados no mapa existem no contrato
+ok F03: todo item aparece no mapa
+ok F03: regras dos critérios cobertas por itens
+ok F03: eval-report-2026-12-08T12-05-01Z.md com bloco de proveniência
+ok F03: eval-report-2026-12-08T12-05-01Z.md em um único commit
+ok F03: eval-report-2026-12-08T12-05-01Z.md: commit avaliado é ancestral do relatório
+ok F03: eval-report-2026-12-08T12-05-01Z.md: um veredito por item do contrato
+ok F03: eval-report-2026-12-08T12-05-01Z.md: evidências citadas existem
+ok F03: eval-report-2026-12-08T15-28-23Z.md com bloco de proveniência
+ok F03: eval-report-2026-12-08T15-28-23Z.md em um único commit
+ok F03: eval-report-2026-12-08T15-28-23Z.md: commit avaliado é ancestral do relatório
+ok F03: eval-report-2026-12-08T15-28-23Z.md: um veredito por item do contrato
+ok F03: eval-report-2026-12-08T15-28-23Z.md: evidências citadas existem
+ok F03: done com latest_report existente
+ok F03: done com verdict aprovado
+ok F03: relatório de done é APROVADO
+ok F03: evaluated_commit igual ao do relatório
+ok F04: status válido
+ok F04: pasta docs/F04-eventos-painel
+ok F04: spec, plano e contrato
+ok F04: IDs de item únicos no contrato
+ok F04: contrato tem "Mapa de cobertura"
+ok F04: mapa de cobertura com todos os critérios do PRD
+ok F04: IDs citados no mapa existem no contrato
+ok F04: todo item aparece no mapa
+ok F04: regras dos critérios cobertas por itens
+ok F04: eval-report-2026-12-08T16-03-44Z.md com bloco de proveniência
+ok F04: eval-report-2026-12-08T16-03-44Z.md em um único commit
+ok F04: eval-report-2026-12-08T16-03-44Z.md: commit avaliado é ancestral do relatório
+ok F04: eval-report-2026-12-08T16-03-44Z.md: um veredito por item do contrato
+ok F04: eval-report-2026-12-08T16-03-44Z.md: evidências citadas existem
+ok F04: done com latest_report existente
+ok F04: done com verdict aprovado
+ok F04: relatório de done é APROVADO
+ok F04: evaluated_commit igual ao do relatório
+ok F05: status válido
+ok F05: pasta docs/F05-vitrine
+ok F05: spec, plano e contrato
+ok F05: IDs de item únicos no contrato
+ok F05: contrato tem "Mapa de cobertura"
+ok F05: mapa de cobertura com todos os critérios do PRD
+ok F05: IDs citados no mapa existem no contrato
+ok F05: todo item aparece no mapa
+ok F05: regras dos critérios cobertas por itens
+ok F05: eval-report-2026-12-08T17-04-14Z.md com bloco de proveniência
+ok F05: eval-report-2026-12-08T17-04-14Z.md em um único commit
+ok F05: eval-report-2026-12-08T17-04-14Z.md: commit avaliado é ancestral do relatório
+ok F05: eval-report-2026-12-08T17-04-14Z.md: um veredito por item do contrato
+ok F05: eval-report-2026-12-08T17-04-14Z.md: evidências citadas existem
+ok F05: eval-report-2026-12-08T17-11-16Z.md com bloco de proveniência
+ok F05: eval-report-2026-12-08T17-11-16Z.md em um único commit
+ok F05: eval-report-2026-12-08T17-11-16Z.md: commit avaliado é ancestral do relatório
+ok F05: eval-report-2026-12-08T17-11-16Z.md: um veredito por item do contrato
+ok F05: eval-report-2026-12-08T17-11-16Z.md: evidências citadas existem
+ok F05: done com latest_report existente
+ok F05: done com verdict aprovado
+ok F05: relatório de done é APROVADO
+ok F05: evaluated_commit igual ao do relatório
+ok F06: status válido
+ok F06: pasta docs/F06-checkin
+ok F06: spec, plano e contrato
+ok F06: IDs de item únicos no contrato
+ok F06: contrato tem "Mapa de cobertura"
+ok F06: mapa de cobertura com todos os critérios do PRD
+ok F06: IDs citados no mapa existem no contrato
+ok F06: todo item aparece no mapa
+ok F06: regras dos critérios cobertas por itens
+ok F06: eval-report-2026-12-08T16-59-10Z.md com bloco de proveniência
+ok F06: eval-report-2026-12-08T16-59-10Z.md em um único commit
+ok F06: eval-report-2026-12-08T16-59-10Z.md: commit avaliado é ancestral do relatório
+ok F06: eval-report-2026-12-08T16-59-10Z.md: um veredito por item do contrato
+ok F06: eval-report-2026-12-08T16-59-10Z.md: evidências citadas existem
+ok F06: done com latest_report existente
+ok F06: done com verdict aprovado
+ok F06: relatório de done é APROVADO
+ok F06: evaluated_commit igual ao do relatório
+ok commits sem atribuição (Co-Authored-By, Claude-Session, Generated with)
+check-artifacts: 125 ok, 0 falha(s)
+<== gate artifacts: ok
+gates: construindo a imagem de gates (catraca-clone-gates)
+ Image catraca-clone-gates-gates Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 697B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 682B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.7s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-slim
+#5 DONE 0.6s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 222B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 6.15kB done
+#7 DONE 0.0s
+
+#8 [deps 1/4] FROM docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#8 resolve docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#8 DONE 0.0s
+
+#9 [deps 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [deps 4/4] RUN npm ci --no-audit --no-fund
+#10 CACHED
+
+#11 [deps 2/4] WORKDIR /app
+#11 CACHED
+
+#12 [dev 1/1] COPY . .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:56b300eaf940efd5d70850840d5453459fc8e4bb86ef6096b10427d335c4970f done
+#13 exporting config sha256:c25d02db29ecbf6d3b2fc07432e48c1c0bd57d4e1f3681500d8d251a6d907534 done
+#13 exporting attestation manifest sha256:e3d3c49fcf6fa7e7b73442c3ca52d12e9e3e9d36a923c074f511424b056b16a0 done
+#13 exporting manifest list sha256:2cc82ed0854eafc364a7e5e605bbbc074d1bb428547f7a96625f40229bf00517 done
+#13 naming to docker.io/library/catraca-clone-gates-gates:latest done
+#13 unpacking to docker.io/library/catraca-clone-gates-gates:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-clone-gates-gates Built 
+ Network catraca-clone-gates_default Creating 
+ Network catraca-clone-gates_default Created 
+ Container catraca-clone-gates-db-test-1 Creating 
+ Container catraca-clone-gates-db-test-1 Created 
+ Container catraca-clone-gates-db-test-1 Starting 
+ Container catraca-clone-gates-db-test-1 Started 
+ Container catraca-clone-gates-db-test-1 Waiting 
+ Container catraca-clone-gates-db-test-1 Healthy 
+ Container catraca-clone-gates-gates-run-5444f63f0497 Creating 
+ Container catraca-clone-gates-gates-run-5444f63f0497 Created 
+==> gate lint
+<== gate lint: ok
+==> gate typecheck
+<== gate typecheck: ok
+==> gate unit
+
+ RUN  v5.1.2 /app
+
+ ✓ |unit| tests/unit/messages.test.ts (6 tests) 6ms
+ ✓ |unit| tests/unit/purchase-input.test.ts (20 tests) 5ms
+ ✓ |unit| tests/unit/dates.test.ts (11 tests) 8ms
+ ✓ |unit| tests/unit/availability.test.ts (2 tests) 4ms
+ ✓ |unit| tests/unit/checkin.test.ts (7 tests) 7ms
+ ✓ |unit| tests/unit/hash.test.ts (1 test) 4ms
+ ✓ |unit| tests/unit/html.test.ts (5 tests) 7ms
+ ✓ |unit| tests/unit/layout-nav.test.ts (6 tests) 8ms
+ ✓ |unit| tests/unit/money.test.ts (18 tests) 9ms
+ ✓ |unit| tests/unit/event-rules.test.ts (31 tests) 13ms
+ ✓ |unit| tests/unit/password.test.ts (4 tests) 22ms
+ ✓ |unit| tests/unit/gateway-outcome.test.ts (10 tests) 25ms
+ ✓ |unit| tests/unit/ticket-code.test.ts (2 tests) 37ms
+ ✓ |unit| tests/unit/ids.test.ts (6 tests) 30ms
+ ✓ |unit| tests/unit/account.test.ts (40 tests) 6ms
+ ✓ |unit| tests/unit/storefront-html.test.ts (9 tests) 6ms
+
+ Test Files  16 passed (16)
+      Tests  178 passed (178)
+   Start at  17:20:38
+   Duration  594ms (transform 54%, import 33%, tests 10%, worker 3%)
+
+<== gate unit: ok
+==> gate integration
+
+ RUN  v5.1.2 /app
+
+ ✓ |integration| tests/integration/organizer-events.test.ts (19 tests) 271ms
+ ✓ |integration| tests/integration/checkin.test.ts (13 tests) 259ms
+ ✓ |integration| tests/integration/storefront.test.ts (11 tests) 178ms
+ ✓ |integration| tests/integration/auth.test.ts (22 tests) 449ms
+ ✓ |integration| tests/integration/partner-api.test.ts (25 tests) 206ms
+ ✓ |integration| tests/integration/my-tickets.test.ts (6 tests) 245ms
+ ✓ |integration| tests/integration/purchase.test.ts (14 tests) 93ms
+ ✓ |integration| tests/integration/guards.test.ts (9 tests) 136ms
+ ✓ |integration| tests/integration/fixture.test.ts (19 tests) 75ms
+ ✓ |integration| tests/integration/session.test.ts (8 tests) 152ms
+ ✓ |integration| tests/integration/gateway-worker.test.ts (6 tests) 654ms
+   ✓ processDueGatewayRequests (4)
+     ✓ 0001 confirma; 0002 e outro final recusam e devolvem a vaga; applied = true 347ms
+ ✓ |integration| tests/integration/dashboard.test.ts (5 tests) 77ms
+ ✓ |integration| tests/integration/cancel-worker.test.ts (2 tests) 115ms
+ ✓ |integration| tests/integration/schema.test.ts (4 tests) 117ms
+ ✓ |integration| tests/integration/migrate-seed.test.ts (3 tests) 60ms
+ ✓ |integration| tests/integration/cancel.test.ts (2 tests) 38ms
+ ✓ |integration| tests/integration/http.test.ts (4 tests) 99ms
+
+ Test Files  17 passed (17)
+      Tests  172 passed (172)
+   Start at  17:20:39
+   Duration  11.21s (import 63%, tests 34%, transform 2%, worker 1%)
+
+<== gate integration: ok
+==> gate concurrency
+
+ RUN  v5.1.2 /app
+
+ ✓ |concurrency| tests/concurrency/mixed.test.ts (1 test) 516ms
+   ✓ carga mista com worker, edição de lotação e cancelamento (1)
+     ✓ invariantes valem durante e depois 493ms
+ ✓ |concurrency| tests/concurrency/checkin-race.test.ts (2 tests) 345ms
+ ✓ |concurrency| tests/concurrency/storefront-burst.test.ts (20 tests) 946ms
+ ✓ |concurrency| tests/concurrency/capacity-edit.test.ts (1 test) 438ms
+   ✓ edição de lotação concorrente com compras (1)
+     ✓ 20 rodadas: 10 compras + edição para 3 na mesma hora 393ms
+ ✓ |concurrency| tests/concurrency/burst.test.ts (20 tests) 838ms
+ ✓ |concurrency| tests/concurrency/schema-occupied.test.ts (6 tests) 74ms
+
+ Test Files  6 passed (6)
+      Tests  50 passed (50)
+   Start at  17:20:50
+   Duration  6.22s (tests 59%, import 38%, transform 2%)
+
+<== gate concurrency: ok
+ Container catraca-clone-gates-db-test-1 Stopping 
+ Container catraca-clone-gates-db-test-1 Stopped 
+ Container catraca-clone-gates-db-test-1 Removing 
+ Container catraca-clone-gates-db-test-1 Removed 
+ Network catraca-clone-gates_default Removing 
+ Network catraca-clone-gates_default Removed 
+gates: ok (artifacts, lint, typecheck, unit, integration, concurrency)

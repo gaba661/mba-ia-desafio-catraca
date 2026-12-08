@@ -1,0 +1,8 @@
+t5=1796750562 (2026-12-08T17:22:42Z)
+T5: {"ticketId":"tkt_kwepcgrglmoq","code":"S7PSVQU5","status":"pending"} HTTP 202
+T6: {"ticketId":"tkt_6ikraepio223","code":"9NXC57RU","status":"pending"} HTTP 202
+t=1s T6 {"ticketId":"tkt_6ikraepio223","code":"9NXC57RU","eventId":"evt_awepvyztexwk","status":"pending","checkedIn":false}
+t=2s T6 {"ticketId":"tkt_6ikraepio223","code":"9NXC57RU","eventId":"evt_awepvyztexwk","status":"pending","checkedIn":false}
+t=3s T6 {"ticketId":"tkt_6ikraepio223","code":"9NXC57RU","eventId":"evt_awepvyztexwk","status":"pending","checkedIn":false}
+t=4s T6 {"ticketId":"tkt_6ikraepio223","code":"9NXC57RU","eventId":"evt_awepvyztexwk","status":"confirmed","checkedIn":false}
+cancelamento clicado em t=5s após compra de T5 (2026-12-08T17:22:47Z)

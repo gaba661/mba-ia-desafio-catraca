@@ -1,0 +1,1 @@
+,{"id":"evt_awepvyztexwk","name":"E3 UI-2026-12-08T17-18-40Z","startsAt":"2027-01-17T20:00:00-03:00","priceCents":5000,"availableSeats":5

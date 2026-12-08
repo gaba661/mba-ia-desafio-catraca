@@ -1,0 +1,8 @@
+t=7s após cancelamento (2026-12-08T17:22:54Z)
+t=7s T6 {"ticketId":"tkt_6ikraepio223","code":"9NXC57RU","eventId":"evt_awepvyztexwk","status":"refunded","checkedIn":false}
+t=7s T5 {"ticketId":"tkt_kwepcgrglmoq","code":"S7PSVQU5","eventId":"evt_awepvyztexwk","status":"cancelled","checkedIn":false}
+--- listagem contém E3? (grep -c)
+0
+--- compra E3
+{"error":"event_not_available"}
+HTTP 404

@@ -1,0 +1,4 @@
+t=0s após passo 6
+{"error":"sold_out"}
+HTTP 409
+vitrine t=1s

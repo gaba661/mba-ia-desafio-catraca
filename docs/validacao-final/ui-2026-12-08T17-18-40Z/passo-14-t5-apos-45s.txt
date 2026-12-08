@@ -1,0 +1,3 @@
+t=45s após compra de T5 (2026-12-08T17:23:27Z)
+{"ticketId":"tkt_kwepcgrglmoq","code":"S7PSVQU5","eventId":"evt_awepvyztexwk","status":"cancelled","checkedIn":false}
+HTTP 200

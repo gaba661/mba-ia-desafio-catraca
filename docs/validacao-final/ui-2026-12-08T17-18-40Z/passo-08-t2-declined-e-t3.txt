@@ -1,0 +1,12 @@
+t=45s após passo 6 (2026-12-08T17:21:07Z)
+--- T2
+{"ticketId":"tkt_or2tejztm5uc","code":"9U526TCX","eventId":"evt_sktj4pad77yz","status":"declined","checkedIn":false}
+HTTP 200
+--- listagem (E1)
+,{"id":"evt_sktj4pad77yz","name":"E1 UI-2026-12-08T17-18-40Z","startsAt":"2027-01-15T20:00:00-03:00","priceCents":10000,"availableSeats":1
+
+--- compra T3
+{"ticketId":"tkt_7fvgw27ow5le","code":"8AHMG2AX","status":"pending"}
+HTTP 202
+--- polling T3 (compra em t8=1796750467)
+t=5s {"ticketId":"tkt_7fvgw27ow5le","code":"8AHMG2AX","eventId":"evt_sktj4pad77yz","status":"confirmed","checkedIn":false}
