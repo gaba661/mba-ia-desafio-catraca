@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CK10 1796749158 — Catraca</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;color:#1d1d1f;background:#fafafa}
+header{display:flex;gap:1.5rem;align-items:center;padding:.75rem 1.5rem;background:#1d3557;color:#fff}
+header a{color:#fff;text-decoration:none}
+header .brand{font-weight:700;font-size:1.2rem}
+nav{display:flex;gap:1rem;margin-left:auto;align-items:center}
+nav form{margin:0}
+main{max-width:960px;margin:1.5rem auto;padding:0 1.5rem}
+table{border-collapse:collapse}td,th{padding:.35rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.erro{color:#b00020}.ok{color:#1b5e20}
+form.conta{display:flex;flex-direction:column;gap:.75rem;max-width:320px}
+form.conta label{display:flex;flex-direction:column;gap:.25rem}
+form.evento{display:flex;flex-direction:column;gap:.75rem;max-width:420px}
+form.evento label{display:flex;flex-direction:column;gap:.25rem}
+dl.evento{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}
+dl.evento dd{margin:0}
+.painel dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;align-items:baseline}
+.painel dt{font-size:.85rem;color:#555}
+.painel dd{margin:0;font-size:1.4rem;font-weight:600}
+.status{padding:.1rem .5rem;border-radius:.75rem;background:#e0e0e0}
+.status-published{background:#c8e6c9}.status-cancelled{background:#ffcdd2}
+section.acoes{margin:1.5rem 0}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Catraca</a><nav><span class="usuario">Organizador A</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav></header>
+<main>
+<h1>CK10 1796749158</h1>
+<dl class="evento">
+<dt>Data e hora</dt><dd>15/12/2026 14:00</dd>
+<dt>Local</dt><dd>Local de teste</dd>
+<dt>Preço</dt><dd>R$ 30,00</dd>
+<dt>Lotação</dt><dd>5</dd>
+<dt>Status</dt><dd><span class="status status-published">publicado</span></dd>
+</dl>
+
+<section class="painel"><h2>Painel</h2><dl><dt>Confirmados</dt><dd>1</dd><dt>Pendentes</dt><dd>1</dd><dt>Check-ins</dt><dd>1</dd><dt>Vagas disponíveis</dt><dd>3</dd><dt>Receita</dt><dd>R$ 30,00</dd><dt>Estornados</dt><dd>0</dd></dl></section>
+<section class="edicao"><h2>Editar evento</h2>
+
+<form class="evento" method="post" action="/organizador/eventos/evt_gf2w7i7eeau4/editar">
+<label>Nome <input type="text" name="name" value="CK10 1796749158"></label>
+<label>Data e hora de início <input type="datetime-local" name="startsAt" value="2026-12-15T14:00"></label>
+<label>Local <input type="text" name="venue" value="Local de teste"></label>
+<label>Lotação <input type="number" name="capacity" min="1" step="1" value="5"></label>
+<label>Preço em reais <input type="text" name="price" inputmode="decimal" value="30,00"></label>
+<button type="submit">Salvar alterações</button>
+</form>
+</section><section class="acoes"><form method="post" action="/organizador/eventos/evt_gf2w7i7eeau4/cancelar"><button type="submit">Cancelar evento</button></form></section>
+<section class="checkin"><h2>Check-in</h2>
+<form method="post" action="/organizador/eventos/evt_gf2w7i7eeau4/checkin">
+<label>Código do ingresso <input type="text" name="code" autocomplete="off"></label>
+<button type="submit">Fazer check-in</button>
+</form>
+<p class="checkin-resultado" role="status">Ingresso não confirmado</p>
+</section>
+</main>
+</body>
+</html>

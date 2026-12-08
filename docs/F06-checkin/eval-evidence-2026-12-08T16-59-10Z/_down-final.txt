@@ -1,0 +1,17 @@
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-f06-app-1 Stopping 
+ Container catraca-f06-app-1 Stopped 
+ Container catraca-f06-app-1 Removing 
+ Container catraca-f06-app-1 Removed 
+ Container catraca-f06-db-1 Stopping 
+ Container catraca-f06-db-1 Stopped 
+ Container catraca-f06-db-1 Removing 
+ Container catraca-f06-db-1 Removed 
+ Volume catraca-f06_pgdata Removing 
+ Network catraca-f06_default Removing 
+ Volume catraca-f06_pgdata Removed 
+ Network catraca-f06_default Removed 
+down ok: nenhum container de catraca-f06 nem catraca-f06-gates; porta 27020 sem resposta
