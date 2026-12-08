@@ -1,0 +1,6 @@
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+down ok: nenhum container de catraca-f02 nem catraca-f02-gates; porta 27010 sem resposta
+exit=0 fim=1796731232

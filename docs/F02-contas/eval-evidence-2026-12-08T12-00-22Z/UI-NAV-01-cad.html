@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar conta — Catraca</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;color:#1d1d1f;background:#fafafa}
+header{display:flex;gap:1.5rem;align-items:center;padding:.75rem 1.5rem;background:#1d3557;color:#fff}
+header a{color:#fff;text-decoration:none}
+header .brand{font-weight:700;font-size:1.2rem}
+nav{display:flex;gap:1rem;margin-left:auto;align-items:center}
+nav form{margin:0}
+main{max-width:960px;margin:1.5rem auto;padding:0 1.5rem}
+table{border-collapse:collapse}td,th{padding:.35rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.erro{color:#b00020}.ok{color:#1b5e20}
+form.conta{display:flex;flex-direction:column;gap:.75rem;max-width:320px}
+form.conta label{display:flex;flex-direction:column;gap:.25rem}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Catraca</a><nav><a href="/entrar">Entrar</a><a href="/cadastro">Criar conta</a></nav></header>
+<main>
+<h1>Criar conta</h1>
+
+<form class="conta" method="post" action="/cadastro">
+<label>Nome <input type="text" name="name" value="" required maxlength="100"></label>
+<label>E-mail <input type="email" name="email" value="" required></label>
+<label>Senha <input type="password" name="password" required minlength="8"></label>
+
+<button type="submit">Criar conta</button>
+</form>
+<p>Já tem conta? <a href="/entrar">Entrar</a></p>
+</main>
+</body>
+</html>

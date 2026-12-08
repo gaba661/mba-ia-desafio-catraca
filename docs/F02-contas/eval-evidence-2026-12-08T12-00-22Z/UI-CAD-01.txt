@@ -1,0 +1,35 @@
+$ req ana UI-CAD-01-a --data-urlencode name=Ana Teste 1796731230 --data-urlencode email= Ana.1796731230@Exemplo.TEST  --data-urlencode password=senha123 http://localhost:27010/cadastro
+302
+$ loc UI-CAD-01-a
+/
+$ ckset UI-CAD-01-a
+1
+tok ana: 44 chars
+$ psql_q select role, name from users where email = 'ana.1796731230@exemplo.test'
+participant|Ana Teste 1796731230
+$ psql_q select password_hash like 'scrypt$%', password_hash like '%senha123%' from users where email = 'ana.1796731230@exemplo.test'
+t|f
+$ psql_q select count(*) from sessions s join users u on u.id = s.user_id where u.email = 'ana.1796731230@exemplo.test' and s.id = 'd7b69483fdb9c3a2b0094a0b1db9793020463648d618c228c29be1a85b619a79'
+1
+$ seguir ana UI-CAD-01-a UI-CAD-01-b
+200
+navx:
+<nav><span class="usuario">Ana Teste 1796731230</span><a href="/meus-ingressos">Meus ingressos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+
+contém nome: 1
+$ navtem UI-CAD-01-b action=["']/sair["']
+1
+$ navtem UI-CAD-01-b href=["']/entrar["']
+0
+$ req ana UI-CAD-01-c http://localhost:27010/organizador
+403
+$ has UI-CAD-01-c Acesso restrito a organizadores
+2
+$ req ana2 UI-CAD-01-d --data-urlencode email=ana.1796731230@exemplo.test --data-urlencode password=senha123 http://localhost:27010/entrar
+302
+$ loc UI-CAD-01-d
+/
+$ ckset UI-CAD-01-d
+1
+/bin/bash: line 33: /dev/tty: No such device or address
+cat: /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F02/docs/F02-contas/eval-evidence-2026-12-08T12-00-22Z/UI-CAD-01.txt: input file is output file

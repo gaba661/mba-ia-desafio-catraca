@@ -1,0 +1,66 @@
+grep -F -c org.a@catraca.test cred.txt: 1
+grep -F -c organizador-a-123 cred.txt: 1
+grep -F -c org.b@catraca.test cred.txt: 1
+grep -F -c organizador-b-123 cred.txt: 1
+grep -F -c participante@catraca.test cred.txt: 1
+grep -F -c participante-123 cred.txt: 1
+--- orga
+$ req orga UI-LOGIN-01-orga --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 http://localhost:27010/entrar
+302
+$ loc UI-LOGIN-01-orga
+/organizador
+$ ckset UI-LOGIN-01-orga
+1
+$ seguir orga UI-LOGIN-01-orga UI-LOGIN-01-orga-d
+200
+navx: <nav><span class="usuario">Organizador A</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+nome 'Organizador A' no nav: 1
+$ navtem UI-LOGIN-01-orga-d action=["']/sair["']
+1
+$ req orga UI-LOGIN-01-orga-p http://localhost:27010/organizador
+200
+$ has UI-LOGIN-01-orga-p Acesso restrito a organizadores
+0
+--- orgb
+$ req orgb UI-LOGIN-01-orgb --data-urlencode email=org.b@catraca.test --data-urlencode password=organizador-b-123 http://localhost:27010/entrar
+302
+$ loc UI-LOGIN-01-orgb
+/organizador
+$ ckset UI-LOGIN-01-orgb
+1
+$ seguir orgb UI-LOGIN-01-orgb UI-LOGIN-01-orgb-d
+200
+navx: <nav><span class="usuario">Organizador B</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+nome 'Organizador B' no nav: 1
+$ navtem UI-LOGIN-01-orgb-d action=["']/sair["']
+1
+$ req orgb UI-LOGIN-01-orgb-p http://localhost:27010/organizador
+200
+$ has UI-LOGIN-01-orgb-p Acesso restrito a organizadores
+0
+--- par
+$ req par UI-LOGIN-01-par --data-urlencode email=participante@catraca.test --data-urlencode password=participante-123 http://localhost:27010/entrar
+302
+$ loc UI-LOGIN-01-par
+/
+$ ckset UI-LOGIN-01-par
+1
+$ seguir par UI-LOGIN-01-par UI-LOGIN-01-par-d
+200
+navx: <nav><span class="usuario">Participante</span><a href="/meus-ingressos">Meus ingressos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+nome 'Participante' no nav: 1
+$ navtem UI-LOGIN-01-par-d action=["']/sair["']
+1
+$ req par UI-LOGIN-01-par-p http://localhost:27010/organizador
+403
+$ has UI-LOGIN-01-par-p Acesso restrito a organizadores
+2
+--- maiusc
+$ req orga2 UI-LOGIN-01-maiusc --data-urlencode email= ORG.A@CATRACA.TEST  --data-urlencode password=organizador-a-123 http://localhost:27010/entrar
+302
+$ loc UI-LOGIN-01-maiusc
+/organizador
+$ ckset UI-LOGIN-01-maiusc
+1
+$ req orga2 UI-LOGIN-01-maiusc-p http://localhost:27010/organizador
+200

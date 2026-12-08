@@ -1,0 +1,42 @@
+$ req vis UI-CAD-02-0 http://localhost:27010/cadastro
+200
+$ req dup UI-CAD-02-1 --data-urlencode name=Dup 1796731230 --data-urlencode email=dup.1796731230@exemplo.test --data-urlencode password=senha-dup-1 http://localhost:27010/cadastro
+302
+$ loc UI-CAD-02-1
+/
+$ ckset UI-CAD-02-1
+1
+N0=5
+$ req dup2 UI-CAD-02-a --data-urlencode name=Outra Pessoa --data-urlencode email=dup.1796731230@exemplo.test --data-urlencode password=outrasenha1 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-02-a
+0
+tok dup2=[]
+$ novas UI-CAD-02-a UI-CAD-02-0 dup.1796731230@exemplo.test Outra Pessoa
+E-mail já cadastrado
+$ has UI-CAD-02-a outrasenha1
+0
+$ req dup2 UI-CAD-02-b --data-urlencode name=Outra Pessoa --data-urlencode email=DUP.1796731230@EXEMPLO.TEST --data-urlencode password=outrasenha1 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-02-b
+0
+tok dup2=[]
+$ novas UI-CAD-02-b UI-CAD-02-0 DUP.1796731230@EXEMPLO.TEST dup.1796731230@exemplo.test Outra Pessoa
+E-mail já cadastrado
+$ req dup2 UI-CAD-02-c --data-urlencode name=Outra Pessoa --data-urlencode email=participante@catraca.test --data-urlencode password=outrasenha1 http://localhost:27010/cadastro
+422
+$ ckset UI-CAD-02-c
+0
+tok dup2=[]
+$ novas UI-CAD-02-c UI-CAD-02-0 participante@catraca.test Outra Pessoa
+E-mail já cadastrado
+$ psql_q select count(*) from users
+5
+$ psql_q select name, role from users where email = 'participante@catraca.test'
+Participante|participant
+$ req parok UI-CAD-02-d --data-urlencode email=participante@catraca.test --data-urlencode password=participante-123 http://localhost:27010/entrar
+302
+$ loc UI-CAD-02-d
+/
+$ ckset UI-CAD-02-d
+1

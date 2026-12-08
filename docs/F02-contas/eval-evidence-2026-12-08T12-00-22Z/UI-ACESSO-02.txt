@@ -1,0 +1,27 @@
+$ req par UI-ACESSO-02-0 --data-urlencode email=participante@catraca.test --data-urlencode password=participante-123 http://localhost:27010/entrar
+302
+$ ckset UI-ACESSO-02-0
+1
+$ loc UI-ACESSO-02-0
+/
+$ req par UI-ACESSO-02-a http://localhost:27010/organizador
+403
+Content-Type: text/html; charset=utf-8
+$ has UI-ACESSO-02-a Acesso restrito a organizadores
+2
+navx: <nav><span class="usuario">Participante</span><a href="/meus-ingressos">Meus ingressos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+Participante no nav: 1
+$ navtem UI-ACESSO-02-a action=["']/sair["']
+1
+$ navtem UI-ACESSO-02-a href=["']/organizador["']
+0
+$ req novo UI-ACESSO-02-1 --data-urlencode name=Novo 1796731230 --data-urlencode email=novo.1796731230@exemplo.test --data-urlencode password=senha1234 http://localhost:27010/cadastro
+302
+$ ckset UI-ACESSO-02-1
+1
+$ loc UI-ACESSO-02-1
+/
+$ req novo UI-ACESSO-02-b http://localhost:27010/organizador
+403
+$ has UI-ACESSO-02-b Acesso restrito a organizadores
+2

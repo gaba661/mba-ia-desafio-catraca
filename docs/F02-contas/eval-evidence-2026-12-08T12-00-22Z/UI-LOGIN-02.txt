@@ -1,0 +1,47 @@
+N0 sessions=10
+--- a
+$ req err UI-LOGIN-02-a --data-urlencode email=org.a@catraca.test --data-urlencode password=errada-123 http://localhost:27010/entrar
+401
+$ ckset UI-LOGIN-02-a
+0
+tok err=[]
+$ has UI-LOGIN-02-a E-mail ou senha inválidos
+1
+$ tem UI-LOGIN-02-a action=["']/entrar["']
+1
+--- b
+$ req err UI-LOGIN-02-b --data-urlencode email=ninguem.1796731230@exemplo.test --data-urlencode password=organizador-a-123 http://localhost:27010/entrar
+401
+$ ckset UI-LOGIN-02-b
+0
+tok err=[]
+$ has UI-LOGIN-02-b E-mail ou senha inválidos
+1
+$ tem UI-LOGIN-02-b action=["']/entrar["']
+1
+--- c
+$ req err UI-LOGIN-02-c --data-urlencode email=org.a@catraca.test --data-urlencode password=ORGANIZADOR-A-123 http://localhost:27010/entrar
+401
+$ ckset UI-LOGIN-02-c
+0
+tok err=[]
+$ has UI-LOGIN-02-c E-mail ou senha inválidos
+1
+$ tem UI-LOGIN-02-c action=["']/entrar["']
+1
+--- d
+$ req err UI-LOGIN-02-d --data-urlencode email= --data-urlencode password= http://localhost:27010/entrar
+401
+$ ckset UI-LOGIN-02-d
+0
+tok err=[]
+$ has UI-LOGIN-02-d E-mail ou senha inválidos
+1
+$ tem UI-LOGIN-02-d action=["']/entrar["']
+1
+--- grep campo
+0
+--- cmp
+iguais
+$ psql_q select count(*) from sessions
+10

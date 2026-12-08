@@ -1,0 +1,28 @@
+$ req orga UI-ACESSO-03-0a --data-urlencode email=org.a@catraca.test --data-urlencode password=organizador-a-123 http://localhost:27010/entrar
+302
+$ ckset UI-ACESSO-03-0a
+1
+$ loc UI-ACESSO-03-0a
+/organizador
+$ req orgb UI-ACESSO-03-0b --data-urlencode email=org.b@catraca.test --data-urlencode password=organizador-b-123 http://localhost:27010/entrar
+302
+$ ckset UI-ACESSO-03-0b
+1
+$ loc UI-ACESSO-03-0b
+/organizador
+$ req orga UI-ACESSO-03-a http://localhost:27010/organizador
+200
+$ has UI-ACESSO-03-a Acesso restrito a organizadores
+0
+navx: <nav><span class="usuario">Organizador A</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+$ navtem UI-ACESSO-03-a href=["']/organizador["']
+1
+$ req orgb UI-ACESSO-03-b http://localhost:27010/organizador
+200
+$ has UI-ACESSO-03-b Acesso restrito a organizadores
+0
+navx: <nav><span class="usuario">Organizador B</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav>
+$ navtem UI-ACESSO-03-b href=["']/organizador["']
+1
+Organizador A no nav a: 1
+Organizador B no nav b: 1
