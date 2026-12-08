@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "prd": "docs/prd.md",
+  "updated_at": "2026-12-08T10:40:43Z",
+  "features": {
+    "F01": {
+      "name": "Fundação e harness",
+      "wave": 1,
+      "depends_on": [],
+      "status": "pending",
+      "folder": "docs/F01-fundacao",
+      "branch": "feat/F01-fundacao",
+      "pr": null,
+      "cycles": 0,
+      "latest_report": null,
+      "evaluated_commit": null,
+      "verdict": null,
+      "updated_at": "2026-12-08T10:40:43Z"
+    },
+    "F02": {
+      "name": "Contas e sessão",
+      "wave": 2,
+      "depends_on": [
+        "F01"
+      ],
+      "status": "pending",
+      "folder": "docs/F02-contas",
+      "branch": "feat/F02-contas",
+      "pr": null,
+      "cycles": 0,
+      "latest_report": null,
+      "evaluated_commit": null,
+      "verdict": null,
+      "updated_at": "2026-12-08T10:40:43Z"
+    },
+    "F03": {
+      "name": "Motor de vendas e API de parceiros",
+      "wave": 2,
+      "depends_on": [
+        "F01"
+      ],
+      "status": "pending",
+      "folder": "docs/F03-vendas-api",
+      "branch": "feat/F03-vendas-api",
+      "pr": null,
+      "cycles": 0,
+      "latest_report": null,
+      "evaluated_commit": null,
+      "verdict": null,
+      "updated_at": "2026-12-08T10:40:43Z"
+    },
+    "F04": {
+      "name": "Eventos do organizador e painel",
+      "wave": 3,
+      "depends_on": [
+        "F02",
+        "F03"
+      ],
+      "status": "pending",
+      "folder": "docs/F04-eventos-painel",
+      "branch": "feat/F04-eventos-painel",
+      "pr": null,
+      "cycles": 0,
+      "latest_report": null,
+      "evaluated_commit": null,
+      "verdict": null,
+      "updated_at": "2026-12-08T10:40:43Z"
+    },
+    "F05": {
+      "name": "Vitrine e Meus ingressos",
+      "wave": 4,
+      "depends_on": [
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "status": "pending",
+      "folder": "docs/F05-vitrine",
+      "branch": "feat/F05-vitrine",
+      "pr": null,
+      "cycles": 0,
+      "latest_report": null,
+      "evaluated_commit": null,
+      "verdict": null,
+      "updated_at": "2026-12-08T10:40:43Z"
+    },
+    "F06": {
+      "name": "Check-in",
+      "wave": 4,
+      "depends_on": [
+        "F03",
+        "F04"
+      ],
+      "status": "pending",
+      "folder": "docs/F06-checkin",
+      "branch": "feat/F06-checkin",
+      "pr": null,
+      "cycles": 0,
+      "latest_report": null,
+      "evaluated_commit": null,
+      "verdict": null,
+      "updated_at": "2026-12-08T10:40:43Z"
+    }
+  }
+}
