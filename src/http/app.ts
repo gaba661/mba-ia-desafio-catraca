@@ -5,6 +5,7 @@ import Fastify, { type FastifyInstance, type FastifyServerOptions } from 'fastif
 import type { Env } from '../config/env.js';
 import type { Db } from '../db/client.js';
 import { healthRoutes } from './routes/health.js';
+import { organizerRoutes } from './routes/organizer.js';
 import { storefrontRoutes } from './routes/storefront.js';
 import { registerSession } from './session.js';
 
@@ -17,5 +18,6 @@ export async function buildApp({ db, env: _env, logger = false }: AppDeps): Prom
   registerSession(app, db);
   await app.register(healthRoutes, { db });
   await app.register(storefrontRoutes);
+  await app.register(organizerRoutes, { db });
   return app;
 }
