@@ -14,6 +14,8 @@
     "gates:inner": "node scripts/gates-inner.mjs",
     "seed": "node scripts/seed.mjs",
     "fixture": "node scripts/fixture.mjs",
+    "flow": "node scripts/flow.mjs",
+    "burst": "bash scripts/burst.sh",
     "check-artifacts": "node scripts/check-artifacts.mjs",
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint . --max-warnings=0",
