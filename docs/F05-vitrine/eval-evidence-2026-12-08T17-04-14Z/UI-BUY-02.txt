@@ -1,0 +1,64 @@
+início UI-BUY-02
+B2=evt_hyxpnk5dye5u
+## pagina limpa
+200
+1
+1
+2
+nao-vazia
+## a cardNumber='123'
+422
+Location=
+2
+-- novas:
+Cartão inválido
+-- novas linhas=1
+## b cardNumber='400000000000001'
+422
+Location=
+2
+-- novas:
+Cartão inválido
+-- novas linhas=1
+## c cardNumber='40000000000000011'
+422
+Location=
+2
+-- novas:
+Cartão inválido
+-- novas linhas=1
+## d cardNumber='400000000000000a'
+422
+Location=
+2
+-- novas:
+Cartão inválido
+-- novas linhas=1
+## e cardNumber=''
+422
+Location=
+2
+-- novas:
+Cartão inválido
+-- novas linhas=1
+## g sem campo
+422
+2
+Cartão inválido
+-- novas linhas=1
+## estado
+0|0
+0
+[1]-  Done                    "$@"
+2
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+## controle
+303
+/meus-ingressos
+ms=48
+1|1
+tkt_55waa6tfifhl|P2U84K24|pending|1000|web
+[1]-  Done                    "$@"
+sem-limite UI-BUY-02

@@ -1,0 +1,68 @@
+início E2E-ESTOQUE-01
+Q8=evt_dgr34nmsm4jy
+200
+1
+1
+## 1
+303
+/meus-ingressos
+ms=53
+## 2
+202 {"ticketId":"tkt_erdwp2vfuxmt","code":"E8SED44M","status":"pending"}
+## 3
+AEC5GWDE rótulo=confirmado t=3s
+## 4
+ticketId=tkt_n62nuzeloxe6|code=AEC5GWDE|eventId=evt_dgr34nmsm4jy|status=confirmed|checkedIn=false
+TW=tkt_n62nuzeloxe6 CW=AEC5GWDE Q8=evt_dgr34nmsm4jy
+## 5
+0
+409 {"error":"sold_out"}
+200
+200
+200
+200
+409
+2|2
+pending
+
+el=3
+## 5 checks
+1
+0
+0
+CX8 1796749464 Data 15/12/2026 14:00 Local Sala CX8 1796749464 Preço R$ 100,00 Vagas disponíveis 0 Ingressos esgotados
+1
+1
+0
+0
+1
+x: Location=
+1
+## 6
+el=45
+declined
+
+1
+200
+200
+200
+200
+200
+303
+/meus-ingressos
+ms=51
+0
+3|2
+## 6 checks
+1
+1
+0
+CX8 1796749464 Data 15/12/2026 14:00 Local Sala CX8 1796749464 Preço R$ 100,00 Vagas disponíveis 1
+1
+0
+1
+1
+0
+1
+0
+sem-limite E2E-ESTOQUE-01

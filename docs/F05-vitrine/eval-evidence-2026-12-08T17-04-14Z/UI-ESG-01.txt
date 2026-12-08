@@ -1,0 +1,30 @@
+início UI-ESG-01
+G1=evt_5e2aomm6syjs G2=evt_4sygncmzlnpj
+202 {"ticketId":"tkt_4wwcajj4a34c","code":"WNWJN2E6","status":"pending"}
+tkt_4wwcajj4a34c status=confirmed t=3s
+0
+## pagina visitante
+200
+1
+0
+0
+2
+## pagina par
+200
+1
+0
+0
+## vitrine
+200
+ESG1 1796749464 Data 15/12/2026 14:00 Local Sala G1 1796749464 Preço R$ 30,00 Vagas disponíveis 0 Ingressos esgotados
+1
+1
+## controle
+ESG2 1796749464 Data 15/12/2026 14:00 Local Local de teste Preço R$ 30,00 Vagas disponíveis 3
+0
+1
+200
+1
+1
+0
+sem-limite UI-ESG-01

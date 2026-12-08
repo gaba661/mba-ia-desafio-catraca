@@ -1,0 +1,358 @@
+++ ini_item UI-VIT-01
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/_limites.txt
+++ echo 'início UI-VIT-01'
+início UI-VIT-01
++++ fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 12345 --status published --name 'VIT-P 1796749464' --venue 'Sala VP 1796749464' --starts-at 2027-01-07T21:00:00-03:00
+++++ tail -n 1
+++++ lim 30 npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 12345 --status published --name 'VIT-P 1796749464' --venue 'Sala VP 1796749464' --starts-at 2027-01-07T21:00:00-03:00
+++++ jget id
+++++ _ls=30
+++++ shift
+++++ _lp=3547870
+++++ npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 12345 --status published --name 'VIT-P 1796749464' --venue 'Sala VP 1796749464' --starts-at 2027-01-07T21:00:00-03:00
+++++ _lw=3547872
+++++ wait 3547870
+++++ _lr=0
+++++ kill 3547872
+++++ return 0
++++ _fx=evt_2scow7r2baka
++++ case "$_fx" in
++++ printf '%s\n' evt_2scow7r2baka
+++ salvaid VP evt_2scow7r2baka
+++ grep -Eq '^((evt|tkt|usr)_[a-z2-7]{12}|[A-HJKMNP-Z2-9]{8})$'
+++ printf '%s\n' evt_2scow7r2baka
+++ salva VP evt_2scow7r2baka
+++ _sv=evt_2scow7r2baka
+++ case "$_sv" in
++++ printf %s evt_2scow7r2baka
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export VP=$_sv'
++++ export VP=evt_2scow7r2baka
++++ VP=evt_2scow7r2baka
+++ printf 'export %s='\''%s'\''\n' VP evt_2scow7r2baka
++++ fx_event --organizer org.b@catraca.test --capacity 2 --price-cents 5000 --status published --name 'VIT-B 1796749464' --venue 'Sala VB 1796749464' --starts-at 2027-01-12T21:00:00-03:00
+++++ lim 30 npm run -s fixture -- event --organizer org.b@catraca.test --capacity 2 --price-cents 5000 --status published --name 'VIT-B 1796749464' --venue 'Sala VB 1796749464' --starts-at 2027-01-12T21:00:00-03:00
+++++ _ls=30
+++++ tail -n 1
+++++ shift
+++++ jget id
+++++ _lp=3548297
+++++ npm run -s fixture -- event --organizer org.b@catraca.test --capacity 2 --price-cents 5000 --status published --name 'VIT-B 1796749464' --venue 'Sala VB 1796749464' --starts-at 2027-01-12T21:00:00-03:00
+++++ _lw=3548299
+++++ wait 3548297
+++++ _lr=0
+++++ kill 3548299
+++++ return 0
++++ _fx=evt_utnbvbs3b7kd
++++ case "$_fx" in
++++ printf '%s\n' evt_utnbvbs3b7kd
+++ salvaid VB evt_utnbvbs3b7kd
+++ printf '%s\n' evt_utnbvbs3b7kd
+++ grep -Eq '^((evt|tkt|usr)_[a-z2-7]{12}|[A-HJKMNP-Z2-9]{8})$'
+++ salva VB evt_utnbvbs3b7kd
+++ _sv=evt_utnbvbs3b7kd
+++ case "$_sv" in
++++ printf %s evt_utnbvbs3b7kd
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export VB=$_sv'
++++ export VB=evt_utnbvbs3b7kd
++++ VB=evt_utnbvbs3b7kd
+++ printf 'export %s='\''%s'\''\n' VB evt_utnbvbs3b7kd
++++ fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status draft --name 'VIT-D 1796749464' --venue 'Sala VD 1796749464'
+++++ lim 30 npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status draft --name 'VIT-D 1796749464' --venue 'Sala VD 1796749464'
+++++ _ls=30
+++++ shift
+++++ tail -n 1
+++++ jget id
+++++ _lp=3548537
+++++ npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status draft --name 'VIT-D 1796749464' --venue 'Sala VD 1796749464'
+++++ _lw=3548538
+++++ wait 3548537
+++++ _lr=0
+++++ kill 3548538
+++++ return 0
++++ _fx=evt_mhx6vhckrnmi
++++ case "$_fx" in
++++ printf '%s\n' evt_mhx6vhckrnmi
+++ salvaid VD evt_mhx6vhckrnmi
+++ grep -Eq '^((evt|tkt|usr)_[a-z2-7]{12}|[A-HJKMNP-Z2-9]{8})$'
+++ printf '%s\n' evt_mhx6vhckrnmi
+++ salva VD evt_mhx6vhckrnmi
+++ _sv=evt_mhx6vhckrnmi
+++ case "$_sv" in
++++ printf %s evt_mhx6vhckrnmi
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export VD=$_sv'
++++ export VD=evt_mhx6vhckrnmi
++++ VD=evt_mhx6vhckrnmi
+++ printf 'export %s='\''%s'\''\n' VD evt_mhx6vhckrnmi
++++ fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status cancelled --name 'VIT-C 1796749464' --venue 'Sala VC 1796749464'
+++++ lim 30 npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status cancelled --name 'VIT-C 1796749464' --venue 'Sala VC 1796749464'
+++++ _ls=30
+++++ shift
+++++ tail -n 1
+++++ jget id
+++++ _lp=3548837
+++++ npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status cancelled --name 'VIT-C 1796749464' --venue 'Sala VC 1796749464'
+++++ _lw=3548839
+++++ wait 3548837
+++++ _lr=0
+++++ kill 3548839
+++++ return 0
++++ _fx=evt_orqj2wa6gyn7
++++ case "$_fx" in
++++ printf '%s\n' evt_orqj2wa6gyn7
+++ salvaid VC evt_orqj2wa6gyn7
+++ printf '%s\n' evt_orqj2wa6gyn7
+++ grep -Eq '^((evt|tkt|usr)_[a-z2-7]{12}|[A-HJKMNP-Z2-9]{8})$'
+++ salva VC evt_orqj2wa6gyn7
+++ _sv=evt_orqj2wa6gyn7
+++ case "$_sv" in
++++ printf %s evt_orqj2wa6gyn7
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export VC=$_sv'
++++ export VC=evt_orqj2wa6gyn7
++++ VC=evt_orqj2wa6gyn7
+++ printf 'export %s='\''%s'\''\n' VC evt_orqj2wa6gyn7
+++ vreq UI-VIT-01-v http://localhost:27010/
+++ rm -f /tmp/tmp.kCpSAGwUxd/vis.jar
+++ req vis UI-VIT-01-v http://localhost:27010/
+++ _rp=vis
+++ _rb=UI-VIT-01-v
+++ shift 2
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ curl -s --max-time 10 -c /tmp/tmp.kCpSAGwUxd/vis.jar -b /tmp/tmp.kCpSAGwUxd/vis.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html http://localhost:27010/
++++ tr -d '\r'
++++ awk 'NR==1{print $2}'
+++ _rs=200
+++ '[' -z 200 ']'
+++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ echo 200
+200
+++ hdr UI-VIT-01-v Content-Type
+++ grep -i '^Content-Type:'
+++ tr -d '\r'
+++ sed 's/^[^:]*: *//'
+text/html; charset=utf-8
+++ hdr UI-VIT-01-v Cache-Control
+++ grep -i '^Cache-Control:'
+++ sed 's/^[^:]*: *//'
+++ tr -d '\r'
+no-store
+++ trecho UI-VIT-01-v evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-v evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_2scow7r2baka
+VIT-P 1796749464 Data 07/01/2027 21:00 Local Sala VP 1796749464 Preço R$ 123,45 Vagas disponíveis 3
+++ casa UI-VIT-01-v evt_2scow7r2baka 'VIT-P 1796749464'
+++ trecho UI-VIT-01-v evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-v evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_2scow7r2baka
+++ grep -Ec -- 'VIT-P 1796749464'
+1
+++ casa UI-VIT-01-v evt_2scow7r2baka 'Sala VP 1796749464'
+++ grep -Ec -- 'Sala VP 1796749464'
+++ trecho UI-VIT-01-v evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-v evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_2scow7r2baka
+1
++++ rdata 2027-01-07T21:00
++++ node -e 'const [d,t]=process.argv[1].split("T");const [y,m,dd]=d.split("-");console.log(dd+"/"+m+"/"+y+",? (às )?"+t)' -- 2027-01-07T21:00
+++ casa UI-VIT-01-v evt_2scow7r2baka '07/01/2027,? (às )?21:00'
+++ trecho UI-VIT-01-v evt_2scow7r2baka
+++ grep -Ec -- '07/01/2027,? (às )?21:00'
+++ f5 trecho UI-VIT-01-v evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_2scow7r2baka
+1
++++ rpreco 123,45
++++ printf 'R\\$ ?%s([^0-9]|$)\n' 123,45
+++ casa UI-VIT-01-v evt_2scow7r2baka 'R\$ ?123,45([^0-9]|$)'
+++ grep -Ec -- 'R\$ ?123,45([^0-9]|$)'
+++ trecho UI-VIT-01-v evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-v evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_2scow7r2baka
+1
++++ rvagas 3
++++ printf '(Vagas( disponíveis)?:? ?%s|(^| )%s vagas?( disponíve(l|is))?)([^0-9]|$)\n' 3 3
+++ casa UI-VIT-01-v evt_2scow7r2baka '(Vagas( disponíveis)?:? ?3|(^| )3 vagas?( disponíve(l|is))?)([^0-9]|$)'
+++ grep -Ec -- '(Vagas( disponíveis)?:? ?3|(^| )3 vagas?( disponíve(l|is))?)([^0-9]|$)'
+++ trecho UI-VIT-01-v evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-v evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_2scow7r2baka
+1
+++ grep -Fc -- 'Ingressos esgotados'
+++ trecho UI-VIT-01-v evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-v evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_2scow7r2baka
+0
+++ trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ f5 trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_utnbvbs3b7kd
+VIT-B 1796749464 Data 12/01/2027 21:00 Local Sala VB 1796749464 Preço R$ 50,00 Vagas disponíveis 2
+++ casa UI-VIT-01-v evt_utnbvbs3b7kd 'VIT-B 1796749464'
+++ grep -Ec -- 'VIT-B 1796749464'
+++ trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ f5 trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_utnbvbs3b7kd
+1
+++ casa UI-VIT-01-v evt_utnbvbs3b7kd 'Sala VB 1796749464'
+++ grep -Ec -- 'Sala VB 1796749464'
+++ trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ f5 trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_utnbvbs3b7kd
+1
++++ rdata 2027-01-12T21:00
++++ node -e 'const [d,t]=process.argv[1].split("T");const [y,m,dd]=d.split("-");console.log(dd+"/"+m+"/"+y+",? (às )?"+t)' -- 2027-01-12T21:00
+++ casa UI-VIT-01-v evt_utnbvbs3b7kd '12/01/2027,? (às )?21:00'
+++ grep -Ec -- '12/01/2027,? (às )?21:00'
+++ trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ f5 trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_utnbvbs3b7kd
+1
++++ rpreco 50,00
++++ printf 'R\\$ ?%s([^0-9]|$)\n' 50,00
+++ casa UI-VIT-01-v evt_utnbvbs3b7kd 'R\$ ?50,00([^0-9]|$)'
+++ trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ grep -Ec -- 'R\$ ?50,00([^0-9]|$)'
+++ f5 trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_utnbvbs3b7kd
+1
++++ rvagas 2
++++ printf '(Vagas( disponíveis)?:? ?%s|(^| )%s vagas?( disponíve(l|is))?)([^0-9]|$)\n' 2 2
+++ casa UI-VIT-01-v evt_utnbvbs3b7kd '(Vagas( disponíveis)?:? ?2|(^| )2 vagas?( disponíve(l|is))?)([^0-9]|$)'
+++ grep -Ec -- '(Vagas( disponíveis)?:? ?2|(^| )2 vagas?( disponíve(l|is))?)([^0-9]|$)'
+++ trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ f5 trecho UI-VIT-01-v evt_utnbvbs3b7kd
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html evt_utnbvbs3b7kd
+1
+++ semdados UI-VIT-01-v 'VIT-D 1796749464' 'Sala VD 1796749464' evt_mhx6vhckrnmi 'VIT-C 1796749464' 'Sala VC 1796749464' evt_orqj2wa6gyn7
+++ _sb=UI-VIT-01-v
+++ shift
+++ for _st in "$@"
++++ grep -F -c -- 'VIT-D 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ printf '%s => %s\n' 'VIT-D 1796749464' 0
+VIT-D 1796749464 => 0
+++ for _st in "$@"
++++ grep -F -c -- 'Sala VD 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ printf '%s => %s\n' 'Sala VD 1796749464' 0
+Sala VD 1796749464 => 0
+++ for _st in "$@"
++++ grep -F -c -- evt_mhx6vhckrnmi /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ printf '%s => %s\n' evt_mhx6vhckrnmi 0
+evt_mhx6vhckrnmi => 0
+++ for _st in "$@"
++++ grep -F -c -- 'VIT-C 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ printf '%s => %s\n' 'VIT-C 1796749464' 0
+VIT-C 1796749464 => 0
+++ for _st in "$@"
++++ grep -F -c -- 'Sala VC 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ printf '%s => %s\n' 'Sala VC 1796749464' 0
+Sala VC 1796749464 => 0
+++ for _st in "$@"
++++ grep -F -c -- evt_orqj2wa6gyn7 /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v.html
+++ printf '%s => %s\n' evt_orqj2wa6gyn7 0
+evt_orqj2wa6gyn7 => 0
+++ req par UI-VIT-01-p http://localhost:27010/
+++ _rp=par
+++ _rb=UI-VIT-01-p
+++ shift 2
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.html
+++ curl -s --max-time 10 -c /tmp/tmp.kCpSAGwUxd/par.jar -b /tmp/tmp.kCpSAGwUxd/par.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.html http://localhost:27010/
++++ tr -d '\r'
++++ awk 'NR==1{print $2}'
+++ _rs=200
+++ '[' -z 200 ']'
+++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.html
+++ echo 200
+200
+++ req orga UI-VIT-01-o http://localhost:27010/
+++ _rp=orga
+++ _rb=UI-VIT-01-o
+++ shift 2
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.html
+++ curl -s --max-time 10 -c /tmp/tmp.kCpSAGwUxd/orga.jar -b /tmp/tmp.kCpSAGwUxd/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.html http://localhost:27010/
++++ tr -d '\r'
++++ awk 'NR==1{print $2}'
+++ _rs=200
+++ '[' -z 200 ']'
+++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.html
+++ echo 200
+200
+++ casa UI-VIT-01-p evt_2scow7r2baka 'VIT-P 1796749464'
+++ grep -Ec -- 'VIT-P 1796749464'
+++ trecho UI-VIT-01-p evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-p evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.html evt_2scow7r2baka
+1
+++ semdados UI-VIT-01-p 'VIT-D 1796749464' 'VIT-C 1796749464'
+++ _sb=UI-VIT-01-p
+++ shift
+++ for _st in "$@"
++++ grep -F -c -- 'VIT-D 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.html
+++ printf '%s => %s\n' 'VIT-D 1796749464' 0
+VIT-D 1796749464 => 0
+++ for _st in "$@"
++++ grep -F -c -- 'VIT-C 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-p.html
+++ printf '%s => %s\n' 'VIT-C 1796749464' 0
+VIT-C 1796749464 => 0
+++ casa UI-VIT-01-o evt_2scow7r2baka 'VIT-P 1796749464'
+++ grep -Ec -- 'VIT-P 1796749464'
+++ trecho UI-VIT-01-o evt_2scow7r2baka
+++ f5 trecho UI-VIT-01-o evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.html evt_2scow7r2baka
+1
+++ semdados UI-VIT-01-o 'VIT-D 1796749464' 'VIT-C 1796749464'
+++ _sb=UI-VIT-01-o
+++ shift
+++ for _st in "$@"
++++ grep -F -c -- 'VIT-D 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.html
+++ printf '%s => %s\n' 'VIT-D 1796749464' 0
+VIT-D 1796749464 => 0
+++ for _st in "$@"
++++ grep -F -c -- 'VIT-C 1796749464' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-o.html
+++ printf '%s => %s\n' 'VIT-C 1796749464' 0
+VIT-C 1796749464 => 0
+++ buy evt_2scow7r2baka vit-1796749464@example.com 4000000000000001
+++ post_raw evt_2scow7r2baka '{"buyerEmail":"vit-1796749464@example.com","cardNumber":"4000000000000001"}'
+++ rm -f /tmp/tmp.kCpSAGwUxd/r.json
++++ curl -s --max-time 10 -o /tmp/tmp.kCpSAGwUxd/r.json -w '%{http_code}' -X POST http://localhost:27010/api/partner/events/evt_2scow7r2baka/purchases -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' -H 'Content-Type: application/json' --data-binary '{"buyerEmail":"vit-1796749464@example.com","cardNumber":"4000000000000001"}'
+++ _pc=202
+++ '[' -s /tmp/tmp.kCpSAGwUxd/r.json ']'
++++ cat /tmp/tmp.kCpSAGwUxd/r.json
+++ echo '202 {"ticketId":"tkt_geytdcwjb6xv","code":"EEG7EDJU","status":"pending"}'
+202 {"ticketId":"tkt_geytdcwjb6xv","code":"EEG7EDJU","status":"pending"}
+++ vreq UI-VIT-01-v2 http://localhost:27010/
+++ rm -f /tmp/tmp.kCpSAGwUxd/vis.jar
+++ req vis UI-VIT-01-v2 http://localhost:27010/
+++ _rp=vis
+++ _rb=UI-VIT-01-v2
+++ shift 2
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v2.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v2.html
+++ curl -s --max-time 10 -c /tmp/tmp.kCpSAGwUxd/vis.jar -b /tmp/tmp.kCpSAGwUxd/vis.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v2.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v2.html http://localhost:27010/
++++ tr -d '\r'
++++ awk 'NR==1{print $2}'
+++ _rs=200
+++ '[' -z 200 ']'
+++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v2.html
+++ echo 200
+200
++++ rvagas 2
++++ printf '(Vagas( disponíveis)?:? ?%s|(^| )%s vagas?( disponíve(l|is))?)([^0-9]|$)\n' 2 2
+++ casa UI-VIT-01-v2 evt_2scow7r2baka '(Vagas( disponíveis)?:? ?2|(^| )2 vagas?( disponíve(l|is))?)([^0-9]|$)'
+++ trecho UI-VIT-01-v2 evt_2scow7r2baka
+++ grep -Ec -- '(Vagas( disponíveis)?:? ?2|(^| )2 vagas?( disponíve(l|is))?)([^0-9]|$)'
+++ f5 trecho UI-VIT-01-v2 evt_2scow7r2baka
+++ node /tmp/tmp.kCpSAGwUxd/f5.js trecho /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/UI-VIT-01-v2.html evt_2scow7r2baka
+1
+++ seats evt_2scow7r2baka
+++ node -pe 'const a=JSON.parse(require("fs").readFileSync(0,"utf8")); const e=a.find(x=>x.id===process.argv[1]); e ? String(e.availableSeats) : "ausente"' -- evt_2scow7r2baka
+++ listing
+++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27010/api/partner/events
+2
+++ fim_item UI-VIT-01
+++ '[' -e /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F05/docs/F05-vitrine/eval-evidence-2026-12-08T17-04-14Z/_limites.txt ']'
+++ echo 'sem-limite UI-VIT-01'
+sem-limite UI-VIT-01

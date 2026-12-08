@@ -1,0 +1,39 @@
+início UI-BUY-01
+B1=evt_vfsi4wtusdtx
+## cadastrar
+302
+participant
+[1]-  Done                    "$@"
+## meus vazio
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+200
+0
+## pagina
+200
+1
+1
+## quando
+303
+200
+el=0
+T7R2S4MG
+pendente
+## then
+/meus-ingressos
+ms=54
+1
+tkt_nnr3lh2fcyid|T7R2S4MG|pending|10000|web
+[1]-  Done                    "$@"
+[2]+  Terminated              ( sleep "$_ls"; if kill -0 "$_lp" 2> /dev/null; then
+    echo "LIMITE ${_ls}s: $*" >> "$EV/_limites.txt"; kill $(_arvore "$_lp") 2> /dev/null;
+fi ) < /dev/null > /dev/null 2>&1
+T7R2S4MG rótulo=confirmado t=3s
+BUY1 1796749464 07/01/2027 21:00 confirmado T7R2S4MG R$ 100,00
+1
+ticketId=tkt_nnr3lh2fcyid|code=T7R2S4MG|eventId=evt_vfsi4wtusdtx|status=confirmed|checkedIn=false
+TB1=tkt_nnr3lh2fcyid CB1=T7R2S4MG B1=evt_vfsi4wtusdtx
+1
+1|1
+sem-limite UI-BUY-01
