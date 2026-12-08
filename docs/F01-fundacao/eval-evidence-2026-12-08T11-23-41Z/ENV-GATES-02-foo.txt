@@ -1,0 +1,7 @@
+
+> catraca@0.0.0 gates
+> node scripts/gates.mjs --only foo
+
+gates: gate desconhecido: foo
+gates válidos: artifacts, lint, typecheck, unit, integration, concurrency
+uso: npm run gates [-- --only <gate>[,<gate>…]]

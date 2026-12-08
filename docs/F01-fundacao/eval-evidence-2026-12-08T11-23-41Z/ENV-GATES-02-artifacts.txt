@@ -1,0 +1,29 @@
+
+> catraca@0.0.0 gates
+> node scripts/gates.mjs --only artifacts
+
+==> gate artifacts
+ok docs/state.json legível
+ok PRD existe (docs/prd.md)
+ok PRD lista todas as features do state.json (tabela e seção)
+ok PRD cita as regras R01 a R13
+ok PRD tem ao menos um CX por aresta do grafo
+ok coluna Contrato de cada CX aponta feature existente
+ok F01: status válido
+ok F01: pasta docs/F01-fundacao
+ok F01: spec, plano e contrato
+ok F01: IDs de item únicos no contrato
+ok F01: contrato tem "Mapa de cobertura"
+ok F01: mapa de cobertura com todos os critérios do PRD
+ok F01: IDs citados no mapa existem no contrato
+ok F01: todo item aparece no mapa
+ok F01: regras dos critérios cobertas por itens
+ok F02: status válido
+ok F03: status válido
+ok F04: status válido
+ok F05: status válido
+ok F06: status válido
+ok commits sem atribuição (Co-Authored-By, Claude-Session, Generated with)
+check-artifacts: 21 ok, 0 falha(s)
+<== gate artifacts: ok
+gates: ok (artifacts)

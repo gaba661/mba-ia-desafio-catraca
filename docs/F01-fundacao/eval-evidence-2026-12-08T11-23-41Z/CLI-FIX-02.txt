@@ -1,0 +1,59 @@
+$ npm run -s fixture -- event --capacity 3 --price-cents 2000 --status published
+exit=0
+dur=1s
+--stdout
+{"id":"evt_4zdkuqli5kvm","organizerEmail":"org.a@catraca.test","name":"Fixture jzwftqiv","venue":"Local de teste","startsAt":"2026-12-15T08:00:00-03:00","capacity":3,"priceCents":2000,"status":"published"}
+--stderr
+PUB=evt_4zdkuqli5kvm
+$ npm run -s fixture -- cancel-event evt_4zdkuqli5kvm
+exit=0
+dur=0s
+--stdout
+{"id":"evt_4zdkuqli5kvm","status":"cancelled","changed":true}
+--stderr
+$ psql_q
+cancelled|0|t
+$ npm run -s fixture -- cancel-event evt_4zdkuqli5kvm
+exit=0
+dur=1s
+--stdout
+{"id":"evt_4zdkuqli5kvm","status":"cancelled","changed":false}
+--stderr
+$ psql_q
+cancelled|0|t
+
+$ npm run -s fixture -- event --organizer org.b@catraca.test --capacity 1 --price-cents 100 --status draft
+exit=0
+dur=1s
+--stdout
+{"id":"evt_ti2xuctjmfh5","organizerEmail":"org.b@catraca.test","name":"Fixture ll6xs6rm","venue":"Local de teste","startsAt":"2026-12-15T08:00:00-03:00","capacity":1,"priceCents":100,"status":"draft"}
+--stderr
+DRAFT=evt_ti2xuctjmfh5
+$ psql_q
+draft|t
+$ npm run -s fixture -- cancel-event evt_ti2xuctjmfh5
+exit=0
+dur=1s
+--stdout
+{"id":"evt_ti2xuctjmfh5","status":"draft","changed":false}
+--stderr
+$ psql_q
+draft|t
+
+$ npm run -s fixture -- event --capacity 2 --price-cents 100 --status cancelled
+exit=0
+dur=0s
+--stdout
+{"id":"evt_xyxtjd476lri","organizerEmail":"org.a@catraca.test","name":"Fixture go2gbsm3","venue":"Local de teste","startsAt":"2026-12-15T08:00:00-03:00","capacity":2,"priceCents":100,"status":"cancelled"}
+--stderr
+CAN=evt_xyxtjd476lri
+$ psql_q
+cancelled|0|t
+
+$ npm run -s fixture -- cancel-event evt_aaaaaaaaaaaa
+exit=1
+dur=1s
+--stdout
+{"error":"event_not_found"}
+--stderr
+fixture: evento não encontrado: evt_aaaaaaaaaaaa

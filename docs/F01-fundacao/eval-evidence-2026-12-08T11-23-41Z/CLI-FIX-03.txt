@@ -1,0 +1,60 @@
+N0=5
+$ npm run -s fixture -- event --capacity 0 --price-cents 100 --status published
+exit=2
+dur=1s
+--stdout
+--stderr
+fixture: --capacity deve ser inteiro >= 1
+uso:
+  fixture event [--organizer <email>] --capacity <N> --price-cents <N> --status draft|published|cancelled
+                [--name <texto>] [--venue <texto>] [--starts-at <ISO com offset, ex. 2026-12-15T21:00:00-03:00>]
+  fixture cancel-event <eventId>
+
+$ npm run -s fixture -- event --capacity 2 --price-cents 0 --status published
+exit=2
+dur=1s
+--stdout
+--stderr
+fixture: --price-cents deve ser inteiro > 0
+uso:
+  fixture event [--organizer <email>] --capacity <N> --price-cents <N> --status draft|published|cancelled
+                [--name <texto>] [--venue <texto>] [--starts-at <ISO com offset, ex. 2026-12-15T21:00:00-03:00>]
+  fixture cancel-event <eventId>
+
+$ npm run -s fixture -- event --capacity 2 --price-cents 100 --status foo
+exit=2
+dur=0s
+--stdout
+--stderr
+fixture: --status deve ser um de: draft, published, cancelled
+uso:
+  fixture event [--organizer <email>] --capacity <N> --price-cents <N> --status draft|published|cancelled
+                [--name <texto>] [--venue <texto>] [--starts-at <ISO com offset, ex. 2026-12-15T21:00:00-03:00>]
+  fixture cancel-event <eventId>
+
+$ npm run -s fixture -- event --organizer participante@catraca.test --capacity 2 --price-cents 100 --status published
+exit=1
+dur=1s
+--stdout
+--stderr
+fixture: participante@catraca.test não é organizador
+
+$ npm run -s fixture -- event --organizer ninguem@catraca.test --capacity 2 --price-cents 100 --status published
+exit=1
+dur=0s
+--stdout
+--stderr
+fixture: organizador não encontrado: ninguem@catraca.test
+
+$ npm run -s fixture -- event --capacity 2 --price-cents 100 --status published --starts-at 2020-01-01T10:00:00-03:00
+exit=2
+dur=1s
+--stdout
+--stderr
+fixture: --starts-at precisa estar no futuro
+uso:
+  fixture event [--organizer <email>] --capacity <N> --price-cents <N> --status draft|published|cancelled
+                [--name <texto>] [--venue <texto>] [--starts-at <ISO com offset, ex. 2026-12-15T21:00:00-03:00>]
+  fixture cancel-event <eventId>
+
+N1=5

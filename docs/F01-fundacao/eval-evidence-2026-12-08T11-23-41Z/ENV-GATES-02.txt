@@ -1,0 +1,56 @@
+$ git diff --quiet HEAD && echo sem-alteracoes
+sem-alteracoes
+$ npm run gates -- --only unit
+exit=0
+dur=4s
+grep gate unit ok:
+1
+linhas Tests N passed:
+      Tests  53 passed (53)
+1
+outros gates (esperado nada):
+grep_exit=1
+
+$ npm run gates -- --only artifacts
+exit=0
+dur=0s
+28:<== gate artifacts: ok
+$ docker ps -a --filter label=com.docker.compose.project=catraca-gates -q
+(fim)
+
+$ npm run gates -- --only foo
+exit=2
+dur=0s
+
+> catraca@0.0.0 gates
+> node scripts/gates.mjs --only foo
+
+gates: gate desconhecido: foo
+gates válidos: artifacts, lint, typecheck, unit, integration, concurrency
+uso: npm run gates [-- --only <gate>[,<gate>…]]
+
+## falha propagada — clone $W/falha (original e clones derrubados)
+(containers ativos: fim)
+clone_exit=0
+copiado .env
+copiado docker-compose.override.yml
+copiado compose.gates.override.yaml
+COMPOSE_PROJECT_NAME=catraca-clone
+CATRACA_PORT=0
+import { test, expect } from 'vitest'; test('falha proposital', () => { expect(1).toBe(2); });
+PROJECT do clone=catraca-clone
+$ npm run gates -- --only unit (clone)
+exit=1
+dur=4s
+82:   × falha proposital 7ms
+87:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+89: FAIL  |unit| tests/unit/falha-proposital.test.ts > falha proposital
+99:      1| import { test, expect } from 'vitest'; test('falha proposital', () => …
+107:      Tests  1 failed | 53 passed (54)
+118:gates: falhou em unit
+$ docker ps -a --filter label=com.docker.compose.project=catraca-clone-gates -q
+(fim)
+$ npm run down (clone)
+exit=0
+dur=0s
+down ok: nenhum container de catraca-clone nem catraca-clone-gates; porta não conferida (nenhuma porta fixa nem app de pé)

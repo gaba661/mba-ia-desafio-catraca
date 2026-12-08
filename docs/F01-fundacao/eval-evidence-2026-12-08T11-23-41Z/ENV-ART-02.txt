@@ -1,0 +1,61 @@
+clone_exit=0
+edit_exit=0
+ docs/F01-fundacao/contract.md | 1 -
+ 1 file changed, 1 deletion(-)
+$ node scripts/check-artifacts.mjs; echo "exit=$?"
+ok docs/state.json legível
+ok PRD existe (docs/prd.md)
+ok PRD lista todas as features do state.json (tabela e seção)
+ok PRD cita as regras R01 a R13
+ok PRD tem ao menos um CX por aresta do grafo
+ok coluna Contrato de cada CX aponta feature existente
+ok F01: status válido
+ok F01: pasta docs/F01-fundacao
+ok F01: spec, plano e contrato
+ok F01: IDs de item únicos no contrato
+ok F01: contrato tem "Mapa de cobertura"
+FALHA F01: mapa de cobertura com todos os critérios do PRD: sem linha no mapa: AC-F01-07
+ok F01: IDs citados no mapa existem no contrato
+FALHA F01: todo item aparece no mapa: fora do mapa: ENV-DOC-01
+ok F01: regras dos critérios cobertas por itens
+ok F02: status válido
+ok F03: status válido
+ok F04: status válido
+ok F05: status válido
+ok F06: status válido
+ok commits sem atribuição (Co-Authored-By, Claude-Session, Generated with)
+check-artifacts: 19 ok, 2 falha(s)
+exit=1
+dur=0s
+
+$ git checkout -- docs/F01-fundacao/contract.md
+exit=0
+$ git -c core.hooksPath=/dev/null commit --allow-empty -m "teste" -m "Co-Authored-By: X <x@x.test>"
+[feat/F01-fundacao 5f4cd01] teste
+exit=0
+5f4cd018cc29147f5574ddb723968b55682361f9 teste
+$ node scripts/check-artifacts.mjs; echo "exit=$?"
+ok docs/state.json legível
+ok PRD existe (docs/prd.md)
+ok PRD lista todas as features do state.json (tabela e seção)
+ok PRD cita as regras R01 a R13
+ok PRD tem ao menos um CX por aresta do grafo
+ok coluna Contrato de cada CX aponta feature existente
+ok F01: status válido
+ok F01: pasta docs/F01-fundacao
+ok F01: spec, plano e contrato
+ok F01: IDs de item únicos no contrato
+ok F01: contrato tem "Mapa de cobertura"
+ok F01: mapa de cobertura com todos os critérios do PRD
+ok F01: IDs citados no mapa existem no contrato
+ok F01: todo item aparece no mapa
+ok F01: regras dos critérios cobertas por itens
+ok F02: status válido
+ok F03: status válido
+ok F04: status válido
+ok F05: status válido
+ok F06: status válido
+FALHA commits sem atribuição (Co-Authored-By, Claude-Session, Generated with): commits com atribuição: 5f4cd018cc29 (Co-Authored-By)
+check-artifacts: 20 ok, 1 falha(s)
+exit=1
+dur=0s

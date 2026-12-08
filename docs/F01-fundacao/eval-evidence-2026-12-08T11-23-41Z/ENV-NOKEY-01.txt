@@ -1,0 +1,46 @@
+## dado
+containers ativos (original/clone):
+(fim)
+clone_exit=0
+copiado .env
+copiado docker-compose.override.yml
+copiado compose.gates.override.yaml
+env-nokey.sh:
+export COMPOSE_PROJECT_NAME=catraca-clone CATRACA_PORT=0
+rm .env exit=0
+
+## quando: npm run up (em segundo plano) — saída em ENV-NOKEY-01-up.txt
+T0_NOKEY=1796729181
+exit=0
+dur=5s
+WEB=http://localhost:32772
+API=http://localhost:32772
+PROJECT=catraca-clone
+KEY=pk_catraca_demo_7f3a9c2e51d84b06
+$ test ! -e "$W/nokey/.env" && echo sem-env
+sem-env
+$ curl -si --max-time 10 http://localhost:32772/health
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: application/json; charset=utf-8
+content-length: 15
+Date: Tue, 08 Dec 2026 11:26:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+{"status":"ok"}
+$ grep -c 'is not set' ENV-NOKEY-01-up.txt
+0
+$ docker compose config > cfg.yml 2> cfg.err
+exit=0
+--- cfg.err:
+--- fim cfg.err
+$ grep -c 'is not set' cfg.err
+0
+$ variáveis do serviço app
+chaves: DATABASE_URL,GATEWAY_DELAY_SCALE
+nenhuma
+$ npm run down (clone)
+exit=0
+dur=1s
+down ok: nenhum container de catraca-clone nem catraca-clone-gates; porta 32772 sem resposta

@@ -1,0 +1,41 @@
+WEB=http://localhost:27000 PROJECT=catraca
+$ curl health antes
+{"status":"ok"}
+$ npm run down
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-app-1 Stopping 
+ Container catraca-app-1 Stopped 
+ Container catraca-app-1 Removing 
+ Container catraca-app-1 Removed 
+ Container catraca-db-1 Stopping 
+ Container catraca-db-1 Stopped 
+ Container catraca-db-1 Removing 
+ Container catraca-db-1 Removed 
+ Volume catraca_pgdata Removing 
+ Network catraca_default Removing 
+ Volume catraca_pgdata Removed 
+ Network catraca_default Removed 
+down ok: nenhum container de catraca nem catraca-gates; porta 27000 sem resposta
+exit=0
+dur=1s
+$ docker ps -a --filter label=com.docker.compose.project=catraca -q
+(fim)
+$ docker ps -a --filter label=com.docker.compose.project=catraca-gates -q
+(fim)
+$ docker volume ls --filter label=com.docker.compose.project=catraca -q
+(fim)
+$ docker network ls --filter label=com.docker.compose.project=catraca -q
+(fim)
+$ curl -s -o /dev/null --max-time 3 http://localhost:27000/health; echo curl=$?
+curl=7
+$ npm run down (2º)
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+down ok: nenhum container de catraca nem catraca-gates; porta 27000 sem resposta
+exit=0
+dur=1s

@@ -1,0 +1,63 @@
+## dado
+$ npm run up
+exit=0
+dur=1s
+WEB=http://localhost:27000
+API=http://localhost:27000
+PROJECT=catraca
+KEY=pk_catraca_demo_7f3a9c2e51d84b06
+$ npm run -s fixture -- event --capacity 1 --price-cents 100 --status draft
+exit=0
+dur=1s
+{"id":"evt_jpkg5fcus37v","organizerEmail":"org.a@catraca.test","name":"Fixture hrbrk5q5","venue":"Local de teste","startsAt":"2026-12-15T08:00:00-03:00","capacity":1,"priceCents":100,"status":"draft"}
+EVT=evt_jpkg5fcus37v
+$ psql_q count evento (antes do down)
+1
+$ psql_q update org.b name='Alterado'
+UPDATE 1
+$ npm run down
+exit=0
+dur=1s
+down ok: nenhum container de catraca nem catraca-gates; porta 27000 sem resposta
+## quando
+$ npm run up
+exit=0
+dur=5s
+WEB=http://localhost:27000
+API=http://localhost:27000
+PROJECT=catraca
+KEY=pk_catraca_demo_7f3a9c2e51d84b06
+$ curl -si --max-time 10 http://localhost:27000/health
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: application/json; charset=utf-8
+content-length: 15
+Date: Tue, 08 Dec 2026 11:25:41 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+{"status":"ok"}
+curl=0
+$ psql_q count evento evt_jpkg5fcus37v
+0
+$ psql_q name org.b
+Organizador B
+$ psql_q count users
+3
+## subida repetida
+$ docker compose ps --format '{{.Service}}' | sort
+app
+db
+$ docker ps --filter label=com.docker.compose.project=catraca -q | wc -l
+2
+$ npm run up (2ª, ambiente de pé)
+exit=0
+dur=2s
+/home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/mba-ia-desafio-catraca/docs/F01-fundacao/eval-evidence-2026-12-08T11-23-41Z/ENV-UP-02-up1.txt:WEB=http://localhost:27000
+/home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/mba-ia-desafio-catraca/docs/F01-fundacao/eval-evidence-2026-12-08T11-23-41Z/ENV-UP-02-up2.txt:WEB=http://localhost:27000
+$ ps (depois)
+app
+db
+$ wc (depois)
+2
+iguais
