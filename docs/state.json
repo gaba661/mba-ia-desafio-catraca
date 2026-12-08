@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "prd": "docs/prd.md",
-  "updated_at": "2026-12-08T16:12:46Z",
+  "updated_at": "2026-12-08T16:49:38Z",
   "features": {
     "F01": {
       "name": "Fundação e harness",
@@ -91,7 +91,7 @@
         "F03",
         "F04"
       ],
-      "status": "pending",
+      "status": "specified",
       "folder": "docs/F06-checkin",
       "branch": "feat/F06-checkin",
       "pr": null,
@@ -99,7 +99,7 @@
       "latest_report": null,
       "evaluated_commit": null,
       "verdict": null,
-      "updated_at": "2026-12-08T10:40:43Z"
+      "updated_at": "2026-12-08T16:49:38Z"
     }
   }
 }
