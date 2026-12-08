@@ -1,0 +1,19 @@
+EVT=evt_7fdnxd7t726x
+202 {"ticketId":"tkt_wgdw4iweeea7","code":"8XJ7XJBG","status":"pending"}
+T=tkt_wgdw4iweeea7 C=8XJ7XJBG
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+content-length: 115
+Date: Tue, 08 Dec 2026 12:06:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=72
+
+{"ticketId":"tkt_wgdw4iweeea7","code":"8XJ7XJBG","eventId":"evt_7fdnxd7t726x","status":"pending","checkedIn":false}
+tkt_wgdw4iweeea7 status=confirmed t=4s
+tkt: {"ticketId":"tkt_wgdw4iweeea7","code":"8XJ7XJBG","eventId":"evt_7fdnxd7t726x","status":"confirmed","checkedIn":false}
+UPDATE 1
+tkt após check-in: {"ticketId":"tkt_wgdw4iweeea7","code":"8XJ7XJBG","eventId":"evt_7fdnxd7t726x","status":"confirmed","checkedIn":true}
+CANC=evt_zt6d5ujpedav
+INSERT 0 1
+tkt web: {"ticketId":"tkt_webwebwebweb","code":"WEBWEB22","eventId":"evt_zt6d5ujpedav","status":"refunded","checkedIn":false}
+0|0

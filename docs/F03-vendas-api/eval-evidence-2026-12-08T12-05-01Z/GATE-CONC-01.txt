@@ -1,0 +1,15 @@
+sem-alteracoes
+dur=10s
+== exit
+exit=0
+<== gate concurrency: ok
+== awk
+      Tests  27 passed (27)
+== failed
+(nada)
+== burst
+ ✓ |concurrency| tests/concurrency/burst.test.ts (20 tests) 738ms
+== mixed
+ ✓ |concurrency| tests/concurrency/mixed.test.ts (1 test) 478ms
+== docker ps
+(fim docker ps)

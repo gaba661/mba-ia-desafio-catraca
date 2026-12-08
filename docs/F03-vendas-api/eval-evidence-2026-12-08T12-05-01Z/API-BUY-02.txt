@@ -1,0 +1,9 @@
+EVT=evt_d6ursc44dqqm
+seats inicial: 3
+202 {"ticketId":"tkt_yqfddhtsnkt4","code":"E9YS9JGX","status":"pending"}
+seats: 2
+202 {"ticketId":"tkt_6hkc4g5q4ft4","code":"5XP4ME3T","status":"pending"}
+seats: 1
+tkt_status T1=pending T2=pending
+2|2
+dur=1s

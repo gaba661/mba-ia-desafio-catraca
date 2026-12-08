@@ -1,0 +1,47 @@
+down original exit=0 dur=1s
+clone exit=0 commit=5e39c8c
+copiado .env
+copiado docker-compose.override.yml
+copiado compose.gates.override.yaml
+projeto original=catraca-f03
+export COMPOSE_PROJECT_NAME=catraca-f03-clone CATRACA_PORT=0
+== passo 1
+exit=0
+dur=16s (inclui passos até aqui; up terminou em 10s)
+sem-env
+KEY=pk_catraca_demo_7f3a9c2e51d84b06
+README ocorrências: 1
+API=http://localhost:32774
+== passo 2
+EVT=evt_khxgexbmdh4a dur=1s
+== passo 3
+seats: 2
+202 {"ticketId":"tkt_rpx7mrilp3e6","code":"95REXTMK","status":"pending"}
+seats: 1
+== passo 4
+tkt_rpx7mrilp3e6 status=confirmed t=3s
+tkt: {"ticketId":"tkt_rpx7mrilp3e6","code":"95REXTMK","eventId":"evt_khxgexbmdh4a","status":"confirmed","checkedIn":false}
+(T=tkt_rpx7mrilp3e6 C=95REXTMK)
+== passo 5
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+== passo 6
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-f03-clone-app-1 Stopping 
+ Container catraca-f03-clone-app-1 Stopped 
+ Container catraca-f03-clone-app-1 Removing 
+ Container catraca-f03-clone-app-1 Removed 
+ Container catraca-f03-clone-db-1 Stopping 
+ Container catraca-f03-clone-db-1 Stopped 
+ Container catraca-f03-clone-db-1 Removing 
+ Container catraca-f03-clone-db-1 Removed 
+ Volume catraca-f03-clone_pgdata Removing 
+ Network catraca-f03-clone_default Removing 
+ Volume catraca-f03-clone_pgdata Removed 
+ Network catraca-f03-clone_default Removed 
+down ok: nenhum container de catraca-f03-clone nem catraca-f03-clone-gates; porta 32774 sem resposta
+down exit=0 dur=1s

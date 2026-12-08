@@ -1,0 +1,26 @@
+EVT=evt_hptkrqxd67y4 dur=0s
+$ buy EVT a@example.com 4000000000000001
+202 {"ticketId":"tkt_73binh5qeaoc","code":"AYPVQENZ","status":"pending"}
+TKT=tkt_73binh5qeaoc
+== laço (9 linhas)
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+{"error":"unauthorized"} 401
+== sem chave, corpo inválido
+{"error":"unauthorized"} 401
+== sem chave, caminho inexistente
+{"error":"unauthorized"} 401
+== KEY+x
+{"error":"unauthorized"} 401
+== banco
+1|1
+== controle positivo
+events 200
+{"ticketId":"tkt_73binh5qeaoc","code":"AYPVQENZ","eventId":"evt_hptkrqxd67y4","status":"pending","checkedIn":false} 200
+{"error":"not_found"} 404

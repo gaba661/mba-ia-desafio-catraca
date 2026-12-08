@@ -1,0 +1,12 @@
+nota: a linha 'el desde T5' de WRK-CANC-01.txt imprimiu valor sem sentido porque T_T5 não estava carregado naquele shell; o 'el=4s' anterior (desde T5) é o valor válido
+T_REF=T_T5=1796731694; el agora=9s
+== el=45s (12:08:59)
+T5=cancelled T7=cancelled T6=refunded
+(T5=tkt_mziwmlwt2eeo T6=tkt_xei7ai4x2u5p T7=tkt_yjljftuijii7)
+tkt_mziwmlwt2eeo|delivered|f
+tkt_xei7ai4x2u5p|delivered|t
+tkt_yjljftuijii7|delivered|f
+0
+seats: ausente
+404 {"error":"event_not_available"}
+{"id":"evt_6cr5ar4lttsm","status":"cancelled","changed":false}

@@ -1,0 +1,15 @@
+E3=evt_6cr5ar4lttsm
+202 {"ticketId":"tkt_mziwmlwt2eeo","code":"84YN6AFP","status":"pending"}
+202 {"ticketId":"tkt_xei7ai4x2u5p","code":"MX7XSJZU","status":"pending"}
+202 {"ticketId":"tkt_yjljftuijii7","code":"9E99X56P","status":"pending"}
+tkt_xei7ai4x2u5p status=confirmed t=4s
+el=4s
+== cancel-event (12:08:18, el desde T5=1796731698s)
+{"id":"evt_6cr5ar4lttsm","status":"cancelled","changed":true}
+tkt_xei7ai4x2u5p status=refunded t=0s
+tkt_mziwmlwt2eeo status=cancelled t=0s
+tkt_yjljftuijii7 status=cancelled t=0s
+seats: ausente
+404 {"error":"event_not_available"}
+cancelled|0
+el=1s

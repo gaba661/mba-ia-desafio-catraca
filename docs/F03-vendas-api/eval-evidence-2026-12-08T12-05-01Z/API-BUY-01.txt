@@ -1,0 +1,9 @@
+EVT=evt_34g5r4z6uaby
+202 time=0.004287
+corpo: {"ticketId":"tkt_rlo7mn2qekid","code":"HQ4E7AK2","status":"pending"}
+ticketId,code,status pending true true
+T=tkt_rlo7mn2qekid C=HQ4E7AK2
+pending|partner|t|ana@example.com|10000|HQ4E7AK2
+scheduled|approved|t
+== cartão gravado?
+0
