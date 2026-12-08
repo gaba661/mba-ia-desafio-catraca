@@ -1,0 +1,16 @@
+{
+  "name": "catraca",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catraca: venda de ingressos para eventos pequenos, construída em modo agente",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "state": "node scripts/state.mjs",
+    "evaluate": "node scripts/evaluate.mjs",
+    "cycle": "node scripts/cycle.mjs",
+    "worktree": "node scripts/worktree.mjs"
+  }
+}
