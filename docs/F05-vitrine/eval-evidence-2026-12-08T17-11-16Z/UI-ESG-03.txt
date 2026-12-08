@@ -1,0 +1,23 @@
+início UI-ESG-03
+G4=evt_du6djcu4h4fh
+exit=0 dur=0s
+      2 303
+     10 409
+exit=0 fim=1796749990
+409  1
+409  1
+303 /meus-ingressos 0
+409  1
+409  1
+303 /meus-ingressos 0
+409  1
+409  1
+409  1
+409  1
+409  1
+409  1
+aceitas: 2
+esgotado=10 outros=0
+tc: 2|2 tweb n: 2
+overbook: 0
+sem-limite UI-ESG-03

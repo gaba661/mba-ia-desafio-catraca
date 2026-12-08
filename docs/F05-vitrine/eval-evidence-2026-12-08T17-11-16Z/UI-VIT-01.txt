@@ -1,0 +1,37 @@
+início UI-VIT-01
+VP=evt_4oh7xebwuyfv VB=evt_u4z5fi2lyndn VD=evt_w5v56tuv4fja VC=evt_ibbsv7o7uvf5 S=1796749889
+vreq: 200
+CT: text/html; charset=utf-8 | CC: no-store
+trecho VP: VIT-P 1796749889 Data 07/01/2027 21:00 Local Sala VP 1796749889 Preço R$ 123,45 Vagas disponíveis 3
+casa VP [VIT-P 1796749889] = 1
+casa VP [Sala VP 1796749889] = 1
+casa VP [07/01/2027,? (às )?21:00] = 1
+casa VP [R\$ ?123,45([^0-9]|$)] = 1
+casa VP [(Vagas( disponíveis)?:? ?3|(^| )3 vagas?( disponíve(l|is))?)([^0-9]|$)] = 1
+esgotado VP: 0
+trecho VB: VIT-B 1796749889 Data 12/01/2027 21:00 Local Sala VB 1796749889 Preço R$ 50,00 Vagas disponíveis 2
+casa VB [VIT-B 1796749889] = 1
+casa VB [Sala VB 1796749889] = 1
+casa VB [12/01/2027,? (às )?21:00] = 1
+casa VB [R\$ ?50,00([^0-9]|$)] = 1
+casa VB [(Vagas( disponíveis)?:? ?2|(^| )2 vagas?( disponíve(l|is))?)([^0-9]|$)] = 1
+semdados v:
+VIT-D 1796749889 => 0
+Sala VD 1796749889 => 0
+evt_w5v56tuv4fja => 0
+VIT-C 1796749889 => 0
+Sala VC 1796749889 => 0
+evt_ibbsv7o7uvf5 => 0
+req par: 200
+req orga: 200
+UI-VIT-01-p casa VP = 1
+VIT-D 1796749889 => 0
+VIT-C 1796749889 => 0
+UI-VIT-01-o casa VP = 1
+VIT-D 1796749889 => 0
+VIT-C 1796749889 => 0
+buy: 202 {"ticketId":"tkt_njk4wrn6mqq4","code":"SSPJ82AZ","status":"pending"}
+vreq v2: 200
+casa v2 rvagas 2 = 1
+seats VP: 2
+sem-limite UI-VIT-01

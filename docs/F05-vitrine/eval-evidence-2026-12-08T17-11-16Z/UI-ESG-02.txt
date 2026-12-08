@@ -1,0 +1,12 @@
+início UI-ESG-02
+G3=evt_g4gdizrehzrn
+pagina 0: 200 action: 1 name: 1
+buy: 202 {"ticketId":"tkt_o3ti7bmexpvp","code":"ACSZBT4M","status":"pending"}
+tc: 1|1
+--- quando
+fcomprar a: 409 locpath= esgotados: 1
+tc: 1|1 tweb: []
+comprar b: 409 locpath= esgotados: 1
+tc: 1|1
+pagina c: 200 esgotados: 1 action: 0 name: 0
+sem-limite UI-ESG-02

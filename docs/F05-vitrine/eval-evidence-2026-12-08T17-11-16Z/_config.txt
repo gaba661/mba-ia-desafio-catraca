@@ -1,0 +1,3 @@
+/catraca-f05-app-1 DATABASE_URL=postgres://catraca:catraca@db:5432/catraca
+GATEWAY_DELAY_SCALE=1
+/catraca-f05-db-1 POSTGRES_DB=catraca

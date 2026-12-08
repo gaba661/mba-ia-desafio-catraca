@@ -1,0 +1,35 @@
+início E2E-MEUS-01
+K7=evt_rdbkt6l2o5fv PA=cx7a-1796749889@example.com PB=cx7b-1796749889@example.com
+1. cad pa: 302 cad pb: 302
+cx7a-1796749889@example.com|participant
+cx7b-1796749889@example.com|participant
+2. pag a0: 200
+a1: 303 locpath=/meus-ingressos ms=56
+a2: 303 locpath=/meus-ingressos ms=59
+3. pag b0: 200
+b1: 303 locpath=/meus-ingressos ms=54
+4. buy: 202 {"ticketId":"tkt_5r7l4kgdspn2","code":"7MUW35YN","status":"pending"}
+5. tweb PA:
+tkt_brgi5nndffy2|QCK9ABEZ|pending|2000|web
+tkt_6qtsg5rqe7d4|WWZBCSKF|pending|2000|web
+tweb PB:
+tkt_tkwddkts73kl|FBKTXPKW|pending|2000|web
+CKA=7MUW35YN CA1=QCK9ABEZ CA2=WWZBCSKF CB1=FBKTXPKW
+6.
+QCK9ABEZ rótulo=confirmado t=3s
+WWZBCSKF rótulo=recusado t=3s
+FBKTXPKW rótulo=confirmado t=3s
+ana:
+FBKTXPKW => 0
+7MUW35YN => 0
+Bia CX7 1796749889 => 0
+ana codigos: QCK9ABEZ WWZBCSKF  esperado: QCK9ABEZ WWZBCSKF 
+bia:
+QCK9ABEZ => 0
+WWZBCSKF => 0
+7MUW35YN => 0
+Ana CX7 1796749889 => 0
+bia codigos: FBKTXPKW
+linha bia: CX7 1796749889 15/12/2026 14:00 confirmado FBKTXPKW R$ 20,00 -> 1
+tc: 4|3
+sem-limite E2E-MEUS-01

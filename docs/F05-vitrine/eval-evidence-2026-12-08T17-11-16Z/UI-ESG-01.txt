@@ -1,0 +1,15 @@
+início UI-ESG-01
+G1=evt_x6c2veh7jrdg G2=evt_gq65e7xnl7bw
+buy: 202 {"ticketId":"tkt_yhfvpgpe3foc","code":"P3TT7WW7","status":"pending"}
+tkt_yhfvpgpe3foc status=confirmed t=3s
+seats G1: 0
+--- quando
+vreq p: 200 esgotados: 1 action: 0 name: 0 nome: 2
+par pp: 200 esgotados: 1 action: 0 name: 0
+vreq l: 200
+trecho G1: ESG1 1796749889 Data 15/12/2026 14:00 Local Sala G1 1796749889 Preço R$ 30,00 Vagas disponíveis 0 Ingressos esgotados
+casa nome: 1 esgotados: 1
+trecho G2: ESG2 1796749889 Data 15/12/2026 14:00 Local Local de teste Preço R$ 30,00 Vagas disponíveis 3
+esgotados G2: 0 rvagas3: 1
+vreq p2: 200 action: 1 name: 1 esgotados: 0
+sem-limite UI-ESG-01

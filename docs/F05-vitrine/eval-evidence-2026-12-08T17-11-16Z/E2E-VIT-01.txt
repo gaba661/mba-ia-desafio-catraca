@@ -1,0 +1,74 @@
+início E2E-VIT-01
+1. criar: 303 loc=/organizador/eventos/evt_m4fpmxttisaa
+seguir c: 200
+X9=evt_m4fpmxttisaa db: draft|10000
+2. l1: 200 p1: 404 x: 404
+k1: 404 locpath=
+CX9 1796749889 => 0
+Teatro CX9 1796749889 => 0
+evt_m4fpmxttisaa => 0
+mesma p1: iguais status=404
+CX9 1796749889 => 0
+Teatro CX9 1796749889 => 0
+cardNumber p1: 0
+tc: 0|0
+3. gest: 200
+pub: 303 loc=/organizador/eventos/evt_m4fpmxttisaa
+seguir pub: 200 db: published
+l2: 200 p2: 200
+trecho l2: CX9 1796749889 Data 07/01/2027 21:00 Local Teatro CX9 1796749889 Preço R$ 100,00 Vagas disponíveis 5
+casa [CX9 1796749889] = 1
+casa [Teatro CX9 1796749889] = 1
+casa [07/01/2027,? (às )?21:00] = 1
+casa [R\$ ?100,00([^0-9]|$)] = 1
+casa [(Vagas( disponíveis)?:? ?5|(^| )5 vagas?( disponíve(l|is))?)([^0-9]|$)] = 1
+p2 action: 1 name: 1
+4. b0: 200
+b1: 303 locpath=/meus-ingressos ms=54
+4JX6FNAF rótulo=confirmado t=2s
+5. g2: 200
+ed: 303 loc=/organizador/eventos/evt_m4fpmxttisaa
+corpo: name=CX9+1796749889&startsAt=2027-01-07T21%3A00&venue=Teatro+CX9+1796749889&capacity=5&price=150%2C00
+seguir ed: 200
+price db: 15000
+l3: 200 p3: 200
+trecho l3: CX9 1796749889 Data 07/01/2027 21:00 Local Teatro CX9 1796749889 Preço R$ 150,00 Vagas disponíveis 4
+casa 150: 1 casa 100: 0
+p3 150: 1 p3 100: 0
+6. b2: 200
+b3: 303 locpath=/meus-ingressos ms=53
+DU5KTBQZ rótulo=confirmado t=3s
+precos: 10000 15000 
+7.
+b4: 303 locpath=/meus-ingressos ms=37
+C93=EPC9EAUH TC93=tkt_d57id45dgtae
+painel ok t=0s
+painel d1: Confirmados=2|Pendentes=1|Check-ins=0|Vagas disponíveis=2|Receita=R$ 250,00|Estornados=0
+8. el=0
+g3: 200
+canc: 303 loc=/organizador/eventos/evt_m4fpmxttisaa
+seguir canc: 200 db: cancelled
+4JX6FNAF rótulo=estornado t=0s
+DU5KTBQZ rótulo=estornado t=0s
+EPC9EAUH rótulo=cancelado t=0s
+9. l4: 200 p4: 404 x2: 404
+k2: 404 locpath=
+d2: 200
+CX9 1796749889 => 0
+evt_m4fpmxttisaa => 0
+mesma p4: iguais status=404
+CX9 1796749889 => 0
+Teatro CX9 1796749889 => 0
+cardNumber p4: 0
+tc: 3|0
+painel d2: Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 0,00|Estornados=2
+10.
+el=45
+m9: 200
+rotulo C93: cancelado C91: estornado C92: estornado
+TC93 api: cancelled
+tweb: 
+tkt_qv3eru456xxe|4JX6FNAF|refunded|10000|web
+tkt_t2mmbvnay6nh|DU5KTBQZ|refunded|15000|web
+tkt_d57id45dgtae|EPC9EAUH|cancelled|15000|web
+sem-limite E2E-VIT-01

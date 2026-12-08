@@ -1,0 +1,41 @@
+início E2E-ESTOQUE-01
+Q8=evt_wbsqosb6n6u5
+pagina 0: 200 action: 1 name: 1
+1. fcomprar w: 303 locpath=/meus-ingressos ms=59
+2. buy: 202 {"ticketId":"tkt_d5d5byqikfkz","code":"YYM3QFTF","status":"pending"}
+3. TA=tkt_d5d5byqikfkz CW=GSJ5Y2VZ TW=tkt_xcrwyaeyapv5
+GSJ5Y2VZ rótulo=confirmado t=2s
+4. tcampos: ticketId=tkt_xcrwyaeyapv5|code=GSJ5Y2VZ|eventId=evt_wbsqosb6n6u5|status=confirmed|checkedIn=false
+   esperado: ticketId=tkt_xcrwyaeyapv5|code=GSJ5Y2VZ|eventId=evt_wbsqosb6n6u5|status=confirmed|checkedIn=false
+5. seats: 0
+buy cx8b: 409 {"error":"sold_out"}
+pp: 200
+lp: 200
+p: 200
+l: 200
+x: 409
+tc: 2|2
+TA status: pending
+el=2
+E2E-ESTOQUE-01-pp esgotados: 1 action: 0 name: 0
+E2E-ESTOQUE-01-p esgotados: 1 action: 0 name: 0
+E2E-ESTOQUE-01-lp trecho: CX8 1796749889 Data 15/12/2026 14:00 Local Sala CX8 1796749889 Preço R$ 100,00 Vagas disponíveis 0 Ingressos esgotados -> 1
+E2E-ESTOQUE-01-l trecho: CX8 1796749889 Data 15/12/2026 14:00 Local Sala CX8 1796749889 Preço R$ 100,00 Vagas disponíveis 0 Ingressos esgotados -> 1
+x locpath= esgotados: 1
+6.
+el=45
+TA status: declined
+seats1: 1
+pp2: 200
+lp2: 200
+p2: 200
+l2: 200
+pag 1: 200
+y: 303 locpath=/meus-ingressos ms=53
+seats2: 0
+tc: 3|2
+E2E-ESTOQUE-01-pp2 esgotados: 0 action: 1 name: 1
+E2E-ESTOQUE-01-p2 esgotados: 0 action: 1 name: 1
+E2E-ESTOQUE-01-lp2 trecho: CX8 1796749889 Data 15/12/2026 14:00 Local Sala CX8 1796749889 Preço R$ 100,00 Vagas disponíveis 1 rvagas1: 1 esgotados: 0
+E2E-ESTOQUE-01-l2 trecho: CX8 1796749889 Data 15/12/2026 14:00 Local Sala CX8 1796749889 Preço R$ 100,00 Vagas disponíveis 1 rvagas1: 1 esgotados: 0
+sem-limite E2E-ESTOQUE-01
