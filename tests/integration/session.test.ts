@@ -102,9 +102,10 @@ describe('sessão', () => {
     const pool = createPool({ DATABASE_URL: 'postgres://x:y@127.0.0.1:1/z' }, 1);
     const app = await buildApp({ db: createDb(pool), env });
     try {
-      const r = await app.inject({ method: 'GET', url: '/' });
+      // /entrar não consulta o banco (a vitrine em / passou a consultar, F05)
+      const r = await app.inject({ method: 'GET', url: '/entrar' });
       expect(r.statusCode).toBe(200);
-      const c = await app.inject({ method: 'GET', url: '/', cookies: { [SESSION_COOKIE]: 'qualquer' } });
+      const c = await app.inject({ method: 'GET', url: '/entrar', cookies: { [SESSION_COOKIE]: 'qualquer' } });
       expect(c.statusCode).toBe(500);
     } finally {
       await app.close();

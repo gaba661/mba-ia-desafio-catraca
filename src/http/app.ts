@@ -19,7 +19,7 @@ export async function buildApp({ db, env, logger = false }: AppDeps): Promise<Fa
   await app.register(formbody);
   registerSession(app, db);
   await app.register(healthRoutes, { db });
-  await app.register(storefrontRoutes);
+  await app.register(storefrontRoutes, { db, env });
   await app.register(authRoutes, { db, env });
   await app.register(organizerRoutes, { db });
   await app.register(partnerApiRoutes, { prefix: '/api/partner', db, env });
