@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus eventos — Catraca</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;color:#1d1d1f;background:#fafafa}
+header{display:flex;gap:1.5rem;align-items:center;padding:.75rem 1.5rem;background:#1d3557;color:#fff}
+header a{color:#fff;text-decoration:none}
+header .brand{font-weight:700;font-size:1.2rem}
+nav{display:flex;gap:1rem;margin-left:auto;align-items:center}
+nav form{margin:0}
+main{max-width:960px;margin:1.5rem auto;padding:0 1.5rem}
+table{border-collapse:collapse}td,th{padding:.35rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.erro{color:#b00020}.ok{color:#1b5e20}
+form.conta{display:flex;flex-direction:column;gap:.75rem;max-width:320px}
+form.conta label{display:flex;flex-direction:column;gap:.25rem}
+form.evento{display:flex;flex-direction:column;gap:.75rem;max-width:420px}
+form.evento label{display:flex;flex-direction:column;gap:.25rem}
+dl.evento{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}
+dl.evento dd{margin:0}
+.painel dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;align-items:baseline}
+.painel dt{font-size:.85rem;color:#555}
+.painel dd{margin:0;font-size:1.4rem;font-weight:600}
+.status{padding:.1rem .5rem;border-radius:.75rem;background:#e0e0e0}
+.status-published{background:#c8e6c9}.status-cancelled{background:#ffcdd2}
+section.acoes{margin:1.5rem 0}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Catraca</a><nav><span class="usuario">Organizador A</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav></header>
+<main>
+<h1>Meus eventos</h1>
+<p><a href="/organizador/eventos/novo">Novo evento</a></p>
+<table><thead><tr><th>Evento</th><th>Data</th><th>Local</th><th>Status</th></tr></thead>
+<tbody><tr><td><a href="/organizador/eventos/evt_vqttkd2i7rxj">EVT1a 1796745835</a></td><td>07/01/2027 21:00</td><td>Bar do Teste 1796745835</td><td>rascunho</td></tr><tr><td><a href="/organizador/eventos/evt_viqldpxzzhbc">EVT1b 1796745835</a></td><td>07/01/2027 21:00</td><td>Bar do Teste 1796745835</td><td>rascunho</td></tr><tr><td><a href="/organizador/eventos/evt_x7ivdxjwco32">EVT1c 1796745835</a></td><td>07/01/2027 21:00</td><td>Bar do Teste 1796745835</td><td>rascunho</td></tr><tr><td><a href="/organizador/eventos/evt_fk5j34j3phsc">EVT1d 1796745835</a></td><td>07/01/2027 21:00</td><td>Bar do Teste 1796745835</td><td>rascunho</td></tr><tr><td><a href="/organizador/eventos/evt_ofbhzongeg5k">EVT1e 1796745835</a></td><td>07/01/2027 21:00</td><td>Bar do Teste 1796745835</td><td>rascunho</td></tr></tbody></table>
+</main>
+</body>
+</html>

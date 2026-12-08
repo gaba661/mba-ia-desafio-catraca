@@ -1,0 +1,65 @@
+criar orga E2E-PAINEL-02-c "PN2 $S" "$D35" "Clube 2 $S" 2 '100,00'
+303
+salva N2 "$(evid "PN2 $S")"; echo "N2=$N2"
+export N2=$_sv
+N2=evt_a2kqkkpn3sqj
+gest orga E2E-PAINEL-02-g "$N2"
+200
+fpost orga E2E-PAINEL-02-p E2E-PAINEL-02-g "/organizador/eventos/$N2/publicar"
+303
+psql_q "select status from events where id = '$N2'"
+published
+marca; buy "$N2" p1@example.com 4000000000000001; salva Q1 "$(jget ticketId < "$TMPD/r.json")"; wait_status "$Q1" confirmed 10
+export T_REF=$_sv
+202 {"ticketId":"tkt_2lrz5bfgikqk","code":"8YANKBUY","status":"pending"}
+export Q1=$_sv
+tkt_2lrz5bfgikqk status=confirmed t=4s
+marca; buy "$N2" p2@example.com 4000000000000002; salva Q2 "$(jget ticketId < "$TMPD/r.json")"; wait_status "$Q2" declined 10
+export T_REF=$_sv
+202 {"ticketId":"tkt_je5mvu2rwtno","code":"7AV6YRXX","status":"pending"}
+export Q2=$_sv
+tkt_je5mvu2rwtno status=declined t=4s
+marca; buy "$N2" p3@example.com 4000000000000001; salva Q3 "$(jget ticketId < "$TMPD/r.json")"; wait_status "$Q3" confirmed 10
+export T_REF=$_sv
+202 {"ticketId":"tkt_nsxqkadozbee","code":"VFJM7DNH","status":"pending"}
+export Q3=$_sv
+tkt_nsxqkadozbee status=confirmed t=3s
+seats "$N2"
+0
+gest orga E2E-PAINEL-02-0 "$N2"
+200
+snap "$N2" > "$TMPD/n2.snap"; cat "$TMPD/n2.snap"
+PN2 1796745835|Clube 2 1796745835|2027-01-12T21:00|2|10000|published|2|2026-12-08 16:07:36.56314+00|-|2026-12-08 16:07:44.031665+00
+fpost orga E2E-PAINEL-02-a E2E-PAINEL-02-0 "/organizador/eventos/$N2/editar" capacity=1
+409
+novas E2E-PAINEL-02-a E2E-PAINEL-02-0
+Lotação não pode ficar menor que as vagas ocupadas
+volta E2E-PAINEL-02-a capacity 1
+volta-ok capacity
+snap "$N2" | cmp -s - "$TMPD/n2.snap" && echo igual
+igual
+fpost orga E2E-PAINEL-02-b E2E-PAINEL-02-0 "/organizador/eventos/$N2/editar" 'price=150,00' capacity=3
+303
+seguir orga E2E-PAINEL-02-b E2E-PAINEL-02-b2
+200
+psql_q "select capacity, price_cents from events where id = '$N2'"
+3|15000
+item "$N2"
+{"id":"evt_a2kqkkpn3sqj","name":"PN2 1796745835","startsAt":"2027-01-12T21:00:00-03:00","priceCents":15000,"availableSeats":1}
+marca; buy "$N2" p4@example.com 4000000000000001; salva Q4 "$(jget ticketId < "$TMPD/r.json")"; wait_status "$Q4" confirmed 10
+export T_REF=$_sv
+202 {"ticketId":"tkt_basjdde3n5ay","code":"X5TEZVTU","status":"pending"}
+export Q4=$_sv
+tkt_basjdde3n5ay status=confirmed t=3s
+gest orga E2E-PAINEL-02-d "$N2"
+200
+painel E2E-PAINEL-02-d
+Confirmados=3|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 350,00|Estornados=0
+psql_q "select id||':'||price_cents from tickets where event_id = '$N2' and status = 'confirmed' order by created_at"
+tkt_2lrz5bfgikqk:10000
+tkt_nsxqkadozbee:10000
+tkt_basjdde3n5ay:15000
+echo "Q1=$Q1 Q3=$Q3 Q4=$Q4"
+Q1=tkt_2lrz5bfgikqk Q3=tkt_nsxqkadozbee Q4=tkt_basjdde3n5ay
+fim_item E2E-PAINEL-02
+sem-limite E2E-PAINEL-02

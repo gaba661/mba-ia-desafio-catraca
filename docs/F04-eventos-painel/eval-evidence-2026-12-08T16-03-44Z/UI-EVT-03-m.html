@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novo evento — Catraca</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;color:#1d1d1f;background:#fafafa}
+header{display:flex;gap:1.5rem;align-items:center;padding:.75rem 1.5rem;background:#1d3557;color:#fff}
+header a{color:#fff;text-decoration:none}
+header .brand{font-weight:700;font-size:1.2rem}
+nav{display:flex;gap:1rem;margin-left:auto;align-items:center}
+nav form{margin:0}
+main{max-width:960px;margin:1.5rem auto;padding:0 1.5rem}
+table{border-collapse:collapse}td,th{padding:.35rem .75rem;border-bottom:1px solid #ddd;text-align:left}
+.erro{color:#b00020}.ok{color:#1b5e20}
+form.conta{display:flex;flex-direction:column;gap:.75rem;max-width:320px}
+form.conta label{display:flex;flex-direction:column;gap:.25rem}
+form.evento{display:flex;flex-direction:column;gap:.75rem;max-width:420px}
+form.evento label{display:flex;flex-direction:column;gap:.25rem}
+dl.evento{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}
+dl.evento dd{margin:0}
+.painel dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;align-items:baseline}
+.painel dt{font-size:.85rem;color:#555}
+.painel dd{margin:0;font-size:1.4rem;font-weight:600}
+.status{padding:.1rem .5rem;border-radius:.75rem;background:#e0e0e0}
+.status-published{background:#c8e6c9}.status-cancelled{background:#ffcdd2}
+section.acoes{margin:1.5rem 0}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Catraca</a><nav><span class="usuario">Organizador A</span><a href="/organizador">Meus eventos</a><form method="post" action="/sair"><button type="submit">Sair</button></form></nav></header>
+<main>
+<h1>Novo evento</h1>
+<p class="erro">Informe o local</p>
+<form class="evento" method="post" action="/organizador/eventos/novo">
+<label>Nome <input type="text" name="name" value="EVT3m 1796745835"></label>
+<label>Data e hora de início <input type="datetime-local" name="startsAt" value="2027-01-07T21:00"></label>
+<label>Local <input type="text" name="venue" value=""></label>
+<label>Lotação <input type="number" name="capacity" min="1" step="1" value="2"></label>
+<label>Preço em reais <input type="text" name="price" inputmode="decimal" value="100,00"></label>
+<button type="submit">Criar rascunho</button>
+</form>
+</main>
+</body>
+</html>

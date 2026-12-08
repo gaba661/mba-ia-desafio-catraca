@@ -1,0 +1,40 @@
+salva C1E "$(fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 2000 --status published --name "CANC1 $S")"; echo "C1E=$C1E"
+export C1E=$_sv
+C1E=evt_cs3qyjgubpca
+gest orga UI-CANC-01-0 "$C1E"
+200
+tem UI-CANC-01-0 "$(attr action /organizador/eventos/$C1E/cancelar)"
+1
+seats "$C1E"
+3
+fpost orga UI-CANC-01-a UI-CANC-01-0 "/organizador/eventos/$C1E/cancelar"
+303
+seguir orga UI-CANC-01-a UI-CANC-01-a2
+200
+psql_q "select status, cancelled_at is not null, occupied from events where id = '$C1E'"
+cancelled|t|0
+seats "$C1E"
+ausente
+buy "$C1E" c1@example.com 4000000000000001
+404 {"error":"event_not_available"}
+gest orga UI-CANC-01-b "$C1E"
+200
+for a in editar publicar cancelar; do echo "$a=$(tem UI-CANC-01-b "$(attr action /organizador/eventos/$C1E/$a)")"; done
+editar=0
+publicar=0
+cancelar=0
+tem UI-CANC-01-b "$(attr name capacity)"
+0
+painel UI-CANC-01-b
+Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 0,00|Estornados=0
+snapr "$C1E" > "$TMPD/c1.snapr"; tsnap "$C1E" > "$TMPD/c1.tsnap"; cat "$TMPD/c1.snapr" "$TMPD/c1.tsnap"
+CANC1 1796745835|Local de teste|2026-12-15T13:00|3|2000|cancelled|0|2026-12-08 16:05:29.836255+00|2026-12-08 16:05:29.927354+00
+-
+req orga UI-CANC-01-c -X POST "$WEB/organizador/eventos/$C1E/cancelar"
+303
+snapr "$C1E" | cmp -s - "$TMPD/c1.snapr" && echo snapr-igual
+snapr-igual
+tsnap "$C1E" | cmp -s - "$TMPD/c1.tsnap" && echo tsnap-igual
+tsnap-igual
+fim_item UI-CANC-01
+sem-limite UI-CANC-01

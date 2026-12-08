@@ -1,0 +1,28 @@
+criar orga UI-PAINEL-01-c "PAI1 $S" "$D30" "Galpão $S" 7 '12,34'
+303
+salva PA "$(evid "PAI1 $S")"; echo "PA=$PA"
+export PA=$_sv
+PA=evt_mr2cixhbycyb
+salva PC "$(fx_event --organizer org.a@catraca.test --capacity 4 --price-cents 1000 --status cancelled --name "PAI1c $S")"; echo "PC=$PC"
+export PC=$_sv
+PC=evt_fqya67ivjcgb
+gest orga UI-PAINEL-01-a "$PA"
+200
+painel UI-PAINEL-01-a
+Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=7|Receita=R$ 0,00|Estornados=0
+fpost orga UI-PAINEL-01-p UI-PAINEL-01-a "/organizador/eventos/$PA/publicar"
+303
+seguir orga UI-PAINEL-01-p UI-PAINEL-01-p2
+200
+psql_q "select status from events where id = '$PA'"
+published
+gest orga UI-PAINEL-01-b "$PA"
+200
+painel UI-PAINEL-01-b
+Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=7|Receita=R$ 0,00|Estornados=0
+gest orga UI-PAINEL-01-c2 "$PC"
+200
+painel UI-PAINEL-01-c2
+Confirmados=0|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 0,00|Estornados=0
+fim_item UI-PAINEL-01
+sem-limite UI-PAINEL-01

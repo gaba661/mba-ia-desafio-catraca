@@ -1,0 +1,55 @@
+criar orga UI-EDIT-01-c "ED1 $S" "$D30" "Teatro $S" 4 '40,00'
+303
+salva E1D "$(evid "ED1 $S")"; echo "E1D=$E1D"
+export E1D=$_sv
+E1D=evt_inhd2rrqllm5
+gest orga UI-EDIT-01-0 "$E1D"
+200
+snap "$E1D" > "$TMPD/ed1.snap"; cat "$TMPD/ed1.snap"
+ED1 1796745835|Teatro 1796745835|2027-01-07T21:00|4|4000|draft|0|-|-|2026-12-08 16:04:57.648118+00
+fpost orga UI-EDIT-01-a UI-EDIT-01-0 "/organizador/eventos/$E1D/editar" "startsAt=$ONTEM"
+422
+novas UI-EDIT-01-a UI-EDIT-01-0 "ED1 $S" "Teatro $S"
+A data de início precisa estar no futuro
+volta UI-EDIT-01-a startsAt "$ONTEM"
+volta-ok startsAt
+snap "$E1D" | cmp -s - "$TMPD/ed1.snap" && echo igual
+igual
+fpost orga UI-EDIT-01-b UI-EDIT-01-0 "/organizador/eventos/$E1D/editar" "startsAt=$HA2"
+422
+novas UI-EDIT-01-b UI-EDIT-01-0 "ED1 $S" "Teatro $S"
+A data de início precisa estar no futuro
+volta UI-EDIT-01-b startsAt "$HA2"
+volta-ok startsAt
+snap "$E1D" | cmp -s - "$TMPD/ed1.snap" && echo igual
+igual
+salva D12 "$(dia 12 19:30)"
+export D12=$_sv
+fpost orga UI-EDIT-01-c UI-EDIT-01-0 "/organizador/eventos/$E1D/editar" "name=ED1 novo $S" "venue=Outro local $S" "startsAt=$D12" capacity=6 price=45.50
+303
+seguir orga UI-EDIT-01-c UI-EDIT-01-c3
+200
+psql_q "select name||'|'||venue||'|'||to_char(starts_at at time zone 'America/Sao_Paulo','YYYY-MM-DD\"T\"HH24:MI')||'|'||capacity||'|'||price_cents||'|'||status from events where id = '$E1D'"
+ED1 novo 1796745835|Outro local 1796745835|2026-12-20T19:30|6|4550|draft
+echo "esperado: ED1 novo $S|Outro local $S|$D12|6|4550|draft"
+esperado: ED1 novo 1796745835|Outro local 1796745835|2026-12-20T19:30|6|4550|draft
+gest orga UI-EDIT-01-c2 "$E1D"
+200
+has UI-EDIT-01-c2 "ED1 novo $S"
+3
+psql_q "update events set starts_at = now() - interval '1 day' where id = '$E1D'"
+UPDATE 1
+gest orga UI-EDIT-01-d0 "$E1D"
+200
+snap "$E1D" > "$TMPD/ed1d.snap"; cat "$TMPD/ed1d.snap"
+ED1 novo 1796745835|Outro local 1796745835|2026-12-07T13:04|6|4550|draft|0|-|-|2026-12-08 16:04:58.256994+00
+fpost orga UI-EDIT-01-d UI-EDIT-01-d0 "/organizador/eventos/$E1D/editar" "name=ED1 outro $S"
+422
+novas UI-EDIT-01-d UI-EDIT-01-d0 "ED1 outro $S" "ED1 novo $S" "Outro local $S"
+A data de início precisa estar no futuro
+volta UI-EDIT-01-d name "ED1 outro $S"
+volta-ok name
+snap "$E1D" | cmp -s - "$TMPD/ed1d.snap" && echo igual
+igual
+fim_item UI-EDIT-01
+sem-limite UI-EDIT-01

@@ -1,0 +1,53 @@
+salva C2E "$(fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 2000 --status published --name "CANC2 $S")"; echo "C2E=$C2E"
+export C2E=$_sv
+C2E=evt_qcnwcpmu2ifj
+marca
+export T_REF=$_sv
+buy "$C2E" c2@example.com 4000000000000001; salva TC2 "$(jget ticketId < "$TMPD/r.json")"
+202 {"ticketId":"tkt_2gqfjdcs7zfu","code":"CNKDZZ7G","status":"pending"}
+export TC2=$_sv
+wait_status "$TC2" confirmed 10
+tkt_2gqfjdcs7zfu status=confirmed t=3s
+req orga UI-CANC-02-0 -X POST "$WEB/organizador/eventos/$C2E/cancelar"
+303
+seguir orga UI-CANC-02-0 UI-CANC-02-02
+200
+psql_q "select status from events where id = '$C2E'"
+cancelled
+salva C2F "$(fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 2000 --status cancelled --name "CANC2f $S")"; echo "C2F=$C2F"
+export C2F=$_sv
+C2F=evt_jb7oxfshi66v
+sleep 3
+snap "$C2E" > "$TMPD/c2e.snap"; tsnap "$C2E" > "$TMPD/c2e.tsnap"; snap "$C2F" > "$TMPD/c2f.snap"; cat "$TMPD/c2e.snap" "$TMPD/c2e.tsnap" "$TMPD/c2f.snap"
+CANC2 1796745835|Local de teste|2026-12-15T13:00|3|2000|cancelled|0|2026-12-08 16:05:37.595975+00|2026-12-08 16:05:40.800074+00|2026-12-08 16:05:40.800074+00
+tkt_2gqfjdcs7zfu:refunded
+CANC2f 1796745835|Local de teste|2026-12-15T13:00|3|2000|cancelled|0|2026-12-08 16:05:41.52921+00|2026-12-08 16:05:41.52921+00|2026-12-08 16:05:41.52921+00
+for id in "$C2E" "$C2F"; do editar orga UI-CANC-02-e-$id $id "Volta $S" "$D30" "Volta $S" 10 '99,00'; req orga UI-CANC-02-p-$id -X POST "$WEB/organizador/eventos/$id/publicar"; done
+409
+409
+409
+409
+snap "$C2E" | cmp -s - "$TMPD/c2e.snap" && echo c2e-snap-igual
+c2e-snap-igual
+snap "$C2F" | cmp -s - "$TMPD/c2f.snap" && echo c2f-snap-igual
+c2f-snap-igual
+tsnap "$C2E" | cmp -s - "$TMPD/c2e.tsnap" && echo c2e-tsnap-igual
+c2e-tsnap-igual
+tsnap "$C2E"
+tkt_2gqfjdcs7zfu:refunded
+for id in "$C2E" "$C2F"; do echo "$id seats=$(seats $id)"; buy $id c2x@example.com 4000000000000001; done
+evt_qcnwcpmu2ifj seats=ausente
+404 {"error":"event_not_available"}
+evt_jb7oxfshi66v seats=ausente
+404 {"error":"event_not_available"}
+gest orga UI-CANC-02-g "$C2E"
+200
+for a in editar publicar; do echo "$a=$(tem UI-CANC-02-g "$(attr action /organizador/eventos/$C2E/$a)")"; done
+editar=0
+publicar=0
+for n in startsAt capacity price; do echo "$n=$(tem UI-CANC-02-g "$(attr name $n)")"; done
+startsAt=0
+capacity=0
+price=0
+fim_item UI-CANC-02
+sem-limite UI-CANC-02

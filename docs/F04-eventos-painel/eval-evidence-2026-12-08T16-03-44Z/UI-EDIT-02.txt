@@ -1,0 +1,47 @@
+salva E2D "$(fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 4000 --status published --name "ED2 $S")"; echo "E2D=$E2D"
+export E2D=$_sv
+E2D=evt_rlgmn5ndkw6c
+marca
+export T_REF=$_sv
+buy "$E2D" e2a@example.com 4000000000000003
+202 {"ticketId":"tkt_kifkoya256ha","code":"RPYGS9QY","status":"pending"}
+buy "$E2D" e2b@example.com 4000000000000001
+202 {"ticketId":"tkt_xmzfwm4mbjtu","code":"CFZ3UQ86","status":"pending"}
+salva TB "$(jget ticketId < "$TMPD/r.json")"
+export TB=$_sv
+wait_status "$TB" confirmed 10
+tkt_xmzfwm4mbjtu status=confirmed t=4s
+psql_q "select occupied from events where id = '$E2D'"
+2
+gest orga UI-EDIT-02-0 "$E2D"
+200
+snap "$E2D" > "$TMPD/ed2.snap"; cat "$TMPD/ed2.snap"
+ED2 1796745835|Local de teste|2026-12-15T13:00|3|4000|published|2|2026-12-08 16:05:04.828271+00|-|2026-12-08 16:05:04.884929+00
+echo "el antes de a: $(el)"
+el antes de a: 4
+fpost orga UI-EDIT-02-a UI-EDIT-02-0 "/organizador/eventos/$E2D/editar" capacity=1 "name=ED2 mudou $S"
+409
+novas UI-EDIT-02-a UI-EDIT-02-0 "ED2 mudou $S"
+Lotação não pode ficar menor que as vagas ocupadas
+volta UI-EDIT-02-a capacity 1
+volta-ok capacity
+volta UI-EDIT-02-a name "ED2 mudou $S"
+volta-ok name
+snap "$E2D" | cmp -s - "$TMPD/ed2.snap" && echo igual
+igual
+seats "$E2D"
+1
+fpost orga UI-EDIT-02-b UI-EDIT-02-0 "/organizador/eventos/$E2D/editar" capacity=0
+422
+novas UI-EDIT-02-b UI-EDIT-02-0
+Lotação deve ser um número inteiro maior ou igual a 1
+volta UI-EDIT-02-b capacity 0
+volta-ok capacity
+snap "$E2D" | cmp -s - "$TMPD/ed2.snap" && echo igual
+igual
+echo "el final: $(el)"
+el final: 4
+psql_q "select coalesce(string_agg(buyer_email||':'||status, ',' order by buyer_email),'-') from tickets where event_id = '$E2D'"
+e2a@example.com:pending,e2b@example.com:confirmed
+fim_item UI-EDIT-02
+sem-limite UI-EDIT-02

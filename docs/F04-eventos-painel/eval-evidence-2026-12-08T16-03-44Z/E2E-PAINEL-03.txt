@@ -1,0 +1,39 @@
+criar orga E2E-PAINEL-03-c "PN3 $S" "$D30" "Estádio $S" 5 '10,00'
+303
+salva E4 "$(evid "PN3 $S")"; echo "E4=$E4"
+export E4=$_sv
+E4=evt_2oo5wmq4ck2l
+gest orga E2E-PAINEL-03-g "$E4"
+200
+fpost orga E2E-PAINEL-03-p E2E-PAINEL-03-g "/organizador/eventos/$E4/publicar"
+303
+psql_q "select status from events where id = '$E4'"
+published
+cat > "$TMPD/burst-painel.sh" <<'EOF'
+seq 30 | xargs -P 30 -I{} curl -s --max-time 10 -o /dev/null -w "%{http_code}\n" \
+  -X POST "$API/api/partner/events/$E4/purchases" \
+  -H "X-Api-Key: $KEY" -H "Content-Type: application/json" \
+  -d '{"buyerEmail":"carga{}@example.com","cardNumber":"4000000000000001"}' | sort | uniq -c
+EOF
+bg burstp sh "$TMPD/burst-painel.sh"
+export T0_burstp=1796746079
+espera burstp 60
+_e0=$T0_burstp
+exit=0 dur=0s
+cat "$EV/_burstp.txt"
+      5 202
+     25 409
+exit=0 fim=1796746079
+salva T_REF "$(sed -n 's/^exit=[0-9]* fim=\([0-9]*\).*/\1/p' "$EV/_burstp.txt")"
+export T_REF=$_sv
+espera_painel orga E2E-PAINEL-03-a "$E4" 'Confirmados=5|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 50,00|Estornados=0' 10
+painel ok t=4s
+painel E2E-PAINEL-03-a
+Confirmados=5|Pendentes=0|Check-ins=0|Vagas disponíveis=0|Receita=R$ 50,00|Estornados=0
+grep -v '^exit=' "$EV/_burstp.txt" | awk '{print $1, $2}'
+5 202
+25 409
+psql_q "select occupied, capacity from events where id = '$E4'"
+5|5
+fim_item E2E-PAINEL-03
+sem-limite E2E-PAINEL-03

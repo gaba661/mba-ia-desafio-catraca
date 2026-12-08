@@ -1,0 +1,26 @@
+req orga UI-EVT-02-0 "$WEB/organizador/eventos/novo"
+200
+criar orga UI-EVT-02-a "EVT2a $S" "$ONTEM" "Local EVT2 $S" 2 '100,00'
+422
+novas UI-EVT-02-a UI-EVT-02-0 "EVT2a $S" "Local EVT2 $S"
+A data de início precisa estar no futuro
+volta UI-EVT-02-a startsAt "$ONTEM"
+volta-ok startsAt
+volta UI-EVT-02-a name "EVT2a $S"
+volta-ok name
+criar orga UI-EVT-02-b "EVT2b $S" "$HA2" "Local EVT2 $S" 2 '100,00'
+422
+novas UI-EVT-02-b UI-EVT-02-0 "EVT2b $S" "Local EVT2 $S"
+A data de início precisa estar no futuro
+volta UI-EVT-02-b startsAt "$HA2"
+volta-ok startsAt
+psql_q "select count(*) from events where name in ('EVT2a $S','EVT2b $S')"
+0
+criar orga UI-EVT-02-c "EVT2c $S" "$(dia 1)" "Local EVT2 $S" 2 '100,00'
+303
+seguir orga UI-EVT-02-c UI-EVT-02-c2
+200
+psql_q "select status from events where name = 'EVT2c $S'"
+draft
+fim_item UI-EVT-02
+sem-limite UI-EVT-02

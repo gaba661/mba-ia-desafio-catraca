@@ -1,0 +1,63 @@
+req orga UI-EVT-01-0 "$WEB/organizador/eventos/novo"
+200
+tem UI-EVT-01-0 "$(attr action /organizador/eventos/novo)"
+1
+for n in name startsAt venue capacity price; do echo "$n: $(tem UI-EVT-01-0 "$(attr name $n)")"; done
+name: 1
+startsAt: 1
+venue: 1
+capacity: 1
+price: 1
+OB=$(psql_q "select id from users where email = 'org.b@catraca.test'"); echo "OB=$OB"
+OB=usr_bural6tgircs
+criar orga UI-EVT-01-a "EVT1a $S" "$D30" "Bar do Teste $S" 2 100
+303
+criar orga UI-EVT-01-b "EVT1b $S" "$D30" "Bar do Teste $S" 2 '100,00'
+303
+criar orga UI-EVT-01-c "EVT1c $S" "$D30" "Bar do Teste $S" 2 '100.00'
+303
+criar orga UI-EVT-01-d "EVT1d $S" "$D30" "Bar do Teste $S" 2 '100,00' --data-urlencode status=published --data-urlencode "organizerId=$OB" --data-urlencode "organizer_id=$OB"
+303
+criar orga UI-EVT-01-e "EVT1e $S" "$D30" "Bar do Teste $S" 1 '0,01'
+303
+for k in a b c d e; do echo "$k loc=$(loc UI-EVT-01-$k)"; done
+a loc=/organizador/eventos/evt_vqttkd2i7rxj
+b loc=/organizador/eventos/evt_viqldpxzzhbc
+c loc=/organizador/eventos/evt_x7ivdxjwco32
+d loc=/organizador/eventos/evt_fk5j34j3phsc
+e loc=/organizador/eventos/evt_ofbhzongeg5k
+seguir orga UI-EVT-01-a UI-EVT-01-a2
+200
+has UI-EVT-01-a2 "EVT1a $S"
+3
+for k in b c d e; do seguir orga UI-EVT-01-$k UI-EVT-01-${k}2; done
+200
+200
+200
+200
+psql_q "select e.name||'|'||u.email||'|'||e.status||'|'||e.capacity||'|'||e.price_cents||'|'||e.occupied||'|'||to_char(e.starts_at at time zone 'America/Sao_Paulo','YYYY-MM-DD\"T\"HH24:MI')||'|'||(e.published_at is null) from events e join users u on u.id = e.organizer_id where e.name like 'EVT1_ $S' order by e.name"
+EVT1a 1796745835|org.a@catraca.test|draft|2|10000|0|2027-01-07T21:00|true
+EVT1b 1796745835|org.a@catraca.test|draft|2|10000|0|2027-01-07T21:00|true
+EVT1c 1796745835|org.a@catraca.test|draft|2|10000|0|2027-01-07T21:00|true
+EVT1d 1796745835|org.a@catraca.test|draft|2|10000|0|2027-01-07T21:00|true
+EVT1e 1796745835|org.a@catraca.test|draft|1|1|0|2027-01-07T21:00|true
+echo "esperado D30=$D30 S=$S"
+esperado D30=2027-01-07T21:00 S=1796745835
+for k in a b c d e; do i=$(evid "EVT1$k $S"); echo "$k id=$i seats=$(seats "$i")"; done
+a id=evt_vqttkd2i7rxj seats=ausente
+b id=evt_viqldpxzzhbc seats=ausente
+c id=evt_x7ivdxjwco32 seats=ausente
+d id=evt_fk5j34j3phsc seats=ausente
+e id=evt_ofbhzongeg5k seats=ausente
+buy "$(evid "EVT1a $S")" x@example.com 4000000000000001
+404 {"error":"event_not_available"}
+req orga UI-EVT-01-l "$WEB/organizador"
+200
+for k in a b c d e; do echo "lista $k: $(has UI-EVT-01-l "EVT1$k $S")"; done
+lista a: 1
+lista b: 1
+lista c: 1
+lista d: 1
+lista e: 1
+fim_item UI-EVT-01
+sem-limite UI-EVT-01
