@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "prd": "docs/prd.md",
-  "updated_at": "2026-12-08T11:28:45Z",
+  "updated_at": "2026-12-08T11:51:52Z",
   "features": {
     "F01": {
       "name": "Fundação e harness",
@@ -23,7 +23,7 @@
       "depends_on": [
         "F01"
       ],
-      "status": "pending",
+      "status": "specified",
       "folder": "docs/F02-contas",
       "branch": "feat/F02-contas",
       "pr": null,
@@ -31,7 +31,7 @@
       "latest_report": null,
       "evaluated_commit": null,
       "verdict": null,
-      "updated_at": "2026-12-08T10:40:43Z"
+      "updated_at": "2026-12-08T11:51:52Z"
     },
     "F03": {
       "name": "Motor de vendas e API de parceiros",
@@ -39,7 +39,7 @@
       "depends_on": [
         "F01"
       ],
-      "status": "pending",
+      "status": "specified",
       "folder": "docs/F03-vendas-api",
       "branch": "feat/F03-vendas-api",
       "pr": null,
@@ -47,7 +47,7 @@
       "latest_report": null,
       "evaluated_commit": null,
       "verdict": null,
-      "updated_at": "2026-12-08T10:40:43Z"
+      "updated_at": "2026-12-08T11:51:52Z"
     },
     "F04": {
       "name": "Eventos do organizador e painel",
