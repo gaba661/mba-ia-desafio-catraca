@@ -1,0 +1,497 @@
++++ fx_event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status published --name 'CHK1 1796749158'
+++++ lim 30 npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status published --name 'CHK1 1796749158'
+++++ _ls=30
+++++ shift
+++++ tail -n 1
+++++ _lp=3421004
+++++ npm run -s fixture -- event --organizer org.a@catraca.test --capacity 3 --price-cents 1000 --status published --name 'CHK1 1796749158'
+++++ jget id
+++++ _lw=3421005
+++++ wait 3421004
+++++ _lr=0
+++++ kill 3421005
+++++ return 0
++++ _fx=evt_p36thxqkpcxa
++++ case "$_fx" in
++++ printf '%s\n' evt_p36thxqkpcxa
+++ salva_evt E1 evt_p36thxqkpcxa
+++ case "$2" in
+++ salva E1 evt_p36thxqkpcxa
+++ _sv=evt_p36thxqkpcxa
+++ case "$_sv" in
++++ printf %s evt_p36thxqkpcxa
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export E1=$_sv'
++++ export E1=evt_p36thxqkpcxa
++++ E1=evt_p36thxqkpcxa
+++ printf 'export %s='\''%s'\''\n' E1 evt_p36thxqkpcxa
+++ marca
++++ date +%s
+++ salva T_REF 1796749174
+++ _sv=1796749174
+++ case "$_sv" in
++++ printf %s 1796749174
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export T_REF=$_sv'
++++ export T_REF=1796749174
++++ T_REF=1796749174
+++ printf 'export %s='\''%s'\''\n' T_REF 1796749174
+++ compra K1 CK1 evt_p36thxqkpcxa k1@example.com 4000000000000001
++++ buy evt_p36thxqkpcxa k1@example.com 4000000000000001
++++ post_raw evt_p36thxqkpcxa '{"buyerEmail":"k1@example.com","cardNumber":"4000000000000001"}'
++++ rm -f /tmp/tmp.9f23ai7l0J/r.json
+++++ curl -s --max-time 10 -o /tmp/tmp.9f23ai7l0J/r.json -w '%{http_code}' -X POST http://localhost:27020/api/partner/events/evt_p36thxqkpcxa/purchases -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' -H 'Content-Type: application/json' --data-binary '{"buyerEmail":"k1@example.com","cardNumber":"4000000000000001"}'
++++ _pc=202
++++ '[' -s /tmp/tmp.9f23ai7l0J/r.json ']'
+++++ cat /tmp/tmp.9f23ai7l0J/r.json
++++ echo '202 {"ticketId":"tkt_xfqib3fnzdf2","code":"RWQ54P3B","status":"pending"}'
+++ _cr='202 {"ticketId":"tkt_xfqib3fnzdf2","code":"RWQ54P3B","status":"pending"}'
+++ case "$_cr" in
++++ jget ticketId
+++ _ci=tkt_xfqib3fnzdf2
++++ jget code
+++ _cc=RWQ54P3B
+++ case "$_cc" in
+++ salva_tkt K1 tkt_xfqib3fnzdf2
+++ case "$2" in
+++ salva K1 tkt_xfqib3fnzdf2
+++ _sv=tkt_xfqib3fnzdf2
+++ case "$_sv" in
++++ printf %s tkt_xfqib3fnzdf2
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export K1=$_sv'
++++ export K1=tkt_xfqib3fnzdf2
++++ K1=tkt_xfqib3fnzdf2
+++ printf 'export %s='\''%s'\''\n' K1 tkt_xfqib3fnzdf2
+++ salva CK1 RWQ54P3B
+++ _sv=RWQ54P3B
+++ case "$_sv" in
++++ printf %s RWQ54P3B
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export CK1=$_sv'
++++ export CK1=RWQ54P3B
++++ CK1=RWQ54P3B
+++ printf 'export %s='\''%s'\''\n' CK1 RWQ54P3B
+++ echo '202 K1=tkt_xfqib3fnzdf2 CK1=RWQ54P3B'
+202 K1=tkt_xfqib3fnzdf2 CK1=RWQ54P3B
+++ compra K2 CK2 evt_p36thxqkpcxa k2@example.com 4000000000000001
++++ buy evt_p36thxqkpcxa k2@example.com 4000000000000001
++++ post_raw evt_p36thxqkpcxa '{"buyerEmail":"k2@example.com","cardNumber":"4000000000000001"}'
++++ rm -f /tmp/tmp.9f23ai7l0J/r.json
+++++ curl -s --max-time 10 -o /tmp/tmp.9f23ai7l0J/r.json -w '%{http_code}' -X POST http://localhost:27020/api/partner/events/evt_p36thxqkpcxa/purchases -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' -H 'Content-Type: application/json' --data-binary '{"buyerEmail":"k2@example.com","cardNumber":"4000000000000001"}'
++++ _pc=202
++++ '[' -s /tmp/tmp.9f23ai7l0J/r.json ']'
+++++ cat /tmp/tmp.9f23ai7l0J/r.json
++++ echo '202 {"ticketId":"tkt_mh6nsdreewxb","code":"369WESUT","status":"pending"}'
+++ _cr='202 {"ticketId":"tkt_mh6nsdreewxb","code":"369WESUT","status":"pending"}'
+++ case "$_cr" in
++++ jget ticketId
+++ _ci=tkt_mh6nsdreewxb
++++ jget code
+++ _cc=369WESUT
+++ case "$_cc" in
+++ salva_tkt K2 tkt_mh6nsdreewxb
+++ case "$2" in
+++ salva K2 tkt_mh6nsdreewxb
+++ _sv=tkt_mh6nsdreewxb
+++ case "$_sv" in
++++ printf %s tkt_mh6nsdreewxb
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export K2=$_sv'
++++ export K2=tkt_mh6nsdreewxb
++++ K2=tkt_mh6nsdreewxb
+++ printf 'export %s='\''%s'\''\n' K2 tkt_mh6nsdreewxb
+++ salva CK2 369WESUT
+++ _sv=369WESUT
+++ case "$_sv" in
++++ printf %s 369WESUT
++++ wc -l
+++ '[' 0 -gt 0 ']'
+++ eval 'export CK2=$_sv'
++++ export CK2=369WESUT
++++ CK2=369WESUT
+++ printf 'export %s='\''%s'\''\n' CK2 369WESUT
+++ echo '202 K2=tkt_mh6nsdreewxb CK2=369WESUT'
+202 K2=tkt_mh6nsdreewxb CK2=369WESUT
+++ wait_status tkt_xfqib3fnzdf2 confirmed 10
+++ el
+++ case "$T_REF" in
++++ date +%s
+++ echo 0
+++ :
++++ tkt_status tkt_xfqib3fnzdf2
++++ tkt tkt_xfqib3fnzdf2
++++ jget status
++++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_xfqib3fnzdf2
++++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- status
+++ _ws=pending
++++ el
++++ case "$T_REF" in
+++++ date +%s
++++ echo 0
+++ _we=0
+++ '[' pending = confirmed ']'
+++ '[' 0 -ge 10 ']'
+++ sleep 1
+++ :
++++ tkt_status tkt_xfqib3fnzdf2
++++ tkt tkt_xfqib3fnzdf2
++++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_xfqib3fnzdf2
++++ jget status
++++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- status
+++ _ws=pending
++++ el
++++ case "$T_REF" in
+++++ date +%s
++++ echo 1
+++ _we=1
+++ '[' pending = confirmed ']'
+++ '[' 1 -ge 10 ']'
+++ sleep 1
+++ :
++++ tkt_status tkt_xfqib3fnzdf2
++++ tkt tkt_xfqib3fnzdf2
++++ jget status
++++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_xfqib3fnzdf2
++++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- status
+++ _ws=pending
++++ el
++++ case "$T_REF" in
+++++ date +%s
++++ echo 2
+++ _we=2
+++ '[' pending = confirmed ']'
+++ '[' 2 -ge 10 ']'
+++ sleep 1
+++ :
++++ tkt_status tkt_xfqib3fnzdf2
++++ tkt tkt_xfqib3fnzdf2
++++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_xfqib3fnzdf2
++++ jget status
++++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- status
+++ _ws=pending
++++ el
++++ case "$T_REF" in
+++++ date +%s
++++ echo 3
+++ _we=3
+++ '[' pending = confirmed ']'
+++ '[' 3 -ge 10 ']'
+++ sleep 1
+++ :
++++ tkt_status tkt_xfqib3fnzdf2
++++ tkt tkt_xfqib3fnzdf2
++++ jget status
++++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_xfqib3fnzdf2
++++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- status
+++ _ws=confirmed
++++ el
++++ case "$T_REF" in
+++++ date +%s
++++ echo 4
+++ _we=4
+++ '[' confirmed = confirmed ']'
+++ echo 'tkt_xfqib3fnzdf2 status=confirmed t=4s'
+tkt_xfqib3fnzdf2 status=confirmed t=4s
+++ return 0
+++ wait_status tkt_mh6nsdreewxb confirmed 10
+++ el
+++ case "$T_REF" in
++++ date +%s
+++ echo 4
+++ :
++++ tkt_status tkt_mh6nsdreewxb
++++ tkt tkt_mh6nsdreewxb
++++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_mh6nsdreewxb
++++ jget status
++++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- status
+++ _ws=confirmed
++++ el
++++ case "$T_REF" in
+++++ date +%s
++++ echo 4
+++ _we=4
+++ '[' confirmed = confirmed ']'
+++ echo 'tkt_mh6nsdreewxb status=confirmed t=4s'
+tkt_mh6nsdreewxb status=confirmed t=4s
+++ return 0
+++ gest orga UI-CHK-01-p evt_p36thxqkpcxa
+++ req orga UI-CHK-01-p http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
+++ _rp=orga
+++ _rb=UI-CHK-01-p
+++ shift 2
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.html
+++ curl -s --max-time 10 -c /tmp/tmp.9f23ai7l0J/orga.jar -b /tmp/tmp.9f23ai7l0J/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.html http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
++++ tr -d '\r'
++++ awk 'NR==1{print $2}'
+++ _rs=200
+++ '[' -z 200 ']'
+++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.html
+++ echo 200
+200
++++ attr action /organizador/eventos/evt_p36thxqkpcxa/checkin
++++ echo 'action=["'\'']/organizador/eventos/evt_p36thxqkpcxa/checkin["'\'']'
+++ tem UI-CHK-01-p 'action=["'\'']/organizador/eventos/evt_p36thxqkpcxa/checkin["'\'']'
+++ grep -E -c -- 'action=["'\'']/organizador/eventos/evt_p36thxqkpcxa/checkin["'\'']' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.html
+1
++++ attr name code
++++ echo 'name=["'\'']code["'\'']'
+++ tem UI-CHK-01-p 'name=["'\'']code["'\'']'
+++ grep -E -c -- 'name=["'\'']code["'\'']' /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.html
+1
+++ msgs UI-CHK-01-p
+++ node -e 'const fs=require("fs");let h;try{h=fs.readFileSync(process.argv[1],"utf8")}catch(e){console.log("SEM-ARQUIVO");process.exit(0)}const N={aacute:"á",atilde:"ã",acirc:"â",agrave:"à",eacute:"é",ecirc:"ê",iacute:"í",oacute:"ó",otilde:"õ",ocirc:"ô",uacute:"ú",ccedil:"ç",nbsp:" ",quot:"\"",apos:"\x27",lt:"<",gt:">",amp:"&"};const dec=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&([a-z]+);/gi,(m,n)=>N[n.toLowerCase()]??m);const t=dec(h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").normalize("NFC");const M=["Ingresso inválido para este evento","Evento cancelado","Ingresso não confirmado","Ingresso já utilizado","Entrada liberada"];const f=M.filter(m=>t.includes(m));console.log(f.length===0?"NENHUMA":f.length===1?f[0]:"VARIAS: "+f.join(" + "))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.html
+NENHUMA
+++ painel UI-CHK-01-p
+++ node -e 'const fs=require("fs");const h=fs.readFileSync(process.argv[1],"utf8");const NB=String.fromCharCode(160);const dec=s=>s.replace(/&nbsp;/gi,NB).replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&quot;/g,"\"").replace(/&apos;/g,"\x27").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");const tk=h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").split(/<[^>]*>/).map(s=>dec(s).replace(/[ \t\r\n]+/g," ").trim()).filter(Boolean);const val=new RegExp("^:?[ "+NB+"]*(R\\$[ "+NB+"]?[0-9.,]+|[0-9]+)$");console.log(["Confirmados","Pendentes","Check-ins","Vagas disponíveis","Receita","Estornados"].map(l=>{const ix=[];tk.forEach((t,i)=>{if(t===l||t===l+":"||(t.startsWith(l)&&val.test(t.slice(l.length))))ix.push(i)});if(ix.length!==1)return l+"="+(ix.length?"AMBIGUO":"AUSENTE");const r=tk[ix[0]].slice(l.length).replace(/^:/,"").replace(/^ +| +$/g,"");return l+"="+(r||tk[ix[0]+1]||"")}).join("|"))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-p.html
+Confirmados=2|Pendentes=0|Check-ins=0|Vagas disponíveis=1|Receita=R$ 20,00|Estornados=0
+++ chkd tkt_xfqib3fnzdf2
+++ '[' -n tkt_xfqib3fnzdf2 ']'
++++ psql_q 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_xfqib3fnzdf2'\'''
++++ lim 30 docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_xfqib3fnzdf2'\'''
++++ _ls=30
++++ shift
++++ _lp=3423275
++++ docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_xfqib3fnzdf2'\'''
++++ _lw=3423276
++++ wait 3423275
++++ _lr=0
++++ kill 3423276
++++ return 0
+++ _cv=f
+++ printf '%s\n' f
+f
+++ chk orga UI-CHK-01-a evt_p36thxqkpcxa RWQ54P3B
+++ _kp=orga
+++ _kb=UI-CHK-01-a
+++ _ke=evt_p36thxqkpcxa
+++ _kc=RWQ54P3B
++++ req orga UI-CHK-01-a-0 http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
++++ _rp=orga
++++ _rb=UI-CHK-01-a-0
++++ shift 2
++++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-0.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-0.html
++++ curl -s --max-time 10 -c /tmp/tmp.9f23ai7l0J/orga.jar -b /tmp/tmp.9f23ai7l0J/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-0.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-0.html http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
+++++ tr -d '\r'
+++++ awk 'NR==1{print $2}'
++++ _rs=200
++++ '[' -z 200 ']'
++++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-0.html
++++ echo 200
+++ _k0=200
+++ '[' 200 '!=' 200 ']'
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-s.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-s.html
++++ fpost orga UI-CHK-01-a UI-CHK-01-a-0 /organizador/eventos/evt_p36thxqkpcxa/checkin code=RWQ54P3B
++++ _fp=orga
++++ _fb=UI-CHK-01-a
++++ _fg=UI-CHK-01-a-0
++++ _fa=/organizador/eventos/evt_p36thxqkpcxa/checkin
++++ shift 4
++++ node -e 'const fs=require("fs");const [f,act,out,...ov]=process.argv.slice(1);const h=fs.readFileSync(f,"utf8");const dec=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&quot;/g,"\"").replace(/&apos;/g,"\x27").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");const at=t=>{const a={};for(const m of t.matchAll(/([a-zA-Z_:-]+)\s*=\s*("([^"]*)"|\x27([^\x27]*)\x27|([^\s>]+))/g))a[m[1].toLowerCase()]=dec(m[3]??m[4]??m[5]);return a};const path=s=>{const u=new URL(s,"http://h.invalid/");return u.pathname+u.search};let form=null;for(const m of h.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)){if(path(at(m[1]).action??"")===act){form=m[2];break}}if(form===null){process.exit(3)}const p=new URLSearchParams();for(const m of form.matchAll(/<input\b[^>]*>/gi)){const a=at(m[0]);const ty=(a.type||"text").toLowerCase();if(!a.name||["submit","button","image","reset","file"].includes(ty))continue;if((ty==="checkbox"||ty==="radio")&&!/\schecked\b/i.test(m[0]))continue;p.append(a.name,a.value??"")}for(const m of form.matchAll(/<textarea\b([^>]*)>([\s\S]*?)<\/textarea>/gi)){const a=at(m[1]);if(a.name)p.append(a.name,dec(m[2]))}for(const m of form.matchAll(/<select\b([^>]*)>([\s\S]*?)<\/select>/gi)){const a=at(m[1]);if(!a.name)continue;const os=[...m[2].matchAll(/<option\b([^>]*)>([^<]*)/gi)];const o=os.find(x=>/\sselected\b/i.test(x[1]))??os[0];if(o)p.append(a.name,at(o[1]).value??dec(o[2]).trim())}for(const kv of ov){const i=kv.indexOf("=");p.set(kv.slice(0,i),kv.slice(i+1))}fs.writeFileSync(out,p.toString())' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a-0.html /organizador/eventos/evt_p36thxqkpcxa/checkin /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.corpo code=RWQ54P3B
++++ req orga UI-CHK-01-a -H 'Content-Type: application/x-www-form-urlencoded' --data-binary @/home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.corpo http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa/checkin
++++ _rp=orga
++++ _rb=UI-CHK-01-a
++++ shift 2
++++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.html
++++ curl -s --max-time 10 -c /tmp/tmp.9f23ai7l0J/orga.jar -b /tmp/tmp.9f23ai7l0J/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.html -H 'Content-Type: application/x-www-form-urlencoded' --data-binary @/home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.corpo http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa/checkin
+++++ tr -d '\r'
+++++ awk 'NR==1{print $2}'
++++ _rs=200
++++ '[' -z 200 ']'
++++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.html
++++ echo 200
+++ _ks=200
+++ case "$_ks" in
+++ _kfim orga UI-CHK-01-a evt_p36thxqkpcxa 200
+++ _kf=UI-CHK-01-a
+++ _kt=200
+++ case "$4" in
+++ case "$4/$_kt" in
+++ _kr=ok
+++ case "$_kt" in
+++ _kg=OUTRA
+++++ attr action /organizador/eventos/evt_p36thxqkpcxa/checkin
+++++ echo 'action=["'\'']/organizador/eventos/evt_p36thxqkpcxa/checkin["'\'']'
++++ tem UI-CHK-01-a 'action=["'\'']/organizador/eventos/evt_p36thxqkpcxa/checkin["'\'']'
+++ '[' 1 -ge 1 ']'
+++ _kg=gestao
++++ msgs UI-CHK-01-a
++++ node -e 'const fs=require("fs");let h;try{h=fs.readFileSync(process.argv[1],"utf8")}catch(e){console.log("SEM-ARQUIVO");process.exit(0)}const N={aacute:"á",atilde:"ã",acirc:"â",agrave:"à",eacute:"é",ecirc:"ê",iacute:"í",oacute:"ó",otilde:"õ",ocirc:"ô",uacute:"ú",ccedil:"ç",nbsp:" ",quot:"\"",apos:"\x27",lt:"<",gt:">",amp:"&"};const dec=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&([a-z]+);/gi,(m,n)=>N[n.toLowerCase()]??m);const t=dec(h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").normalize("NFC");const M=["Ingresso inválido para este evento","Evento cancelado","Ingresso não confirmado","Ingresso já utilizado","Entrada liberada"];const f=M.filter(m=>t.includes(m));console.log(f.length===0?"NENHUMA":f.length===1?f[0]:"VARIAS: "+f.join(" + "))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-a.html
+++ echo 'resp=ok status=200/200 pagina=gestao msg=Entrada liberada'
+resp=ok status=200/200 pagina=gestao msg=Entrada liberada
+++ chkd tkt_xfqib3fnzdf2
+++ '[' -n tkt_xfqib3fnzdf2 ']'
++++ psql_q 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_xfqib3fnzdf2'\'''
++++ lim 30 docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_xfqib3fnzdf2'\'''
++++ _ls=30
++++ shift
++++ _lp=3423416
++++ docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_xfqib3fnzdf2'\'''
++++ _lw=3423417
++++ wait 3423416
++++ _lr=0
++++ kill 3423417
++++ return 0
+++ _cv=t
+++ printf '%s\n' t
+t
+++ chkd tkt_mh6nsdreewxb
+++ '[' -n tkt_mh6nsdreewxb ']'
++++ psql_q 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_mh6nsdreewxb'\'''
++++ lim 30 docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_mh6nsdreewxb'\'''
++++ _ls=30
++++ shift
++++ _lp=3423502
++++ docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_mh6nsdreewxb'\'''
++++ _lw=3423503
++++ wait 3423502
++++ _lr=0
++++ kill 3423503
++++ return 0
+++ _cv=f
+++ printf '%s\n' f
+f
+++ jget checkedIn
+++ tkt tkt_xfqib3fnzdf2
+++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- checkedIn
+++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_xfqib3fnzdf2
+true
+++ jget status
+++ tkt tkt_xfqib3fnzdf2
+++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- status
+++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_xfqib3fnzdf2
+confirmed
+++ jget checkedIn
+++ tkt tkt_mh6nsdreewxb
+++ node -pe 'String(JSON.parse(require("fs").readFileSync(0,"utf8"))[process.argv[1]])' -- checkedIn
+++ curl -s --max-time 10 -H 'X-Api-Key: pk_catraca_demo_7f3a9c2e51d84b06' http://localhost:27020/api/partner/tickets/tkt_mh6nsdreewxb
+false
+++ gest orga UI-CHK-01-g evt_p36thxqkpcxa
+++ req orga UI-CHK-01-g http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
+++ _rp=orga
+++ _rb=UI-CHK-01-g
+++ shift 2
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-g.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-g.html
+++ curl -s --max-time 10 -c /tmp/tmp.9f23ai7l0J/orga.jar -b /tmp/tmp.9f23ai7l0J/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-g.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-g.html http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
++++ tr -d '\r'
++++ awk 'NR==1{print $2}'
+++ _rs=200
+++ '[' -z 200 ']'
+++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-g.html
+++ echo 200
+200
+++ painel UI-CHK-01-g
+++ node -e 'const fs=require("fs");const h=fs.readFileSync(process.argv[1],"utf8");const NB=String.fromCharCode(160);const dec=s=>s.replace(/&nbsp;/gi,NB).replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&quot;/g,"\"").replace(/&apos;/g,"\x27").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");const tk=h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").split(/<[^>]*>/).map(s=>dec(s).replace(/[ \t\r\n]+/g," ").trim()).filter(Boolean);const val=new RegExp("^:?[ "+NB+"]*(R\\$[ "+NB+"]?[0-9.,]+|[0-9]+)$");console.log(["Confirmados","Pendentes","Check-ins","Vagas disponíveis","Receita","Estornados"].map(l=>{const ix=[];tk.forEach((t,i)=>{if(t===l||t===l+":"||(t.startsWith(l)&&val.test(t.slice(l.length))))ix.push(i)});if(ix.length!==1)return l+"="+(ix.length?"AMBIGUO":"AUSENTE");const r=tk[ix[0]].slice(l.length).replace(/^:/,"").replace(/^ +| +$/g,"");return l+"="+(r||tk[ix[0]+1]||"")}).join("|"))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-g.html
+Confirmados=2|Pendentes=0|Check-ins=1|Vagas disponíveis=1|Receita=R$ 20,00|Estornados=0
+++ msgs UI-CHK-01-g
+++ node -e 'const fs=require("fs");let h;try{h=fs.readFileSync(process.argv[1],"utf8")}catch(e){console.log("SEM-ARQUIVO");process.exit(0)}const N={aacute:"á",atilde:"ã",acirc:"â",agrave:"à",eacute:"é",ecirc:"ê",iacute:"í",oacute:"ó",otilde:"õ",ocirc:"ô",uacute:"ú",ccedil:"ç",nbsp:" ",quot:"\"",apos:"\x27",lt:"<",gt:">",amp:"&"};const dec=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&([a-z]+);/gi,(m,n)=>N[n.toLowerCase()]??m);const t=dec(h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").normalize("NFC");const M=["Ingresso inválido para este evento","Evento cancelado","Ingresso não confirmado","Ingresso já utilizado","Entrada liberada"];const f=M.filter(m=>t.includes(m));console.log(f.length===0?"NENHUMA":f.length===1?f[0]:"VARIAS: "+f.join(" + "))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-g.html
+NENHUMA
+++ chk orga UI-CHK-01-b evt_p36thxqkpcxa 369WESUT
+++ _kp=orga
+++ _kb=UI-CHK-01-b
+++ _ke=evt_p36thxqkpcxa
+++ _kc=369WESUT
++++ req orga UI-CHK-01-b-0 http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
++++ _rp=orga
++++ _rb=UI-CHK-01-b-0
++++ shift 2
++++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-0.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-0.html
++++ curl -s --max-time 10 -c /tmp/tmp.9f23ai7l0J/orga.jar -b /tmp/tmp.9f23ai7l0J/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-0.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-0.html http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
+++++ tr -d '\r'
+++++ awk 'NR==1{print $2}'
++++ _rs=200
++++ '[' -z 200 ']'
++++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-0.html
++++ echo 200
+++ _k0=200
+++ '[' 200 '!=' 200 ']'
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-s.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-s.html
++++ fpost orga UI-CHK-01-b UI-CHK-01-b-0 /organizador/eventos/evt_p36thxqkpcxa/checkin code=369WESUT
++++ _fp=orga
++++ _fb=UI-CHK-01-b
++++ _fg=UI-CHK-01-b-0
++++ _fa=/organizador/eventos/evt_p36thxqkpcxa/checkin
++++ shift 4
++++ node -e 'const fs=require("fs");const [f,act,out,...ov]=process.argv.slice(1);const h=fs.readFileSync(f,"utf8");const dec=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&quot;/g,"\"").replace(/&apos;/g,"\x27").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");const at=t=>{const a={};for(const m of t.matchAll(/([a-zA-Z_:-]+)\s*=\s*("([^"]*)"|\x27([^\x27]*)\x27|([^\s>]+))/g))a[m[1].toLowerCase()]=dec(m[3]??m[4]??m[5]);return a};const path=s=>{const u=new URL(s,"http://h.invalid/");return u.pathname+u.search};let form=null;for(const m of h.matchAll(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi)){if(path(at(m[1]).action??"")===act){form=m[2];break}}if(form===null){process.exit(3)}const p=new URLSearchParams();for(const m of form.matchAll(/<input\b[^>]*>/gi)){const a=at(m[0]);const ty=(a.type||"text").toLowerCase();if(!a.name||["submit","button","image","reset","file"].includes(ty))continue;if((ty==="checkbox"||ty==="radio")&&!/\schecked\b/i.test(m[0]))continue;p.append(a.name,a.value??"")}for(const m of form.matchAll(/<textarea\b([^>]*)>([\s\S]*?)<\/textarea>/gi)){const a=at(m[1]);if(a.name)p.append(a.name,dec(m[2]))}for(const m of form.matchAll(/<select\b([^>]*)>([\s\S]*?)<\/select>/gi)){const a=at(m[1]);if(!a.name)continue;const os=[...m[2].matchAll(/<option\b([^>]*)>([^<]*)/gi)];const o=os.find(x=>/\sselected\b/i.test(x[1]))??os[0];if(o)p.append(a.name,at(o[1]).value??dec(o[2]).trim())}for(const kv of ov){const i=kv.indexOf("=");p.set(kv.slice(0,i),kv.slice(i+1))}fs.writeFileSync(out,p.toString())' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b-0.html /organizador/eventos/evt_p36thxqkpcxa/checkin /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.corpo code=369WESUT
++++ req orga UI-CHK-01-b -H 'Content-Type: application/x-www-form-urlencoded' --data-binary @/home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.corpo http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa/checkin
++++ _rp=orga
++++ _rb=UI-CHK-01-b
++++ shift 2
++++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.html
++++ curl -s --max-time 10 -c /tmp/tmp.9f23ai7l0J/orga.jar -b /tmp/tmp.9f23ai7l0J/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.html -H 'Content-Type: application/x-www-form-urlencoded' --data-binary @/home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.corpo http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa/checkin
+++++ tr -d '\r'
+++++ awk 'NR==1{print $2}'
++++ _rs=200
++++ '[' -z 200 ']'
++++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.html
++++ echo 200
+++ _ks=200
+++ case "$_ks" in
+++ _kfim orga UI-CHK-01-b evt_p36thxqkpcxa 200
+++ _kf=UI-CHK-01-b
+++ _kt=200
+++ case "$4" in
+++ case "$4/$_kt" in
+++ _kr=ok
+++ case "$_kt" in
+++ _kg=OUTRA
+++++ attr action /organizador/eventos/evt_p36thxqkpcxa/checkin
+++++ echo 'action=["'\'']/organizador/eventos/evt_p36thxqkpcxa/checkin["'\'']'
++++ tem UI-CHK-01-b 'action=["'\'']/organizador/eventos/evt_p36thxqkpcxa/checkin["'\'']'
+++ '[' 1 -ge 1 ']'
+++ _kg=gestao
++++ msgs UI-CHK-01-b
++++ node -e 'const fs=require("fs");let h;try{h=fs.readFileSync(process.argv[1],"utf8")}catch(e){console.log("SEM-ARQUIVO");process.exit(0)}const N={aacute:"á",atilde:"ã",acirc:"â",agrave:"à",eacute:"é",ecirc:"ê",iacute:"í",oacute:"ó",otilde:"õ",ocirc:"ô",uacute:"ú",ccedil:"ç",nbsp:" ",quot:"\"",apos:"\x27",lt:"<",gt:">",amp:"&"};const dec=s=>s.replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&([a-z]+);/gi,(m,n)=>N[n.toLowerCase()]??m);const t=dec(h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ")).replace(/\s+/g," ").normalize("NFC");const M=["Ingresso inválido para este evento","Evento cancelado","Ingresso não confirmado","Ingresso já utilizado","Entrada liberada"];const f=M.filter(m=>t.includes(m));console.log(f.length===0?"NENHUMA":f.length===1?f[0]:"VARIAS: "+f.join(" + "))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-b.html
+++ echo 'resp=ok status=200/200 pagina=gestao msg=Entrada liberada'
+resp=ok status=200/200 pagina=gestao msg=Entrada liberada
+++ chkd tkt_mh6nsdreewxb
+++ '[' -n tkt_mh6nsdreewxb ']'
++++ psql_q 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_mh6nsdreewxb'\'''
++++ lim 30 docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_mh6nsdreewxb'\'''
++++ _ls=30
++++ shift
++++ _lp=3423802
++++ docker compose exec -T -e 'PGOPTIONS=-c statement_timeout=30000' db psql -U catraca -d catraca -tA -c 'select case when checked_in_at is null then '\''f'\'' else '\''t'\'' end from tickets where id = '\''tkt_mh6nsdreewxb'\'''
++++ _lw=3423804
++++ wait 3423802
++++ _lr=0
++++ kill 3423804
++++ return 0
+++ _cv=t
+++ printf '%s\n' t
+t
+++ gest orga UI-CHK-01-h evt_p36thxqkpcxa
+++ req orga UI-CHK-01-h http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
+++ _rp=orga
+++ _rb=UI-CHK-01-h
+++ shift 2
+++ rm -f /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-h.h /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-h.html
+++ curl -s --max-time 10 -c /tmp/tmp.9f23ai7l0J/orga.jar -b /tmp/tmp.9f23ai7l0J/orga.jar -D /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-h.h -o /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-h.html http://localhost:27020/organizador/eventos/evt_p36thxqkpcxa
++++ tr -d '\r'
++++ awk 'NR==1{print $2}'
+++ _rs=200
+++ '[' -z 200 ']'
+++ touch /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-h.html
+++ echo 200
+200
+++ pv UI-CHK-01-h Check-ins
+++ tr '|' '\n'
+++ sed -n 's/^Check-ins=//p'
+++ painel UI-CHK-01-h
+++ node -e 'const fs=require("fs");const h=fs.readFileSync(process.argv[1],"utf8");const NB=String.fromCharCode(160);const dec=s=>s.replace(/&nbsp;/gi,NB).replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&quot;/g,"\"").replace(/&apos;/g,"\x27").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");const tk=h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").split(/<[^>]*>/).map(s=>dec(s).replace(/[ \t\r\n]+/g," ").trim()).filter(Boolean);const val=new RegExp("^:?[ "+NB+"]*(R\\$[ "+NB+"]?[0-9.,]+|[0-9]+)$");console.log(["Confirmados","Pendentes","Check-ins","Vagas disponíveis","Receita","Estornados"].map(l=>{const ix=[];tk.forEach((t,i)=>{if(t===l||t===l+":"||(t.startsWith(l)&&val.test(t.slice(l.length))))ix.push(i)});if(ix.length!==1)return l+"="+(ix.length?"AMBIGUO":"AUSENTE");const r=tk[ix[0]].slice(l.length).replace(/^:/,"").replace(/^ +| +$/g,"");return l+"="+(r||tk[ix[0]+1]||"")}).join("|"))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-h.html
+2
+++ pv UI-CHK-01-h Confirmados
+++ tr '|' '\n'
+++ sed -n 's/^Confirmados=//p'
+++ painel UI-CHK-01-h
+++ node -e 'const fs=require("fs");const h=fs.readFileSync(process.argv[1],"utf8");const NB=String.fromCharCode(160);const dec=s=>s.replace(/&nbsp;/gi,NB).replace(/&#x([0-9a-f]+);/gi,(_,x)=>String.fromCodePoint(parseInt(x,16))).replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d)).replace(/&quot;/g,"\"").replace(/&apos;/g,"\x27").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");const tk=h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi," ").split(/<[^>]*>/).map(s=>dec(s).replace(/[ \t\r\n]+/g," ").trim()).filter(Boolean);const val=new RegExp("^:?[ "+NB+"]*(R\\$[ "+NB+"]?[0-9.,]+|[0-9]+)$");console.log(["Confirmados","Pendentes","Check-ins","Vagas disponíveis","Receita","Estornados"].map(l=>{const ix=[];tk.forEach((t,i)=>{if(t===l||t===l+":"||(t.startsWith(l)&&val.test(t.slice(l.length))))ix.push(i)});if(ix.length!==1)return l+"="+(ix.length?"AMBIGUO":"AUSENTE");const r=tk[ix[0]].slice(l.length).replace(/^:/,"").replace(/^ +| +$/g,"");return l+"="+(r||tk[ix[0]+1]||"")}).join("|"))' -- /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/UI-CHK-01-h.html
+2
+++ fim_item UI-CHK-01
+++ '[' -e /home/gabriel/dev/personal-projects/mba-eng-soft-ia/desafios/07-catraca-modo-agente/wt/F06/docs/F06-checkin/eval-evidence-2026-12-08T16-59-10Z/_limites.txt ']'
+++ echo 'sem-limite UI-CHK-01'
+sem-limite UI-CHK-01
