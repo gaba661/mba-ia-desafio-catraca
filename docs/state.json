@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "prd": "docs/prd.md",
-  "updated_at": "2026-12-08T10:40:43Z",
+  "updated_at": "2026-12-08T11:06:06Z",
   "features": {
     "F01": {
       "name": "Fundação e harness",
       "wave": 1,
       "depends_on": [],
-      "status": "pending",
+      "status": "specified",
       "folder": "docs/F01-fundacao",
       "branch": "feat/F01-fundacao",
       "pr": null,
@@ -15,7 +15,7 @@
       "latest_report": null,
       "evaluated_commit": null,
       "verdict": null,
-      "updated_at": "2026-12-08T10:40:43Z"
+      "updated_at": "2026-12-08T11:06:06Z"
     },
     "F02": {
       "name": "Contas e sessão",
