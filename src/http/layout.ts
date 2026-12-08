@@ -15,6 +15,16 @@ table{border-collapse:collapse}td,th{padding:.35rem .75rem;border-bottom:1px sol
 .erro{color:#b00020}.ok{color:#1b5e20}
 form.conta{display:flex;flex-direction:column;gap:.75rem;max-width:320px}
 form.conta label{display:flex;flex-direction:column;gap:.25rem}
+form.evento{display:flex;flex-direction:column;gap:.75rem;max-width:420px}
+form.evento label{display:flex;flex-direction:column;gap:.25rem}
+dl.evento{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}
+dl.evento dd{margin:0}
+.painel dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;align-items:baseline}
+.painel dt{font-size:.85rem;color:#555}
+.painel dd{margin:0;font-size:1.4rem;font-weight:600}
+.status{padding:.1rem .5rem;border-radius:.75rem;background:#e0e0e0}
+.status-published{background:#c8e6c9}.status-cancelled{background:#ffcdd2}
+section.acoes{margin:1.5rem 0}
 `;
 
 const LOGOUT = html`<form method="post" action="/sair"><button type="submit">Sair</button></form>`;
