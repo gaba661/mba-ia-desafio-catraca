@@ -6,6 +6,7 @@ import type { Env } from '../config/env.js';
 import type { Db } from '../db/client.js';
 import { healthRoutes } from './routes/health.js';
 import { storefrontRoutes } from './routes/storefront.js';
+import { registerSession } from './session.js';
 
 export type AppDeps = { db: Db; env: Env; logger?: FastifyServerOptions['logger'] };
 
@@ -13,6 +14,7 @@ export async function buildApp({ db, env: _env, logger = false }: AppDeps): Prom
   const app = Fastify({ logger });
   await app.register(cookie);
   await app.register(formbody);
+  registerSession(app, db);
   await app.register(healthRoutes, { db });
   await app.register(storefrontRoutes);
   return app;
