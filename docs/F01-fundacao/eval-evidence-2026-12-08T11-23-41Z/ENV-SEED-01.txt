@@ -1,0 +1,62 @@
+$ npm run down
+
+> catraca@0.0.0 down
+> node scripts/down.mjs
+
+ Container catraca-app-1 Stopping 
+ Container catraca-app-1 Stopped 
+ Container catraca-app-1 Removing 
+ Container catraca-app-1 Removed 
+ Container catraca-db-1 Stopping 
+ Container catraca-db-1 Stopped 
+ Container catraca-db-1 Removing 
+ Container catraca-db-1 Removed 
+ Volume catraca_pgdata Removing 
+ Network catraca_default Removing 
+ Volume catraca_pgdata Removed 
+ Network catraca_default Removed 
+down ok: nenhum container de catraca nem catraca-gates; porta 27000 sem resposta
+exit=0
+dur=0s
+$ npm run up
+exit=0
+dur=6s
+WEB=http://localhost:27000
+API=http://localhost:27000
+PROJECT=catraca
+KEY=pk_catraca_demo_7f3a9c2e51d84b06
+$ psql_q "update users set role='participant', name='x' where email='org.b@catraca.test'"
+UPDATE 1
+participant|x
+$ npm run seed (#1)
+
+> catraca@0.0.0 seed
+> node scripts/seed.mjs
+
+seed ok: 3 contas, 1 chave de parceiro
+exit=0
+dur=1s
+$ npm run seed (#2)
+
+> catraca@0.0.0 seed
+> node scripts/seed.mjs
+
+seed ok: 3 contas, 1 chave de parceiro
+exit=0
+dur=1s
+$ psql_q count(*), count(distinct email)
+3|3
+$ psql_q partner_keys
+1
+$ psql_q org.b
+organizer|Organizador B
+$ docker compose exec -T app node dist/cli/seed.js
+seed ok: 3 contas, 1 chave de parceiro
+exit=0
+dur=1s
+$ psql_q count(*), count(distinct email)
+3|3
+$ psql_q partner_keys
+1
+$ psql_q org.b
+organizer|Organizador B

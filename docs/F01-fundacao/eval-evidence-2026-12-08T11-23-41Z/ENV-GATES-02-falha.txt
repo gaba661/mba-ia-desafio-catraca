@@ -1,0 +1,118 @@
+
+> catraca@0.0.0 gates
+> node scripts/gates.mjs --only unit
+
+gates: construindo a imagem de gates (catraca-clone-gates)
+ Image catraca-clone-gates-gates Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 545B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 682B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.3s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24-slim
+#5 DONE 0.2s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 222B done
+#6 DONE 0.0s
+
+#7 [deps 1/4] FROM docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#7 resolve docker.io/library/node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 336.61kB done
+#8 DONE 0.0s
+
+#9 [deps 2/4] WORKDIR /app
+#9 CACHED
+
+#10 [deps 3/4] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [deps 4/4] RUN npm ci --no-audit --no-fund
+#11 CACHED
+
+#12 [dev 1/1] COPY . .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:9f24a6915e4c9a00eddd6b1cd167360f5eff174f115d93823e1554345b2ad3f6 done
+#13 exporting config sha256:1d0743f0ccd7e1a6bb853411d054148e2c794b7b65812a5700ee65f8ff746558 done
+#13 exporting attestation manifest sha256:6106022e5cc0c00bbbfc049c1a2aca74d5b23df1ac6c627547f54ca2ad7894bc done
+#13 exporting manifest list sha256:e241c74ba8fe385511752ebe91d62c9db3c91982fe9603b3d97f4251f6a04cf3 done
+#13 naming to docker.io/library/catraca-clone-gates-gates:latest done
+#13 unpacking to docker.io/library/catraca-clone-gates-gates:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image catraca-clone-gates-gates Built 
+ Network catraca-clone-gates_default Creating 
+ Network catraca-clone-gates_default Created 
+ Container catraca-clone-gates-db-test-1 Creating 
+ Container catraca-clone-gates-db-test-1 Created 
+ Container catraca-clone-gates-db-test-1 Starting 
+ Container catraca-clone-gates-db-test-1 Started 
+ Container catraca-clone-gates-db-test-1 Waiting 
+ Container catraca-clone-gates-db-test-1 Healthy 
+ Container catraca-clone-gates-gates-run-73b638c01a34 Creating 
+ Container catraca-clone-gates-gates-run-73b638c01a34 Created 
+==> gate unit
+
+ RUN  v5.1.2 /app
+
+ ✓ |unit| tests/unit/hash.test.ts (1 test) 4ms
+ ✓ |unit| tests/unit/html.test.ts (5 tests) 3ms
+ ✓ |unit| tests/unit/messages.test.ts (6 tests) 6ms
+ ✓ |unit| tests/unit/password.test.ts (4 tests) 23ms
+ ✓ |unit| tests/unit/money.test.ts (18 tests) 8ms
+ ❯ |unit| tests/unit/falha-proposital.test.ts (1 test | 1 failed) 9ms
+   × falha proposital 7ms
+ ✓ |unit| tests/unit/ids.test.ts (6 tests) 25ms
+ ✓ |unit| tests/unit/dates.test.ts (11 tests) 6ms
+ ✓ |unit| tests/unit/ticket-code.test.ts (2 tests) 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/unit/falha-proposital.test.ts > falha proposital
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/unit/falha-proposital.test.ts:1:83
+      1| import { test, expect } from 'vitest'; test('falha proposital', () => …
+       |                                                                                   ^
+      2|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 53 passed (54)
+   Start at  11:26:40
+   Duration  179ms (transform 53%, import 22%, tests 20%, worker 5%)
+
+gates-inner: falhou em unit
+ Container catraca-clone-gates-db-test-1 Stopping 
+ Container catraca-clone-gates-db-test-1 Stopped 
+ Container catraca-clone-gates-db-test-1 Removing 
+ Container catraca-clone-gates-db-test-1 Removed 
+ Network catraca-clone-gates_default Removing 
+ Network catraca-clone-gates_default Removed 
+gates: falhou em unit

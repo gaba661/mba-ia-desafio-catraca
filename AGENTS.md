@@ -1,11 +1,16 @@
 # Catraca — guia dos agentes
 
 ## Comandos (sempre por aqui; nunca subir servidor ou banco direto)
-> `up`, `down`, `gates`, `seed` e `fixture` são implementados pela F01; até ela ser concluída, só existem `state`, `evaluate`, `cycle` e `worktree`.
-- Subir: `npm run up` (imprime os endereços; use o que foi impresso, a porta muda por worktree)
-- Derrubar: `npm run down`
-- Gates: `npm run gates` (obrigatório antes de declarar qualquer coisa pronta; `-- --only <gate>` para um só)
-- Seed: `npm run seed` · Fixtures: `npm run fixture -- event --capacity 5 --price-cents 5000 --status published`
+- Subir: `npm run up` (imprime `WEB=`, `API=`, `PROJECT=`, `KEY=` e as contas; use o endereço impresso, a porta muda por worktree)
+- Derrubar: `npm run down` (remove containers, volume e rede do produto e dos gates; banco volta zerado no próximo `up`)
+- Gates: `npm run gates` (obrigatório antes de declarar qualquer coisa pronta; `-- --only <gate>[,<gate>]` para alguns:
+  `artifacts`, `lint`, `typecheck`, `unit`, `integration`, `concurrency`). Rodam em container próprio
+  (`<projeto>-gates`), sem `npm install` no host
+- Artefatos: `npm run check-artifacts` (`-- --final` na entrega)
+- Seed: `npm run seed` (idempotente; o `up` já roda)
+- Fixtures (com o produto de pé; `-s` deixa o stdout só com o JSON):
+  `npm run -s fixture -- event [--organizer <email>] --capacity 5 --price-cents 5000 --status draft|published|cancelled [--name …] [--venue …] [--starts-at <ISO -03:00>]`
+  · `npm run -s fixture -- cancel-event <eventId>`
 - Estado: `npm run state -- list` · `get Fxx` · `set Fxx campo=valor …` (só na `main`, só o orquestrador)
 - Avaliação: `npm run evaluate -- Fxx` · Ciclo completo: `npm run cycle -- Fxx` · Worktree: `npm run worktree -- add Fxx --slot N`
 - Contas e chave de parceiro: ver README, seção Credenciais.

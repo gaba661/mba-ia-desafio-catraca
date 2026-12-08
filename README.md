@@ -4,16 +4,18 @@ Venda de ingressos para eventos pequenos (shows em bar, workshops, meetups), con
 
 ## Como rodar
 
-*(preenchido ao longo das waves)*
-
-- Pré-requisitos: Linux ou macOS, Docker com Compose, Git e Node.js LTS (≥ 22). Nada além disso no host; o resto roda em container.
-- Subir: `npm run up` · Derrubar: `npm run down` · Gates: `npm run gates` (implementados pela F01).
+- Pré-requisitos: Linux ou macOS, Docker com Compose v2, Git e Node.js LTS (≥ 22). Nada de `npm install` no host: dependências, build e testes rodam em container.
+- Subir: `npm run up` — constrói a imagem, sobe banco e app, aplica a migration e a seed, espera o `/health` e imprime os endereços (`WEB=`, `API=`), o projeto compose (`PROJECT=`), a chave de parceiro (`KEY=`) e as contas. A primeira subida é mais lenta (build da imagem); as seguintes levam segundos. Rodar de novo com o ambiente de pé é inofensivo.
+- Derrubar: `npm run down` — remove containers, volume e rede (o banco volta zerado na próxima subida) e confere que a porta parou de responder.
+- Gates: `npm run gates` — `check-artifacts` no host e, em container próprio com Postgres descartável, lint, typecheck e as suítes unit, integration e concurrency. Um só: `npm run gates -- --only unit`.
+- Seed de novo: `npm run seed` (idempotente: restaura nome, papel e senha das contas da seed).
+- Fixtures para testes manuais: `npm run -s fixture -- event --capacity 5 --price-cents 5000 --status published` (imprime o JSON do evento) e `npm run -s fixture -- cancel-event <id>`.
+- Porta ocupada: `CATRACA_PORT=4310 npm run up`. Nenhuma variável de ambiente, chave de pagamento ou segredo externo é necessário; o `.env.example` mostra os ajustes opcionais.
 
 ## Endereços
 
-*(preenchido ao longo das waves)*
-
-- `$WEB` = `http://localhost:4300` (produto)
+- Use sempre o endereço impresso pelo `npm run up` (linhas `WEB=` e `API=`); o padrão do repositório é a porta 4300.
+- `$WEB` = `http://localhost:4300` (produto; `/health` responde `{"status":"ok"}`)
 - `$API` = `http://localhost:4300` (API de parceiros em `/api/partner`)
 
 ## Credenciais

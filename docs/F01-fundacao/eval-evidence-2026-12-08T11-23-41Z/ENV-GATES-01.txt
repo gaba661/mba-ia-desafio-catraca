@@ -1,0 +1,23 @@
+$ git diff --quiet HEAD && echo sem-alteracoes
+sem-alteracoes
+T0_GATES=1796729048
+exit=0
+dur=11s
+$ grep ordem
+28:<== gate artifacts: ok
+97:<== gate lint: ok
+99:<== gate typecheck: ok
+118:<== gate unit: ok
+134:<== gate integration: ok
+146:<== gate concurrency: ok
+153:gates: ok (artifacts, lint, typecheck, unit, integration, concurrency)
+$ awk (unit)
+      Tests  53 passed (53)
+$ awk (integration)
+      Tests  32 passed (32)
+$ awk (concurrency)
+      Tests  6 passed (6)
+$ grep -E 'Tests .*failed'
+grep_exit=1
+$ docker ps -a --filter label=com.docker.compose.project=catraca-gates -q
+(fim)

@@ -1,0 +1,41 @@
+# Produto: db + app. Sem porta do banco no host. Nenhuma variável obrigatória (todas com padrão).
+# Ajuste local opcional (fora do git): .env (COMPOSE_PROJECT_NAME, CATRACA_PORT) e docker-compose.override.yml.
+name: catraca
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # -h 127.0.0.1: o servidor temporário do initdb só escuta no socket; assim o healthy é o servidor final.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  app:
+    build:
+      context: .
+      target: runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${CATRACA_PORT:-4300}:3000"
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  pgdata:

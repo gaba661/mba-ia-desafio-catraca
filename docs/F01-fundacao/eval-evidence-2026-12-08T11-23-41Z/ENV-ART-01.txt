@@ -1,0 +1,76 @@
+$ git diff --quiet HEAD && echo sem-alteracoes
+sem-alteracoes
+$ git status --short (untracked da avaliação)
+?? docs/F01-fundacao/eval-evidence-2026-12-08T11-23-41Z/
+
+# repositório em avaliação
+$ node scripts/check-artifacts.mjs; echo "exit=$?"
+ok docs/state.json legível
+ok PRD existe (docs/prd.md)
+ok PRD lista todas as features do state.json (tabela e seção)
+ok PRD cita as regras R01 a R13
+ok PRD tem ao menos um CX por aresta do grafo
+ok coluna Contrato de cada CX aponta feature existente
+ok F01: status válido
+ok F01: pasta docs/F01-fundacao
+ok F01: spec, plano e contrato
+ok F01: IDs de item únicos no contrato
+ok F01: contrato tem "Mapa de cobertura"
+ok F01: mapa de cobertura com todos os critérios do PRD
+ok F01: IDs citados no mapa existem no contrato
+ok F01: todo item aparece no mapa
+ok F01: regras dos critérios cobertas por itens
+ok F02: status válido
+ok F03: status válido
+ok F04: status válido
+ok F05: status válido
+ok F06: status válido
+ok commits sem atribuição (Co-Authored-By, Claude-Session, Generated with)
+check-artifacts: 21 ok, 0 falha(s)
+exit=0
+dur=0s
+
+# clone $W/art1
+clone_exit=0
+state_exit=0
+ docs/state.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ node scripts/check-artifacts.mjs --final; echo "exit=$?"
+ok docs/state.json legível
+ok PRD existe (docs/prd.md)
+ok PRD lista todas as features do state.json (tabela e seção)
+ok PRD cita as regras R01 a R13
+ok PRD tem ao menos um CX por aresta do grafo
+ok coluna Contrato de cada CX aponta feature existente
+ok F01: status válido
+ok F01: pasta docs/F01-fundacao
+ok F01: spec, plano e contrato
+ok F01: IDs de item únicos no contrato
+ok F01: contrato tem "Mapa de cobertura"
+ok F01: mapa de cobertura com todos os critérios do PRD
+ok F01: IDs citados no mapa existem no contrato
+ok F01: todo item aparece no mapa
+ok F01: regras dos critérios cobertas por itens
+ok F02: status válido
+ok F03: status válido
+ok F04: status válido
+ok F05: status válido
+ok F06: status válido
+ok commits sem atribuição (Co-Authored-By, Claude-Session, Generated with)
+FALHA final: todas as features done: não concluídas: F01 (pending), F02 (pending), F03 (pending), F04 (pending), F05 (pending), F06 (pending)
+FALHA final: F01 com último relatório aprovado: nenhum relatório commitado
+FALHA final: F02 com último relatório aprovado: nenhum relatório commitado
+FALHA final: F03 com último relatório aprovado: nenhum relatório commitado
+FALHA final: F04 com último relatório aprovado: nenhum relatório commitado
+FALHA final: F05 com último relatório aprovado: nenhum relatório commitado
+FALHA final: F06 com último relatório aprovado: nenhum relatório commitado
+ok final: README.md existe
+ok final: README com as cinco seções
+FALHA final: README sem marcadores pendentes: encontrados: *(preenchido ao longo das waves)* *(a preencher)*
+FALHA final: F02 (wave 2) com PR no state.json e no README: pr vazio
+FALHA final: F03 (wave 2) com PR no state.json e no README: pr vazio
+FALHA final: F05 (wave 4) com PR no state.json e no README: pr vazio
+FALHA final: F06 (wave 4) com PR no state.json e no README: pr vazio
+check-artifacts --final: 23 ok, 12 falha(s)
+exit=1
+dur=0s

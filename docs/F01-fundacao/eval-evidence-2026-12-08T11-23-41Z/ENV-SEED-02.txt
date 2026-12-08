@@ -1,0 +1,39 @@
+$ awk '/^## Credenciais/{f=1;next} /^## /{f=0} f' README.md > $W/cred.txt
+
+Contas criadas pela seed:
+
+| Conta | E-mail | Senha |
+|---|---|---|
+| Organizador A | `org.a@catraca.test` | `organizador-a-123` |
+| Organizador B | `org.b@catraca.test` | `organizador-b-123` |
+| Participante | `participante@catraca.test` | `participante-123` |
+
+Chave de parceiro (`X-Api-Key`): `pk_catraca_demo_7f3a9c2e51d84b06`
+
+$ psql_q "select email, role, name from users order by email"
+org.a@catraca.test|organizer|Organizador A
+org.b@catraca.test|organizer|Organizador B
+participante@catraca.test|participant|Participante
+exit=0
+dur=0s
+grep -F -c 'org.a@catraca.test' cred.txt -> 1
+grep -F -c 'organizador-a-123' cred.txt -> 1
+grep -F -c 'org.b@catraca.test' cred.txt -> 1
+grep -F -c 'organizador-b-123' cred.txt -> 1
+grep -F -c 'participante@catraca.test' cred.txt -> 1
+grep -F -c 'participante-123' cred.txt -> 1
+grep -F -c 'pk_catraca_demo_7f3a9c2e51d84b06' cred.txt -> 1
+$ psql_q (senha em texto puro)
+0
+$ hashes:
+org.a@catraca.test scrypt$16384$8$1$g4Nz4ylmh25gMj6h77zy9Q==$uzZRrwVyfxz24yhhD/J+tabGt8b9RqHmWHfQCQAjWqY=
+org.b@catraca.test scrypt$16384$8$1$NB2ZulJbLGEBIofkIgmDZA==$PhPokWM0ARB26Dg3j260/Z7q/Uyyg3vLPVuAHcQhsDI=
+participante@catraca.test scrypt$16384$8$1$hDDSXqutuNWFmRUlTF6kJg==$+U1U8JkYatqZj+DMt7v1VRZnxlfywDKQ3kCG6vXaVN4=
+$ node -e (scrypt verify)
+org.a@catraca.test ok
+org.b@catraca.test ok
+participante@catraca.test ok
+$ psql_q "select key_hash from partner_keys"
+00b7e6157f84c33672195ff71f0000dedf5a18f4d9fb7a5de9523165439ebc2a
+$ node sha256(chave)
+00b7e6157f84c33672195ff71f0000dedf5a18f4d9fb7a5de9523165439ebc2a
