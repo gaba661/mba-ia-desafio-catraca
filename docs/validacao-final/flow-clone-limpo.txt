@@ -1,0 +1,20 @@
+flow: WEB=http://localhost:27070 API=http://localhost:27070 passos 2–16 (execução 261208171824)
+PASSO 02: OK — E1=evt_uw7bwktmyzu6 criado em rascunho; fora da vitrine e da listagem da API [0,1 s]
+PASSO 03: OK — data 2026-12-07T20:00 rejeitada (422: A data de início precisa estar no futuro) [0,0 s]
+PASSO 04: OK — $E1=evt_uw7bwktmyzu6; na vitrine e na API com availableSeats 2 e priceCents 10000 [0,0 s]
+PASSO 05: OK — participante fluxo.261208171824.1@example.com; C1=EV568CTR pendente → confirmado em 2,9 s [2,9 s]
+PASSO 06: OK — 202 pending; $T2=tkt_oxzxvmlopsdh, C2=3T88WU4E; availableSeats 0 [0,0 s]
+PASSO 07: OK — 409 sold_out e "Ingressos esgotados" (página do evento, card da vitrine) 0,0 s após o passo 6 [0,0 s]
+  · aguardando 45,0 s (45 s desde a compra de T2)
+PASSO 08: OK — T2 declined; availableSeats 1; T3=tkt_wolnqyyjsn2i confirmed em 3,2 s [48,3 s]
+PASSO 09: OK — lotação 1 rejeitada (409: Lotação não pode ficar menor que as vagas ocupadas); preço 150 e lotação 3 aceitos; T4 confirmed; Confirmados 3, Pendentes 0, Check-ins 0, Vagas disponíveis 0, Receita R$ 350,00, Estornados 0 [3,3 s]
+PASSO 10: OK — liberada, já utilizado, não confirmado, inválido; Check-ins 1; página de gestão http://localhost:27070/organizador/eventos/evt_uw7bwktmyzu6 [0,0 s]
+PASSO 11: OK — E1 fora da lista de B; página de E1 sem dados (organizador B 404, participante da seed 403, visitante 200); E2=evt_ghvo6fydxd22, C3=7R4VAT2T inválido em E1 [0,1 s]
+PASSO 12: OK — $E3=evt_uzq3m5laee5m; T5=tkt_qhpwvcopfwb5 pendente, T6=tkt_dl7ueszaaube confirmed (C6=FFEHZFC3); cancelado 3,3 s após T5 [3,3 s]
+PASSO 13: OK — fora da vitrine e da API; 404 event_not_available; T6 refunded e T5 cancelled em 0,0 s; sem edição (POST 409, publicar 409) [0,0 s]
+  · aguardando 41,7 s (45 s desde a compra de T5)
+PASSO 14: OK — T5 cancelled aos 45 s; "Evento cancelado" (C6 no campo de check-in); Confirmados 0, Pendentes 0, Check-ins 0, Vagas disponíveis 0, Receita R$ 0,00, Estornados 1 [41,8 s]
+PASSO 15: OK — E4=evt_2a5bhkegma2c 5×202, 25×409, painel em 3,5 s; E5=evt_eyjmb2wftvao 5×202, 25×409, painel em 4,0 s [7,7 s]
+PASSO 16: OK — 6/6 respostas 401 unauthorized; 422 invalid_request; 404 ticket_not_found [0,0 s]
+RESUMO: 15/15 passos OK
+flow exit=0

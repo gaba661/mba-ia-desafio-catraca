@@ -1,0 +1,7 @@
+--- listagem (E2) 2026-12-08T17:22:12Z
+,{"id":"evt_uxhcexree42o","name":"E2 UI-2026-12-08T17-18-40Z","startsAt":"2027-01-16T20:00:00-03:00","priceCents":2000,"availableSeats":1
+
+E2=evt_uxhcexree42o
+--- compra C3
+{"ticketId":"tkt_7gzsvep2q2zr","code":"M93FE2FU","status":"pending"}
+HTTP 202

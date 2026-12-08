@@ -1,0 +1,7 @@
+compra T4 2026-12-08T17:21:34Z
+{"ticketId":"tkt_vzkb3pxutvpp","code":"QK3ZTX97","status":"pending"}
+HTTP 202
+t=1s {"ticketId":"tkt_vzkb3pxutvpp","code":"QK3ZTX97","eventId":"evt_sktj4pad77yz","status":"pending","checkedIn":false}
+t=2s {"ticketId":"tkt_vzkb3pxutvpp","code":"QK3ZTX97","eventId":"evt_sktj4pad77yz","status":"pending","checkedIn":false}
+t=3s {"ticketId":"tkt_vzkb3pxutvpp","code":"QK3ZTX97","eventId":"evt_sktj4pad77yz","status":"pending","checkedIn":false}
+t=4s {"ticketId":"tkt_vzkb3pxutvpp","code":"QK3ZTX97","eventId":"evt_sktj4pad77yz","status":"confirmed","checkedIn":false}

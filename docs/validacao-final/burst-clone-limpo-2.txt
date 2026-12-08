@@ -1,0 +1,12 @@
+burst: 10 rodada(s) contra http://localhost:27070 (lotação 5, 30 compras simultâneas cada)
+RODADA 1: OK — evt_54dduoafibk2: 5 202,25 409; availableSeats 0
+RODADA 2: OK — evt_ineomvf4aoh5: 5 202,25 409; availableSeats 0
+RODADA 3: OK — evt_a3pwhcazz4fg: 5 202,25 409; availableSeats 0
+RODADA 4: OK — evt_hoelgigmzq3i: 5 202,25 409; availableSeats 0
+RODADA 5: OK — evt_av2yl7g56yue: 5 202,25 409; availableSeats 0
+RODADA 6: OK — evt_lpp3psro2ylk: 5 202,25 409; availableSeats 0
+RODADA 7: OK — evt_hauoom5s55gr: 5 202,25 409; availableSeats 0
+RODADA 8: OK — evt_w72jbzv4yxdz: 5 202,25 409; availableSeats 0
+RODADA 9: OK — evt_ekbajdtdyx6x: 5 202,25 409; availableSeats 0
+RODADA 10: OK — evt_vkv77idi7njb: 5 202,25 409; availableSeats 0
+RESUMO: 10/10 rodadas OK
