@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "prd": "docs/prd.md",
-  "updated_at": "2026-12-08T15:47:50Z",
+  "updated_at": "2026-12-08T16:12:46Z",
   "features": {
     "F01": {
       "name": "Fundação e harness",
@@ -56,15 +56,15 @@
         "F02",
         "F03"
       ],
-      "status": "specified",
+      "status": "done",
       "folder": "docs/F04-eventos-painel",
       "branch": "feat/F04-eventos-painel",
-      "pr": null,
-      "cycles": 0,
-      "latest_report": null,
-      "evaluated_commit": null,
-      "verdict": null,
-      "updated_at": "2026-12-08T15:47:50Z"
+      "pr": "https://github.com/gaba661/mba-ia-desafio-catraca/pull/4",
+      "cycles": 1,
+      "latest_report": "docs/F04-eventos-painel/eval-report-2026-12-08T16-03-44Z.md",
+      "evaluated_commit": "2d5924b",
+      "verdict": "aprovado",
+      "updated_at": "2026-12-08T16:12:46Z"
     },
     "F05": {
       "name": "Vitrine e Meus ingressos",
