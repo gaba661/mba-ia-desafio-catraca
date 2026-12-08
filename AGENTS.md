@@ -11,6 +11,7 @@
 - Fixtures (com o produto de pé; `-s` deixa o stdout só com o JSON):
   `npm run -s fixture -- event [--organizer <email>] --capacity 5 --price-cents 5000 --status draft|published|cancelled [--name …] [--venue …] [--starts-at <ISO -03:00>]`
   · `npm run -s fixture -- cancel-event <eventId>`
+- Validação final (produto de pé, atrasos reais): `npm run flow` (Fluxo do avaliador, passos 2–16, ~4 min; `-- --from N --until N`) · `npm run burst` (rajada do passo 15 em eventos novos; `BURST_ROUNDS=N`, padrão 10)
 - Estado: `npm run state -- list` · `get Fxx` · `set Fxx campo=valor …` (só na `main`, só o orquestrador)
 - Avaliação: `npm run evaluate -- Fxx` · Ciclo completo: `npm run cycle -- Fxx` · Worktree: `npm run worktree -- add Fxx --slot N`
 - Contas e chave de parceiro: ver README, seção Credenciais.
